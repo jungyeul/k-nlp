@@ -8,6 +8,7 @@ import os
 
 from .neural_data import MAX_SLOTS, chunk_ranges, word_edits
 from .model import NativeBridge, MorphModel, TokenAnalysis, load_json
+from ._legacy.ksurf_jamo_context import SHORTLIST
 
 MODEL = "kakaocorp/kanana-nano-2.1b-base"
 REVISION = "3d1ace1214dbebf52b9d2cd6f18b78857194d72b"
@@ -15,6 +16,21 @@ UNSEEN_LOG_PROB = -12.0
 
 
 def symbolic_options(model, surfaces):
+    if getattr(model, "legacy", None) is not None:
+        # Preserve the Sejong shortlist and scores used for neural calibration.
+        surfaces, priors, pools = model.chart.proposal_pools(surfaces)
+        fronts = model.legacy.scored_fronts(surfaces, priors, pools)
+        ranked = [tuple(candidate for candidate, _ in front) + pool[SHORTLIST:]
+                  for front, pool in zip(fronts, pools)]
+        decisions = model.chart.select_sentence(surfaces, ranked)
+        result = []
+        for front, decision in zip(fronts, decisions):
+            chosen = decision.choice.analysis if decision.choice else ()
+            scores = {candidate.analysis: score for candidate, score in front}
+            options = [(chosen, max(scores.values(), default=0.0))]
+            options.extend((analysis, score) for analysis, score in scores.items() if analysis != chosen)
+            result.append(tuple(options))
+        return tuple(surfaces), tuple(result)
     surfaces, priors, pools = model.proposals(surfaces)
     features = tuple(model.features_for(surfaces, priors, pools))
     values_by_word = [{c.analysis: c.score + model.scale * sum(model.weights.get(key, 0) for key in keys)

@@ -34,7 +34,7 @@ def archive(path, *, changed=False, unsafe=None, omit=None, backend="rules"):
                 value = native if name == "native" else {}
                 data[f"models/{pos}/{name}.json.gz"] = gzip.compress(json.dumps(value).encode(), mtime=0)
     else:
-        for pos in ("kaist", "penn"):
+        for pos in ("sejong", "kaist", "penn"):
             for name in ("config.json", "calibration.json", "adapter.pt"):
                 data[f"models/kanana/{pos}/{name}"] = b"test adapter" if name.endswith(".pt") else b"{}"
     if omit:
@@ -191,6 +191,18 @@ class DownloadTests(unittest.TestCase):
             self.assertTrue((self.models / "sejong/native.json.gz").is_file())
             self.assertEqual(calls, ["/models.tar.gz"])
             backbone.assert_called_once_with(self.models)
+
+    def test_adapter_download_restores_missing_sejong_without_replacing_other_models(self):
+        import shutil
+        download(source=self.bundle, models=self.models)
+        sha = archive(self.bundle, backend="kanana")
+        download(backend="kanana", source=self.bundle, models=self.models, sha256=sha, backbone=False)
+        shutil.rmtree(self.models / "kanana/sejong")
+        note = self.models / "kanana/penn/user-note.txt"
+        note.write_text("keep")
+        download(backend="kanana", source=self.bundle, models=self.models, sha256=sha, backbone=False)
+        self.assertTrue((self.models / "kanana/sejong/adapter.pt").is_file())
+        self.assertEqual(note.read_text(), "keep")
 
     def test_adapter_install_preserves_symbolic_resources(self):
         download(source=self.bundle, models=self.models)

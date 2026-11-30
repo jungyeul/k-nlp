@@ -51,7 +51,7 @@ def _required(backend):
     if backend == "rules":
         return [f"{pos}/{name}.json.gz" for pos in ("sejong", "kaist", "penn")
                 for name in ("native", "counts", "upos")]
-    return [f"kanana/{pos}/{name}" for pos in ("kaist", "penn")
+    return [f"kanana/{pos}/{name}" for pos in ("sejong", "kaist", "penn")
             for name in ("config.json", "calibration.json", "adapter.pt")]
 
 
@@ -160,11 +160,15 @@ def _install(payload, root, manifest, backend, checksum, force):
     root.mkdir(parents=True, exist_ok=True)
     backups, installed = [], []
     try:
-        for source in sorted(payload.iterdir()):
+        sources = (payload / "kanana").iterdir() if backend == "kanana" else payload.iterdir()
+        for source in sorted(sources):
             if not source.is_dir():
                 continue
-            target = root / source.name
-            entries = [item for item in manifest["files"] if _relative(item["path"]).parts[0] == source.name]
+            relative = source.relative_to(payload)
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            entries = [item for item in manifest["files"]
+                       if _relative(item["path"]).parts[:len(relative.parts)] == relative.parts]
             if target.exists() and not force:
                 if all((root / _relative(item["path"])).is_file()
                        and _digest(root / _relative(item["path"])) == item["sha256"] for item in entries):
@@ -205,7 +209,7 @@ def download(*, backend="rules", models=None, source=None, sha256=None, force=Fa
 
     download() installs the Sejong, KAIST, and Penn symbolic resources for
     analysis and generation. backend='kanana' additionally installs the
-    available KAIST/Penn adapters and obtains their pinned base from Hugging
+    Sejong/KAIST/Penn adapters and obtains their pinned base from Hugging
     Face (install k_nlp[kanana] first). backbone=False skips that base download.
 
     source can override the release URL with a local archive or HTTP(S) URL.

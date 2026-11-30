@@ -1,0 +1,2117 @@
+{
+  "scheme": "sejong",
+  "backend": "kanana",
+  "split": "test",
+  "boundary_condition": "reference sentences and eojeols",
+  "evaluation_origin": "saved full-training comparison; packaging adds the original checkpoint without retraining or a new full-test evaluation",
+  "reference": {
+    "counts": {
+      "tokens": 433707,
+      "gold_morphemes": 992746
+    },
+    "documents": {
+      "BTAA0001.xml": "abc13a5dd733fe61c0d3406fb3678caf427315b5c48f1cc846132dc5bdc6b9fc",
+      "BTAA0164.xml": "40c2422804bf8aabdf505566d44bd9f134d6e3a651927391fcffabd3cb8a2dc0",
+      "BTAE0200.xml": "4b7f90aa9f925b20edfb92635ca02faad045e60752336af605bd9aedc655203d",
+      "BTBZ0073.xml": "672a6dcb12f1442339f989525acfc520eed8a593657401eb8d6b5d6bf344ea69",
+      "BTEO0077.xml": "3416c70a006744f0480b496d1962047272b893bed7abdfac6b705a56404c03ef",
+      "BTEO0292.xml": "37b9b06b27eeeb7ad2756e95b0c005fd4994a313e6a2c509bceda44cd64d1951",
+      "BTEO0320.xml": "3a17a3d9b92753c37af820144196118a08495a8b34e49a096e19dae8f01936b3",
+      "BTGO0098.xml": "96cf2f3a413a76e8e567ce0f32c3e196f853c98e7c6eada648bccd27b9164e64",
+      "BTGO0358.xml": "13b9c24e018aa88cd974ae69181d9c1f8d18578f09966bf4c392c073da4cec39",
+      "BTHO0107.xml": "0f9ed40d3f12557ebace864a5429fcce9d285c349226552bb96b73f259a975df",
+      "BTHO0127.xml": "cac5b306bd89b6ee7f6cc6f167a211b39281868698c07f25a86a09b467f59a55",
+      "BTHO0409.xml": "7a348d21e1fb6f328cb842f03d7604a76279e67bf307e11ffd7819700d92a290",
+      "BTHO0411.xml": "9825f7d49c688590097c6f85df23f67f687449be1563d067d1ffd69b76b989e3",
+      "BTHO0431.xml": "3891dba3684b047f8e0697c4938f90c336f5439b897d363b51d3d2d5c2e339c6",
+      "BTHO0437.xml": "a5c263dc5773735fb5ea464fbf2e2167feaa1046155cb07b9f9bedc472a5ee67"
+    }
+  },
+  "configuration": {
+    "model": "kakaocorp/kanana-nano-2.1b-base",
+    "revision": "3d1ace1214dbebf52b9d2cd6f18b78857194d72b",
+    "epochs": 3,
+    "batch_size": 64,
+    "micro_batch_size": 32,
+    "learning_rate": 0.0004,
+    "trainable_parameters": 6597633,
+    "edit_classes": 10425,
+    "xpos_tags": 43,
+    "training_steps": 39150,
+    "scheme": "sejong",
+    "seed": 31,
+    "max_slots": 6,
+    "training_source": {
+      "counts": {
+        "chunks": 834156,
+        "eojeols": 9180730,
+        "targets_above_edit_slot_limit": 13
+      },
+      "sha256": {
+        "BTAA0003.xml": "0d9fa600d67823a5569888074d225f0bf2b095b553e448ca8a385275d1c7808c",
+        "BTAA0004.xml": "affdd0375fa0fbecd716d87a79b0a58ea3d1fa15ba4a49eb7a820e40216d2e01",
+        "BTAA0005.xml": "bc8c6c035e877022f877aa2ff8d11d2f08d214a64e3c9d2b6077f5b8536deaa1",
+        "BTAA0006.xml": "4bdb16812fb62d93fe83d31bca958b0fcf6cc9766503b660c0a1a9d86acc1005",
+        "BTAA0007.xml": "0ee082269b45fdfcf261dab7a84c4f47b3d255d5903326962a8c9c22b788c61e",
+        "BTAA0008.xml": "6b0c2d5a6cbf4f5b87f7f4c1c439aa44b9ea5d3754125ce79f9e71c86bb2f4b8",
+        "BTAA0009.xml": "ce6e3bfafb75336481ad76c8280ab01f0c29277d461a36c17ed9bafe5727f81b",
+        "BTAA0010.xml": "e30b14b32aff56698f9e316fed0725c7a35eb728baf960755e12caca2b28111a",
+        "BTAA0011.xml": "4d2a5870d829bf91642cf28dedeb3321aeb8bc76a901b8e848b2a7669f4ef08e",
+        "BTAA0012.xml": "ac6cdf3ebd79225f395b59cf6066fec97bb9ce32a41535eab44105fb447c0ca7",
+        "BTAA0013.xml": "7a71d04f8376de83470ad5ae21ee7d89e2f72107e33297f402d2e0fc973d93aa",
+        "BTAA0014.xml": "01638918a4be197b2ecfef4b6a2f988f41d2e8e48ef516b7dfc4bad539aed219",
+        "BTAA0015.xml": "dc7750ae2b5811ee782eecac8e01b21bda0c5a222d8c8b52302c77e28e86d3e3",
+        "BTAA0016.xml": "3cc16aa02df45ff7b2bede712bad42d2e0d3bc10c046805da50670a206b82608",
+        "BTAA0155.xml": "c2b3741d9118608cc036f241c3fdc448123ff76072d776d69644e9b44aa5cec4",
+        "BTAA0156.xml": "422a714693de10aa525a5eb91ebc0fc0d8a4af56de3b00f4825ca66ec4872b24",
+        "BTAA0157.xml": "5828c7e6c61b71cc52758de8b6169491331e4fd4d5b88d3da8f1ad27246bc081",
+        "BTAA0158.xml": "76e4d3e97f09d48c906995109a2618b6b68d6304e968c2197d40359f916be7ec",
+        "BTAA0159.xml": "f467c4c2015d4e1b8cbf8849c142dfba55588c1317f79cbb17ecad90554e10ce",
+        "BTAA0160.xml": "30d67b05ff30ec12487d3ca7ececc83dba4f17aeafc0673490944e1f1f33bfc8",
+        "BTAA0161.xml": "792eef778e05464c89fb873a84bb8d8195a3ae8da2a7b24264d643a4edd5ae32",
+        "BTAA0162.xml": "0ec934f5164b83cdfa295021bfc630b62b5bb45dbf826e2314ae269a551b56fd",
+        "BTAA0163.xml": "fff4c07c94de13fe2f5fc648e07cff8db8733a9504a2e3f6264ab4951fd0e1d2",
+        "BTAB0169.xml": "50d8a6dec77e166a0a48462558c4bb081b30a5ad2ea5b85ac5f924a065363708",
+        "BTAB0170.xml": "1fa6abb3b65c93eab7877a31eb5b554d670c1bbd26899374f62e17b9405f2c47",
+        "BTAB0171.xml": "2eac584e550a834e8820deafc7d6e6fd4fb6153ecdc525210fd34bac4739c949",
+        "BTAB0172.xml": "4bd05d5510ee8b733174723cb3dc8a0438d8636b84d0e1e14478e1cdfd724838",
+        "BTAB0173.xml": "f2a2c943d57aee7f5780fb87c602e5a42ab4c0977f9ead273e1f7f5def900c91",
+        "BTAB0174.xml": "59f5912d7de7162d794d8e68a0645ab86fd3fdf69a469d0d870776b6bf5165df",
+        "BTAD0187.xml": "e87e4aee2d782ea7bb20c89eb3d235ba07f83cf1229ba47090a3cedb546826a0",
+        "BTAD0188.xml": "979d3e1b48474a184596355e096cf38aa813afbe47f5ca14d05485a461c3bd89",
+        "BTAD0189.xml": "8038c6c0bac202f22498987a79a96adbfafbf658a03cbb8000ff4b3b87c1293b",
+        "BTAD0190.xml": "af345c8cd514f08b83a59f2cf8e24cac22bbe2ff9840d7244e14e7bf53750842",
+        "BTAE0199.xml": "0fa83d458412d4992382b7f04381988038303ca810993c5c3a78bf78425520e3",
+        "BTAE0202.xml": "7a225b3341dac6d9141866c530c3f71f8e9566ac008361487fd4b2d9b56e103b",
+        "BTAE0203.xml": "62d2f3d0237a292cb9b9ea5cd35331f95436dffe9e8ddb9c48c2435520344b96",
+        "BTAE0204.xml": "3ab107e4c59d765b65a32620c93ce7e7c4f5f44d0a28e541edb454027260ec89",
+        "BTAE0205.xml": "343187288523b8e5213ec444cd69d9d300b7a061e0126b3e7072d521c185aaaf",
+        "BTAE0206.xml": "157595aeddf1bca33c55d104df611d1f5d87b04dcf007d2cd6cc0eb406198a29",
+        "BTAE0207.xml": "ecb9d61b6be44afca775057fef991216edf99cfbb6be7849c6a9a0715ccc6cd3",
+        "BTAL0058.xml": "89c1e5b378a89dacda26624f244d82e58935a698eff18113805360e426eb3a68",
+        "BTAL0059.xml": "4afae4ec2caf7fb1d103f9c2527bb18ae6168bf8304c00c3ceae9fb4892585da",
+        "BTAL0060.xml": "66ef51ae48db2ee8a05ab2fc9f2646b0b2a1ac9a72d4360681eb3ad232b4530e",
+        "BTAL0061.xml": "2bda55b474efa8c60767f0b61720e01d9505621283a3ee93bd3bf7de2d1641f9",
+        "BTAL0218.xml": "a77d7bef06e5d03476bfe972362c12a9ff680d307e8eba402de7d8cabd1bf709",
+        "BTAZ0219.xml": "33c759c7b312c7e2eb002977fdc9a383c68737863962a777119d4637fe7d496a",
+        "BTAZ0220.xml": "f568415c74dd204ac7582c537522f3b1053624f8b751ff5695d7bdb18a9d2c83",
+        "BTBA0233.xml": "06abae765e8af399b574573978f06813fb2052eb63e9da2cc4de7b0bfa037b5c",
+        "BTBB0062.xml": "99a804b7bc837c7e513e9c82758057460155c756e5e7625445168f670830c572",
+        "BTBB0063.xml": "24807242b6d873517257826cc29996825990a9926f90a43c52c4aa0eaf91e044",
+        "BTBB0064.xml": "a1ff99457a22939c15514e2c9da9e8d005e1e47c64ad871828cf09fb20cf6723",
+        "BTBB0235.xml": "c40b8d56d44883cecba6e752ee406be3a3c035991ad69c0b1345994a5706ac22",
+        "BTBD0065.xml": "e4e97de5422a1569ee2ff64843a82ca13573f84cd9b46bab938607583f91109e",
+        "BTBD0066.xml": "67ba9b8d8b67a385af117e244a03f2b04046fac86f4ccaabc6ebf39cb316c505",
+        "BTBD0236.xml": "ef3ee73c214c8d26f4c03f8e8e7204e111e5d7d1af4ac969dc1c671445629b93",
+        "BTBE0237.xml": "45c3384f1ee13603d207fea05309f6fd2dea64ba2418ac986c37d38e87dc1477",
+        "BTBE0238.xml": "e24fbcaa0b059c9cfcb14a7d0bc24efd888c4dc4811049f7737c046d88c98b80",
+        "BTBE0239.xml": "6bbc724de1ee79829a90a9d0dc1b2d63bc5751f90b8ae51deab9609c3369cfea",
+        "BTBE0240.xml": "65444619e0430d57e58e93f27f50f1722630f67daf465d40f59cd2259eb8671e",
+        "BTBE0241.xml": "168296cf6032127903c0a3d61cf95f587ebfeee18c9799b1722bd5df0f2d740c",
+        "BTBE0242.xml": "c1ff406faee12ce2286556380de578e213c83ce179ec73b9fa7c77a90ae597e9",
+        "BTBE0243.xml": "602e4f4168b5ce8c5aacf61d1df2a3eca94cfc4ffab1917af509e56690c74cdf",
+        "BTBE0244.xml": "fbd4f4f3fe52668a1bace8b60ba2231bb2d865fc87eebd3e43081f244aaab7eb",
+        "BTBE0245.xml": "f24ced9f26b6d299953d4ee72899b47a92d6ccfc30eaaf5414414ceebbeae480",
+        "BTBE0246.xml": "da06008488bd815accad63e780a26e59a069ccef4f8e2cfb0f6052f6bcbf7b25",
+        "BTBE0247.xml": "c074734126dcf355072e1018dc40a35afad7087c93df2e141bead93c85bbf946",
+        "BTBE0248.xml": "4534a169dac6552c75791cd55dae77a2b7ffd36b9a33202beac9f0ed52206d1b",
+        "BTBF0265.xml": "a579dcdd04cfc367ffbfab25be2b6d09c1681b7c3464ada485d3c11cffc0b8d7",
+        "BTBF0269.xml": "baf914842f3144745445b59f38c09fcfbe5b7dff14ceacc6e700d2bcc10f89d5",
+        "BTBF0270.xml": "db4e77491869e8a4240389cdd9c581575a2009b3032dd970440655212e64d5ea",
+        "BTBF0271.xml": "b0984fd6dac8aac3c3b9418e4de9fc9c758afa10b6407b6f21968778dfa0f39e",
+        "BTBF0272.xml": "3628cb2203ff2cc57f61f33475f82666b382b4def5334457cfa4548e69d39bb1",
+        "BTBG0273.xml": "5f1aa4cb189de24ea329edc859c1aa97f06f5c24f20a0bf79eb09877f1eae1e4",
+        "BTBO0067.xml": "d0fb593495034783f9821ae6c45fb91e52d70ae8cec196d112510f107ca5f57f",
+        "BTBO0068.xml": "bb23b8e702a814571aac481bc70122d879e5609493d0f181189c1b4544694367",
+        "BTBZ0069.xml": "66663733d303a5b015f917f5ad6b0ae1c641ae8ea78b526316d6548cbcb66df7",
+        "BTBZ0070.xml": "40baec75c0b68e778f6932c0f29e8339d29b3f120d47174140422aa1fce8a97a",
+        "BTBZ0071.xml": "8102c0fff7601c4d4c0325eb8589aaa1e5b1c3e11bfd4fe5c1327e0d5ecf8ddb",
+        "BTBZ0072.xml": "77858d8e0df2e06d68c438d710643fba418f1f5a6cd6038925a77f186036060f",
+        "BTBZ0274.xml": "c186abcda51b4d2d0920c2d30ee6994e581ae10663649ec82bf59fb694e63a77",
+        "BTDO0275.xml": "f730992db33d3d5c4822b4753ec1cc8a303b5641a12b6c4476a41144048ec3d4",
+        "BTDO0276.xml": "6f5984b47db15748c0d96d69ab75b20cc9d8685b72683f881bc9d7f01a5ba4f8",
+        "BTDO0277.xml": "baf119d9f2541b5af519d6077a3bff3cb8955522e6f7f3021519992ecc51a26d",
+        "BTDO0278.xml": "5c510cc056c583792a2ada8abca3244ceffb0eeff2236edb32bbc4704844dc03",
+        "BTEO0075.xml": "30fe3366e27f981866327865e1602118ebc96c8d8237fa72935c87ee7ea6c6f4",
+        "BTEO0076.xml": "959a402aab7e6cca100b41d304d9b9bbae4337c0f4b3b0bb361180431ad7227e",
+        "BTEO0079.xml": "95764b82f6adba15c406dfb1e2f415c57427dceb787f69ee27ad4654b8aeb7fa",
+        "BTEO0080.xml": "bf89b3f1292bbf940971a1eb25e73953e6717063c4200bea04c1911e06168081",
+        "BTEO0081.xml": "a51d53827e7438827be40ded8325803b973fe7dacc1bc36174f168ef9df72943",
+        "BTEO0083.xml": "5ed426b740e9d53b05dde5174bd73e10b3159daf46bc86a02260416c71a4621a",
+        "BTEO0084.xml": "5714a457787f2e0d7d00f165b4d3ae52ea4479ee2320c521dccd13c3c835ec9f",
+        "BTEO0085.xml": "e8e926cba449786ed19db1da2328d9e35d28da7d5e2860cce0278d570039eb37",
+        "BTEO0087.xml": "6ec1036c2740f97381bac244eb7234776c1b4b687e29959679f5ee9b706caba7",
+        "BTEO0088.xml": "c849b7c03d363a7de21a82a4d42b75c411915ce6f70c30253de1562e21f9d359",
+        "BTEO0089.xml": "0c44d680345b1981ac44788c582f7f9c09e1c83659d1dcc6a98e21fe61f9707b",
+        "BTEO0090.xml": "ec83306f6505404b207e406c8ff0e31649129c5f8d2448e11e10802161e988f1",
+        "BTEO0091.xml": "31c33851dfdff9b74ad096786dbd16f9df3e7cc5ea6278fbda2f877f3959cfe8",
+        "BTEO0092.xml": "40d5795fd2e0ebfb8bf954fed42ac04f78843d8a2295066d76d687c30c8e189d",
+        "BTEO0093.xml": "a0fac8af58ee3e86e56be40f63ac92805ba736a21a77fc587efe176976660723",
+        "BTEO0095.xml": "52bbbdb2ade2119863e8558bc72ed70d239f7b48b5acf0d1198f9219b49c7d98",
+        "BTEO0279.xml": "d11a113bae2cd9c848f26c248355f38ebd00d00ab74a8828858ef01487bad714",
+        "BTEO0281.xml": "ee81574c3d8ede1dffcb02d71439e8c3de742e62eb4ffc549f456b7fb642a7da",
+        "BTEO0282.xml": "6f7ef331debe975c066af66653d837e54d082aa9348c8d4b7ff7533038207b08",
+        "BTEO0290.xml": "cf488b2383c304b01d3a126bb02630193827084d6c51bccb0768ed1f603022a9",
+        "BTEO0291.xml": "cb5e36f35a2a2d55b82ea5a19242db736fe42efe1a31b750871672e1b4640d94",
+        "BTEO0295.xml": "c6169a55f5f7ddf74ab9aa4631f43682b363c5dafc773d88b07becc31464805b",
+        "BTEO0300.xml": "499b53beaccd8df22efa4b2f19c1b50fd7cca205f0c1d11c67bbf95268898322",
+        "BTEO0303.xml": "cdb27ebb255ac20ccd64bc7f605fc73e374ff8d2a141cc00aada63562bd5fa7c",
+        "BTEO0308.xml": "8707632bf1d7ba5a4885b29dad3acece8e1e93afa21429f822d9a2cecbec165e",
+        "BTEO0311.xml": "6f4e6fdef921084e26281b13330ee4466f29ee50e78e6acd07955471e1c6fba9",
+        "BTEO0312.xml": "77a1e8995d179e209952107ae2e4f66b3bd74b4b5b0ef9b2bdd869b49cbd66ed",
+        "BTEO0313.xml": "deaff2c05cb735cea72766c2530acd1bbe97a1ea62d010a678c5c2c18b4fed30",
+        "BTEO0314.xml": "d8a3e872e836ca51204c5642f7b7d22a23833509dfd3dffdb8c225dd515a8a13",
+        "BTEO0315.xml": "8a59a59951be1f4dbd71c0586501440395bf66c016965ba6105e912ead839bec",
+        "BTEO0319.xml": "7727b8b834c324171cba6092f331691af7ff61f166ba7f8fee69f1764bebb3a9",
+        "BTEO0325.xml": "0db9afc6fd9d6481c7e4de7f8fd2eca30fc2a1ac89c9d947ae890ccdc309ba3c",
+        "BTEO0327.xml": "32729d1bd0bd2e4a19fc0a8d847d194fb9aa7722583b3e8f7cf0ca800a4bd831",
+        "BTEO0328.xml": "189d9ea7b37a92b8d9900c0eb0ef20c8cfc46a73515e4acbe2a75d8c4301a857",
+        "BTEO0329.xml": "edb39055eb4fe4a56e40763a3929ed1289871097dbbab1c50f804c0b8b246921",
+        "BTEO0331.xml": "531a03e299051de3a77a605f452083eed341928464d3375154668e8f0be2fad7",
+        "BTEO0332.xml": "1d48d96479a0a47712d6ce517d505318d3b183daafcfa3f22365aa076785ddd6",
+        "BTEO0334.xml": "efc30bce01926653a83a86cf14f00f92299b7f673839d54120085647146abfbc",
+        "BTEO0336.xml": "b4999e3efa2144334937effbe22ba7dda76b215adf260b5074c253fe7eaa4653",
+        "BTEO0338.xml": "6f3265ab927133e098a30800669fc6b0387d8f84ed20e16589aee4d24277d3c8",
+        "BTEO0339.xml": "43d1b08c2e7effa960a061a1e9dd75ec7ca39de850fe0ebe251c179740ee04ce",
+        "BTEO0340.xml": "4cc037f6bb9251bdbb4b2ef5d6bc9590766f84e926f06b5683e109db77cf654c",
+        "BTGO0341.xml": "f6b85393435c548c204c0bdab832d811ad2976cb7c928b6dd4fc3acf3bcb2dd9",
+        "BTGO0342.xml": "b7381098d551d10ea39383512a3f4a56a6e69f450426456c5c7e5a140881a4fc",
+        "BTGO0343.xml": "a30af69d2fa65ea29008b3cc929ff5a59bb562c1b506920fe6d3b8a7867cc800",
+        "BTGO0344.xml": "6fb021fbc24815cfd57443191308b8ea27005216621ebfbf0cb01110567d0661",
+        "BTGO0345.xml": "ba74ca0c3269a4afdc618b3017a170f2b59ea9dcab9e52e3163b17a62699d7be",
+        "BTGO0346.xml": "452a4b15d8b8f26bb69bea430e2d2cff32db711aeba749a5053cd20c362a945c",
+        "BTGO0347.xml": "422287a1d026b8d08562a2832dd7b0de9aa3ae38678fa36b8c8c402c1857d83e",
+        "BTGO0348.xml": "54e3ee5d18af6f262cfe3bee3260c3f7d8344f88c58c56652755305a7bad79ed",
+        "BTGO0349.xml": "027a1a0d8dfb0181d70ef8ba50e5aae3e03dcf298ea0a40f1bd549dc4946d565",
+        "BTGO0350.xml": "169548f635e2af24fab0043d63edfba1e688eccbcb29649646293de5656aa303",
+        "BTGO0351.xml": "4b8b193251109ede11f4424a045fa1b7b15ad26ffadde1c2e71ead5d7f6f8019",
+        "BTGO0352.xml": "2c3beb2eccaf0739a9a2e6999cf5c924ab46a5579dc5e07c557478b8c51bb80f",
+        "BTGO0353.xml": "0994a1a39fd92ab629a53c0e6b7fcb65fc2947b258d08c3cd3605398a6a1151a",
+        "BTGO0354.xml": "87e24f0c635b58ed8af2812712fe6647808dcb40b80857548d8283d4cfe7b35f",
+        "BTGO0355.xml": "5a78a7e793d027aa83c48f22b559bc7270622bc429f08b9f75664a7d413e0831",
+        "BTGO0356.xml": "61184393bb2aab425ef90314388725182d0ecc0f7b29aecd8ebadd0292dc6795",
+        "BTGO0357.xml": "07afc58f8e5524d99bbd6e16095299a9026589533e2da8e68e8a1b45d1e7c1f8",
+        "BTGO0360.xml": "35621bd01909fb431cf14d7389339733793f4df5e90b5a3d21855ea306ba0893",
+        "BTGO0361.xml": "12872b154e2ce9764fc5408b2873c77a24a0099351aca151d6bd5b7074835139",
+        "BTGO0362.xml": "74a9ff5cf25f4764bc0bee4268ff31f7748e360bf40b02f2b3455897a3f6f1b6",
+        "BTGO0363.xml": "2c190d331dc0fa9100c71f5d0abad17fa9fc757838ce6d97f33c067eac2f1905",
+        "BTGO0364.xml": "210f990cc874ddcfccc0ea2b7e9d8c6223b23e7a269a1131a6bc0bc1d9f0987b",
+        "BTHO0099.xml": "3c2e2e2c1d18167b621250c6e30041cb91430a61cfee7a418d926705d68fcd0e",
+        "BTHO0100.xml": "7705f7704ed79b1c715e16af07f5bcf440ace827d65667961fc322cb42b63834",
+        "BTHO0101.xml": "0b6212c6116d0a3d66d136ef8f07d8cf2a2762fabeeb5676629eb3b620e6492d",
+        "BTHO0102.xml": "04b8f41e5fa4b2d7861661ce51fb77d0149a49cd267a72118aa1bb63f3c75362",
+        "BTHO0103.xml": "c95d2fba3d1518468dea35441e276fe5997415578bb8f307a0ac198e246ff5b9",
+        "BTHO0104.xml": "7ea9e9002c2f6eae04675c6f6de114d2fa6ccf0ef7d0a158ea9fe8aed8b86ae6",
+        "BTHO0105.xml": "59bb9d1abaf8d58e4ec26c464312370ea346f72f4bc6facd9e8c4e60a522d177",
+        "BTHO0106.xml": "8f5919e98fbce917c12539fe85cb7a50ae4c3703dd1312b41b065fb669f848d9",
+        "BTHO0110.xml": "d432778df4f9a006c131d376439837b73f809372812b1b78e45738ee5e57388f",
+        "BTHO0111.xml": "85bc2a198192a561cb38f0c2babf58ffe6e904b97c4901b0a8082aa54ba71212",
+        "BTHO0112.xml": "17590bfcdf9df1568732568328d8bd9ca53075de35b22b1a38349baebe6a8292",
+        "BTHO0114.xml": "4de8c8481231411d6e97d0e7c94d8c6f20e4b538838fde9fc797bd8396f48e17",
+        "BTHO0115.xml": "527f990854856e5b6de1b816800375118600cd33fa76dd41879bfc531fa58457",
+        "BTHO0116.xml": "594eefd301f9750cb48e5921d2018bce39019c938578b7d4a157ffb37e382088",
+        "BTHO0117.xml": "01bdadfce1dbfaf6a87d1ef8e321c9ecfbd7a6235caae67d91578461b5935cd2",
+        "BTHO0118.xml": "0cbeba96de24df659b8e5af3a9fb3dbe25a6df2808959543d52777f20b9e4605",
+        "BTHO0119.xml": "eac00f6812dda1743e4c8c407cea607d2989dba440b62d0861df31030a4ca37f",
+        "BTHO0120.xml": "715fb657440204256d1c697275b0229197cc695ab908896c5837d658b8b0a970",
+        "BTHO0121.xml": "cfd64c6f00b74effb6aeb43480b6212b3c4c81222a3efeeb6ee64f672751b202",
+        "BTHO0122.xml": "3816547e93fcc268f759ddb044e751d27a58f62a8525ccc1b2d0cc1adc4e9823",
+        "BTHO0124.xml": "4efe200a097d440b5ea428481147cc2e329b72a45eef95f50581280e5457b80e",
+        "BTHO0125.xml": "c6f6d04afe1dd2ff69e4243870669f5bc16e320bd6857874ca09633fad939abc",
+        "BTHO0126.xml": "86530e35e432e4fd24ce223f54ee3d70316f4bff8587588b16170575ad81de18",
+        "BTHO0129.xml": "7daad1befd99a49a60fee63a71c4f5c920dc42814f70a339beab1d7fa1986a8e",
+        "BTHO0130.xml": "114d86377605cf0bf129152bd3b2bd9f96e6c9bfe2e9ce12b7ff4f6252a7c0fb",
+        "BTHO0131.xml": "4107216a768bfee8a975d3ed4fca247d559409a445938c56748caa33e859d375",
+        "BTHO0132.xml": "ba096ec9e3585dd5931c89cd355c7f7b20d1f93837cd8f3a1e98127ecb4d98da",
+        "BTHO0133.xml": "8ca9976ef5488fc7d8be2e6edf6f05454fcdc8b1a6bde065e23a89117d7715ab",
+        "BTHO0134.xml": "da301b2b0ed63ccdf2e57fe52d5369f5c23eb635e4123add9bf096897c672019",
+        "BTHO0135.xml": "ab8df14d7b095fe648ce04c47e6613c2fcdd434062e0e5c5fba1db06d29a1c12",
+        "BTHO0136.xml": "3f1e23d872743a2e9d92b037a90b2d365292107b546acfd785ef3a72030cfdee",
+        "BTHO0138.xml": "b01a91eaa6cb19922ea50991d0f14a86d43646ae1c6a8a50427b6112c7588fbe",
+        "BTHO0139.xml": "c1ad1a9574d106e98478d6fbfe289f28db5e454d3f3763f8caf73c1c3ede44bf",
+        "BTHO0140.xml": "0760ba1a3762b8a7e3d678fe00961957395d0a845458dadcf0f4ffc4211a7672",
+        "BTHO0365.xml": "f3d4dce237d429ddb4f324ffbb39048e39faf9fa55b57d7ae36b28ff4625f10a",
+        "BTHO0366.xml": "ec3819708e5d3cdd5a0a559e7f7facd469162709403ecdbf9e8c2f4a171ee2fd",
+        "BTHO0367.xml": "0aebe068da568ab11787764ddb31fa113e9ec01a29aea5c7e7a411db653981ee",
+        "BTHO0368.xml": "820af1cf41cc51fc7e896568137751634f3b996ab0d6dfcda5dfd1f39353ef14",
+        "BTHO0369.xml": "d331c4b5071c56ad14b19f7bdbe1f635ca09de89f51cd626b27a91bf527b0c41",
+        "BTHO0370.xml": "e1c8dff0f8b629f6a62c42826e79a542e33e8562bd622ee8a87335f1f11f8646",
+        "BTHO0371.xml": "d140164b830a643adfe2432a7f41668e41903269ca42349e11686623bec6f082",
+        "BTHO0375.xml": "6cb69853430523b15ee6e04289a4c47163e48a54f60e18aa516465245bfe4e48",
+        "BTHO0376.xml": "f29447352555ac1d7cc4014c21eff2159675b864d3f4f597da5286c954581c73",
+        "BTHO0377.xml": "225763108adab986899a3eb24cdd4fb5e046ddf19ef336c97ad7c741a25d8662",
+        "BTHO0378.xml": "d15ae4690ef6d5096e6c802a52c45584b940823ee61e056e93ecf17095e866f9",
+        "BTHO0379.xml": "b7ba01eda0166187818592a1279aacfa5cdbc018235f24d15fa39d632a4233d3",
+        "BTHO0381.xml": "614ce2dfa96d1e60b4f6066854e3a6861075b9b1dc5171d9bb2337418578c1cd",
+        "BTHO0382.xml": "ecc26a68fd6bf65707b01f7e732d5dff3dc994933de0a376a15b1984478f98d1",
+        "BTHO0383.xml": "75a5e33b31563ecc5303a8bec967d388cd1f8c4782fb5f3be0741ebdd9e3ce61",
+        "BTHO0384.xml": "caf1f91b1b9263bc283c85950b8c3a0b63d27efcd980550c7140c66cfa9e3d52",
+        "BTHO0385.xml": "928c57ca96470915f11ec424e0df9e3dbd72ff07e77beac4f9081338b7873105",
+        "BTHO0386.xml": "ce820eaa0cc44187f21d821edc8d0ab573cfded6fd9e2dd0608d7b55805914bc",
+        "BTHO0387.xml": "b34fc9a5aeb9039e78b004c1b97c7482b08cee7dc97cf7eece5dc6e53458f557",
+        "BTHO0388.xml": "1d9369709e4fedd33df3d90df274e54c827db7fe70c8510d18449260f87a0629",
+        "BTHO0389.xml": "23860ace7455f7c982b35ef97a1b13d311a25b6f7fa07ba246c42a5611d8f157",
+        "BTHO0390.xml": "7441b8d4c23fa812c46461e63ad4c5a2b3a5451931eacadf120263efc30a9b0c",
+        "BTHO0391.xml": "f8f806c6ba586d631a279358c9434a5c76bf9918ed70676178c4963dbdcb9786",
+        "BTHO0392.xml": "dd587c267af3c93166ef921b815febd090ccf7c721bf07685a6c84b02b9b14ef",
+        "BTHO0393.xml": "7727f952a9079962dd4a7eb38bab784fb7ef8f864a2dc4ae8e6fd48301336bc0",
+        "BTHO0394.xml": "2d7a55db146157fe302b924e63403cb55514aef9d35fbebdb6d368625ae526a0",
+        "BTHO0395.xml": "bdf0860d3dc4e600d0772a613c080e20f58addb7ba2794f76e226f74dea1c883",
+        "BTHO0396.xml": "7d44a4fca0b2b61f507721d452c2217446be2487a0698093c5487ecd8e26ed68",
+        "BTHO0397.xml": "5edf2f65a6109c36496ce612f17c3b4942c16b56cf11a9e594288d7919200808",
+        "BTHO0398.xml": "867b8a86833393614de9644c4445c4d186203ca82f89189e33211a0743e40a23",
+        "BTHO0399.xml": "0e84b9182fef5dfa1ac8ccd38e2eccc5527c540dfce2acc8b98245dd88dd8f4b",
+        "BTHO0400.xml": "c46bdb1451515ce48b152f6292720b92e44984f5a68463ec477d252038c9ce33",
+        "BTHO0401.xml": "1e207cce7ead32dfaf56f42bf13fc35d2e91cedd1e122a02a603723c77c75381",
+        "BTHO0402.xml": "c718d22d67934f1d9ff2d8efa7cec2d9f2730052e4efdd14b85daefc59a83cc2",
+        "BTHO0404.xml": "aa80336af614b5686f41eb0abe31f659a1b12eeae74c01bbe9346e07339231c0",
+        "BTHO0405.xml": "da7efc67ceebd63309c9dfdf0981e6e92ebff08632457b9d0bc4f1e2623b2ef7",
+        "BTHO0413.xml": "91d39fe693d289d6387c4efd777e5f1c9d7c0ebc2d5e96616180c151005047a0",
+        "BTHO0414.xml": "83e93ca4086b98fe953381713914501c9c7315afde9952ce3540535abefd575c",
+        "BTHO0415.xml": "cfee60a3ff00a2080c89318c813bcc9f838a5c51621ee70f880a9b932a309512",
+        "BTHO0417.xml": "fbb95783b6d43c0efb72f2d4cc6c9d7bb56fecd19d27eb625664e83eeb579954",
+        "BTHO0419.xml": "05fcb9d6abf9af77d32ef5aae4765220199807776609f221fcb86c00f85d4fbc",
+        "BTHO0420.xml": "1e0d127bc7b3fb5b28b836280e1a24a2cec93f20d5ffc9c2cc3863be5593e0f8",
+        "BTHO0421.xml": "91db8654f0927c235492cf33741665d0afc888d4e37a3b86ee42a697c150f2f9",
+        "BTHO0422.xml": "5cfe500801b34b27c8f89effa9b28769622c58580e43ce132d6025509386d432",
+        "BTHO0423.xml": "9a422c3a1f485b7f8b82bb5d4721898178b04b3cbbb9aeeac798d756d53b8b77",
+        "BTHO0424.xml": "fc4eefe51f53dc25414e6d4e2f7ba5aed3d062a7c5fbfe18544d26e146fc2ec5",
+        "BTHO0425.xml": "d48368471eb9f91f9d2df0416d149df1bca59826d97aaf411b2f36a68b1913eb",
+        "BTHO0426.xml": "e0b00ca5e0af5b9c63e5b826984051b436e5a445a24334e7ddb43decbdc5daf2",
+        "BTHO0427.xml": "15c76ed9a2d4b4cab62fb7bf70d132de59b9746a012a5de26ca4d47b95ea30ce",
+        "BTHO0428.xml": "a5c1e20f35b3586ffa7f7ec95b28d57240f6920764c1b976b8e430a69726bee9",
+        "BTHO0429.xml": "7c33f65f8d8ce3ee605fac881013c3aaed95f61918f7622fc55affafb09326c9",
+        "BTHO0430.xml": "85bc66a95fd2820c9dffa1a1c3663386cd65fc215e7886469f31c88517301520",
+        "BTHO0433.xml": "249c486f13a2a0c86913aab0e9bca77d139f8c03a15d157ec26a15a6f8ea6d46",
+        "BTHO0434.xml": "10b0793995893c15928ab89a3de4a310cd315e4fa6bf1afac2f9cb26ed19a8f4",
+        "BTHO0435.xml": "8eb18f51babb13573c32b425a40c41f3829a95403858234ac6f95370bd3d51df",
+        "BTHO0440.xml": "ecfe79bc73c069d5c35708487619a2eaafd48aa8d26d6aee639f33da710e35a8",
+        "BTHO0442.xml": "96ae5db7d03cb07d4b6e4f754d2bf58c617ba8bd29dd285d952de37bfbd60b56",
+        "BTIO0141.xml": "1c2d021e116d096974a3f727db10f3946ce415ec556e39ba3702f3e4d1413143",
+        "BTIO0142.xml": "fd4b2d4ca1c21bba828d5414be6227d26656ea337e975c42cd8cba226108119b",
+        "BTIO0143.xml": "494ab84cd6d00f67c845f24ce499545c2ba80463c3cb5a95bf5705ccc18aeed1",
+        "BTIO0144.xml": "24089099e56a1c8e785b08ca8b65429b0605ee0783858066494c699c634d87d6",
+        "BTIO0145.xml": "be34b1fee0be72d233c89605d5b0aa1fda4bb545d2e0541a233b6336e252e2d1",
+        "BTJO0443.xml": "28a732260322968e334388dbf0760fec98ea5369b4600fa56d00032ebd058ea7",
+        "BTJO0444.xml": "97689d30f06df10dd77bb2d4307707eb5a48b5b1528c61dffdc6d413d32287fa",
+        "BTJO0445.xml": "39568fbd00011a2d39f20f0874ab292fc22789b8c50b9ca0afd9b4b6ad05dd95",
+        "BTJO0446.xml": "c91f805bb88b8577f2ccd65263effeeac5fea2e2a99173588af7e25cf261e2d5",
+        "BTJO0447.xml": "49b742fdc0a28b2147b36666b48ffd3d45ff07632c9c5f0ff39b2f2034784756"
+      },
+      "documents": {
+        "BTAA0003.xml": {
+          "chunks": 367,
+          "eojeols": 5207
+        },
+        "BTAA0004.xml": {
+          "chunks": 1367,
+          "eojeols": 22758
+        },
+        "BTAA0005.xml": {
+          "chunks": 3032,
+          "eojeols": 38966
+        },
+        "BTAA0006.xml": {
+          "chunks": 1393,
+          "eojeols": 22182
+        },
+        "BTAA0007.xml": {
+          "chunks": 1472,
+          "eojeols": 19064
+        },
+        "BTAA0008.xml": {
+          "chunks": 87,
+          "eojeols": 1141
+        },
+        "BTAA0009.xml": {
+          "chunks": 948,
+          "eojeols": 13051
+        },
+        "BTAA0010.xml": {
+          "chunks": 1039,
+          "eojeols": 13962
+        },
+        "BTAA0011.xml": {
+          "chunks": 3732,
+          "eojeols": 47893
+        },
+        "BTAA0012.xml": {
+          "chunks": 123,
+          "eojeols": 2075
+        },
+        "BTAA0013.xml": {
+          "chunks": 5262,
+          "eojeols": 70571
+        },
+        "BTAA0014.xml": {
+          "chunks": 1600,
+          "eojeols": 28086
+        },
+        "BTAA0015.xml": {
+          "chunks": 383,
+          "eojeols": 5371
+        },
+        "BTAA0016.xml": {
+          "chunks": 510,
+          "eojeols": 4812
+        },
+        "BTAA0155.xml": {
+          "chunks": 4801,
+          "eojeols": 60022,
+          "targets_above_edit_slot_limit": 2
+        },
+        "BTAA0156.xml": {
+          "chunks": 3955,
+          "eojeols": 48425,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTAA0157.xml": {
+          "chunks": 2584,
+          "eojeols": 28698
+        },
+        "BTAA0158.xml": {
+          "chunks": 2546,
+          "eojeols": 31251
+        },
+        "BTAA0159.xml": {
+          "chunks": 2379,
+          "eojeols": 29196,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTAA0160.xml": {
+          "chunks": 4070,
+          "eojeols": 43883
+        },
+        "BTAA0161.xml": {
+          "chunks": 1574,
+          "eojeols": 25856
+        },
+        "BTAA0162.xml": {
+          "chunks": 3478,
+          "eojeols": 48360
+        },
+        "BTAA0163.xml": {
+          "chunks": 3477,
+          "eojeols": 63453
+        },
+        "BTAB0169.xml": {
+          "chunks": 2877,
+          "eojeols": 30897,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTAB0170.xml": {
+          "chunks": 2318,
+          "eojeols": 26685
+        },
+        "BTAB0171.xml": {
+          "chunks": 1739,
+          "eojeols": 23719,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTAB0172.xml": {
+          "chunks": 1913,
+          "eojeols": 23284
+        },
+        "BTAB0173.xml": {
+          "chunks": 8156,
+          "eojeols": 90846,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTAB0174.xml": {
+          "chunks": 3775,
+          "eojeols": 51042,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTAD0187.xml": {
+          "chunks": 2870,
+          "eojeols": 34673
+        },
+        "BTAD0188.xml": {
+          "chunks": 2483,
+          "eojeols": 29904
+        },
+        "BTAD0189.xml": {
+          "chunks": 1391,
+          "eojeols": 13028
+        },
+        "BTAD0190.xml": {
+          "chunks": 2656,
+          "eojeols": 31698
+        },
+        "BTAE0199.xml": {
+          "chunks": 2546,
+          "eojeols": 35240
+        },
+        "BTAE0202.xml": {
+          "chunks": 2847,
+          "eojeols": 39991,
+          "targets_above_edit_slot_limit": 2
+        },
+        "BTAE0203.xml": {
+          "chunks": 2203,
+          "eojeols": 23501
+        },
+        "BTAE0204.xml": {
+          "chunks": 534,
+          "eojeols": 5612
+        },
+        "BTAE0205.xml": {
+          "chunks": 2529,
+          "eojeols": 35416,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTAE0206.xml": {
+          "chunks": 4689,
+          "eojeols": 68458
+        },
+        "BTAE0207.xml": {
+          "chunks": 4490,
+          "eojeols": 51081
+        },
+        "BTAL0058.xml": {
+          "chunks": 836,
+          "eojeols": 11645
+        },
+        "BTAL0059.xml": {
+          "chunks": 2823,
+          "eojeols": 24730
+        },
+        "BTAL0060.xml": {
+          "chunks": 519,
+          "eojeols": 3777
+        },
+        "BTAL0061.xml": {
+          "chunks": 350,
+          "eojeols": 3119
+        },
+        "BTAL0218.xml": {
+          "chunks": 1283,
+          "eojeols": 19820
+        },
+        "BTAZ0219.xml": {
+          "chunks": 1113,
+          "eojeols": 15529
+        },
+        "BTAZ0220.xml": {
+          "chunks": 1393,
+          "eojeols": 17137
+        },
+        "BTBA0233.xml": {
+          "chunks": 5303,
+          "eojeols": 67372
+        },
+        "BTBB0062.xml": {
+          "chunks": 2030,
+          "eojeols": 29359
+        },
+        "BTBB0063.xml": {
+          "chunks": 2851,
+          "eojeols": 38298
+        },
+        "BTBB0064.xml": {
+          "chunks": 3693,
+          "eojeols": 38573
+        },
+        "BTBB0235.xml": {
+          "chunks": 1823,
+          "eojeols": 22043
+        },
+        "BTBD0065.xml": {
+          "chunks": 3562,
+          "eojeols": 33816
+        },
+        "BTBD0066.xml": {
+          "chunks": 4589,
+          "eojeols": 46829
+        },
+        "BTBD0236.xml": {
+          "chunks": 9083,
+          "eojeols": 90195
+        },
+        "BTBE0237.xml": {
+          "chunks": 1944,
+          "eojeols": 28473
+        },
+        "BTBE0238.xml": {
+          "chunks": 436,
+          "eojeols": 5054
+        },
+        "BTBE0239.xml": {
+          "chunks": 2004,
+          "eojeols": 29947
+        },
+        "BTBE0240.xml": {
+          "chunks": 2347,
+          "eojeols": 32048
+        },
+        "BTBE0241.xml": {
+          "chunks": 395,
+          "eojeols": 5632
+        },
+        "BTBE0242.xml": {
+          "chunks": 343,
+          "eojeols": 5128
+        },
+        "BTBE0243.xml": {
+          "chunks": 434,
+          "eojeols": 5745
+        },
+        "BTBE0244.xml": {
+          "chunks": 955,
+          "eojeols": 13861
+        },
+        "BTBE0245.xml": {
+          "chunks": 518,
+          "eojeols": 7165
+        },
+        "BTBE0246.xml": {
+          "chunks": 78,
+          "eojeols": 1137
+        },
+        "BTBE0247.xml": {
+          "chunks": 424,
+          "eojeols": 6163
+        },
+        "BTBE0248.xml": {
+          "chunks": 639,
+          "eojeols": 9417
+        },
+        "BTBF0265.xml": {
+          "chunks": 5425,
+          "eojeols": 65502
+        },
+        "BTBF0269.xml": {
+          "chunks": 787,
+          "eojeols": 4986
+        },
+        "BTBF0270.xml": {
+          "chunks": 710,
+          "eojeols": 6196
+        },
+        "BTBF0271.xml": {
+          "chunks": 465,
+          "eojeols": 3751
+        },
+        "BTBF0272.xml": {
+          "chunks": 440,
+          "eojeols": 4702
+        },
+        "BTBG0273.xml": {
+          "chunks": 2252,
+          "eojeols": 30768
+        },
+        "BTBO0067.xml": {
+          "chunks": 2058,
+          "eojeols": 29329
+        },
+        "BTBO0068.xml": {
+          "chunks": 2155,
+          "eojeols": 29664
+        },
+        "BTBZ0069.xml": {
+          "chunks": 3291,
+          "eojeols": 41824
+        },
+        "BTBZ0070.xml": {
+          "chunks": 5603,
+          "eojeols": 65929
+        },
+        "BTBZ0071.xml": {
+          "chunks": 2695,
+          "eojeols": 30063
+        },
+        "BTBZ0072.xml": {
+          "chunks": 4858,
+          "eojeols": 54193
+        },
+        "BTBZ0274.xml": {
+          "chunks": 2028,
+          "eojeols": 23625
+        },
+        "BTDO0275.xml": {
+          "chunks": 2645,
+          "eojeols": 31453
+        },
+        "BTDO0276.xml": {
+          "chunks": 2038,
+          "eojeols": 24894
+        },
+        "BTDO0277.xml": {
+          "chunks": 2100,
+          "eojeols": 25185,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTDO0278.xml": {
+          "chunks": 2952,
+          "eojeols": 34315
+        },
+        "BTEO0075.xml": {
+          "chunks": 5387,
+          "eojeols": 49170
+        },
+        "BTEO0076.xml": {
+          "chunks": 4153,
+          "eojeols": 30360
+        },
+        "BTEO0079.xml": {
+          "chunks": 8957,
+          "eojeols": 58446
+        },
+        "BTEO0080.xml": {
+          "chunks": 6576,
+          "eojeols": 55619
+        },
+        "BTEO0081.xml": {
+          "chunks": 5346,
+          "eojeols": 49736
+        },
+        "BTEO0083.xml": {
+          "chunks": 7707,
+          "eojeols": 64573
+        },
+        "BTEO0084.xml": {
+          "chunks": 3364,
+          "eojeols": 34479
+        },
+        "BTEO0085.xml": {
+          "chunks": 2974,
+          "eojeols": 32578
+        },
+        "BTEO0087.xml": {
+          "chunks": 3037,
+          "eojeols": 31466
+        },
+        "BTEO0088.xml": {
+          "chunks": 6415,
+          "eojeols": 59128
+        },
+        "BTEO0089.xml": {
+          "chunks": 4045,
+          "eojeols": 64318
+        },
+        "BTEO0090.xml": {
+          "chunks": 7457,
+          "eojeols": 61956
+        },
+        "BTEO0091.xml": {
+          "chunks": 6887,
+          "eojeols": 56491
+        },
+        "BTEO0092.xml": {
+          "chunks": 7757,
+          "eojeols": 64040
+        },
+        "BTEO0093.xml": {
+          "chunks": 8809,
+          "eojeols": 77504
+        },
+        "BTEO0095.xml": {
+          "chunks": 5808,
+          "eojeols": 45777
+        },
+        "BTEO0279.xml": {
+          "chunks": 5508,
+          "eojeols": 56091
+        },
+        "BTEO0281.xml": {
+          "chunks": 4076,
+          "eojeols": 51141
+        },
+        "BTEO0282.xml": {
+          "chunks": 6574,
+          "eojeols": 54295
+        },
+        "BTEO0290.xml": {
+          "chunks": 8896,
+          "eojeols": 63641
+        },
+        "BTEO0291.xml": {
+          "chunks": 8350,
+          "eojeols": 52624
+        },
+        "BTEO0295.xml": {
+          "chunks": 5682,
+          "eojeols": 48221
+        },
+        "BTEO0300.xml": {
+          "chunks": 5865,
+          "eojeols": 55558
+        },
+        "BTEO0303.xml": {
+          "chunks": 7841,
+          "eojeols": 65737
+        },
+        "BTEO0308.xml": {
+          "chunks": 5516,
+          "eojeols": 47485
+        },
+        "BTEO0311.xml": {
+          "chunks": 1167,
+          "eojeols": 6507
+        },
+        "BTEO0312.xml": {
+          "chunks": 6136,
+          "eojeols": 49853
+        },
+        "BTEO0313.xml": {
+          "chunks": 10166,
+          "eojeols": 75215
+        },
+        "BTEO0314.xml": {
+          "chunks": 4423,
+          "eojeols": 40418
+        },
+        "BTEO0315.xml": {
+          "chunks": 4461,
+          "eojeols": 38899
+        },
+        "BTEO0319.xml": {
+          "chunks": 3482,
+          "eojeols": 28007
+        },
+        "BTEO0325.xml": {
+          "chunks": 868,
+          "eojeols": 6648
+        },
+        "BTEO0327.xml": {
+          "chunks": 608,
+          "eojeols": 5543
+        },
+        "BTEO0328.xml": {
+          "chunks": 608,
+          "eojeols": 6281
+        },
+        "BTEO0329.xml": {
+          "chunks": 7416,
+          "eojeols": 51544
+        },
+        "BTEO0331.xml": {
+          "chunks": 6027,
+          "eojeols": 50353
+        },
+        "BTEO0332.xml": {
+          "chunks": 5614,
+          "eojeols": 46318
+        },
+        "BTEO0334.xml": {
+          "chunks": 6153,
+          "eojeols": 56859
+        },
+        "BTEO0336.xml": {
+          "chunks": 2893,
+          "eojeols": 29038
+        },
+        "BTEO0338.xml": {
+          "chunks": 9952,
+          "eojeols": 64659
+        },
+        "BTEO0339.xml": {
+          "chunks": 7159,
+          "eojeols": 50395
+        },
+        "BTEO0340.xml": {
+          "chunks": 3474,
+          "eojeols": 38181
+        },
+        "BTGO0341.xml": {
+          "chunks": 3553,
+          "eojeols": 26449
+        },
+        "BTGO0342.xml": {
+          "chunks": 3576,
+          "eojeols": 20815
+        },
+        "BTGO0343.xml": {
+          "chunks": 3189,
+          "eojeols": 17912
+        },
+        "BTGO0344.xml": {
+          "chunks": 4839,
+          "eojeols": 61779
+        },
+        "BTGO0345.xml": {
+          "chunks": 6058,
+          "eojeols": 59911
+        },
+        "BTGO0346.xml": {
+          "chunks": 2734,
+          "eojeols": 35283
+        },
+        "BTGO0347.xml": {
+          "chunks": 2269,
+          "eojeols": 22254
+        },
+        "BTGO0348.xml": {
+          "chunks": 4518,
+          "eojeols": 50764
+        },
+        "BTGO0349.xml": {
+          "chunks": 3951,
+          "eojeols": 42354
+        },
+        "BTGO0350.xml": {
+          "chunks": 2453,
+          "eojeols": 25057
+        },
+        "BTGO0351.xml": {
+          "chunks": 2660,
+          "eojeols": 25430
+        },
+        "BTGO0352.xml": {
+          "chunks": 1785,
+          "eojeols": 18036
+        },
+        "BTGO0353.xml": {
+          "chunks": 2073,
+          "eojeols": 18648
+        },
+        "BTGO0354.xml": {
+          "chunks": 1193,
+          "eojeols": 15297
+        },
+        "BTGO0355.xml": {
+          "chunks": 946,
+          "eojeols": 12755
+        },
+        "BTGO0356.xml": {
+          "chunks": 1010,
+          "eojeols": 12464
+        },
+        "BTGO0357.xml": {
+          "chunks": 3813,
+          "eojeols": 23831
+        },
+        "BTGO0360.xml": {
+          "chunks": 2752,
+          "eojeols": 21604
+        },
+        "BTGO0361.xml": {
+          "chunks": 3590,
+          "eojeols": 21826
+        },
+        "BTGO0362.xml": {
+          "chunks": 3791,
+          "eojeols": 24995
+        },
+        "BTGO0363.xml": {
+          "chunks": 4884,
+          "eojeols": 36084
+        },
+        "BTGO0364.xml": {
+          "chunks": 2557,
+          "eojeols": 18893
+        },
+        "BTHO0099.xml": {
+          "chunks": 5450,
+          "eojeols": 76432
+        },
+        "BTHO0100.xml": {
+          "chunks": 11071,
+          "eojeols": 132376
+        },
+        "BTHO0101.xml": {
+          "chunks": 5620,
+          "eojeols": 70201
+        },
+        "BTHO0102.xml": {
+          "chunks": 2916,
+          "eojeols": 22219
+        },
+        "BTHO0103.xml": {
+          "chunks": 4438,
+          "eojeols": 52887
+        },
+        "BTHO0104.xml": {
+          "chunks": 4802,
+          "eojeols": 61177
+        },
+        "BTHO0105.xml": {
+          "chunks": 4178,
+          "eojeols": 51724
+        },
+        "BTHO0106.xml": {
+          "chunks": 3625,
+          "eojeols": 49574
+        },
+        "BTHO0110.xml": {
+          "chunks": 2483,
+          "eojeols": 32768
+        },
+        "BTHO0111.xml": {
+          "chunks": 3977,
+          "eojeols": 55025
+        },
+        "BTHO0112.xml": {
+          "chunks": 1555,
+          "eojeols": 22102
+        },
+        "BTHO0114.xml": {
+          "chunks": 3692,
+          "eojeols": 52358
+        },
+        "BTHO0115.xml": {
+          "chunks": 3827,
+          "eojeols": 32080
+        },
+        "BTHO0116.xml": {
+          "chunks": 4179,
+          "eojeols": 56165
+        },
+        "BTHO0117.xml": {
+          "chunks": 3800,
+          "eojeols": 51424
+        },
+        "BTHO0118.xml": {
+          "chunks": 1892,
+          "eojeols": 23680
+        },
+        "BTHO0119.xml": {
+          "chunks": 3632,
+          "eojeols": 43572
+        },
+        "BTHO0120.xml": {
+          "chunks": 3768,
+          "eojeols": 63267
+        },
+        "BTHO0121.xml": {
+          "chunks": 5893,
+          "eojeols": 71945
+        },
+        "BTHO0122.xml": {
+          "chunks": 3039,
+          "eojeols": 43859
+        },
+        "BTHO0124.xml": {
+          "chunks": 4203,
+          "eojeols": 61168
+        },
+        "BTHO0125.xml": {
+          "chunks": 3761,
+          "eojeols": 41330
+        },
+        "BTHO0126.xml": {
+          "chunks": 3749,
+          "eojeols": 46439
+        },
+        "BTHO0129.xml": {
+          "chunks": 3526,
+          "eojeols": 46476
+        },
+        "BTHO0130.xml": {
+          "chunks": 3684,
+          "eojeols": 42156
+        },
+        "BTHO0131.xml": {
+          "chunks": 871,
+          "eojeols": 11499
+        },
+        "BTHO0132.xml": {
+          "chunks": 1098,
+          "eojeols": 15283
+        },
+        "BTHO0133.xml": {
+          "chunks": 2746,
+          "eojeols": 36178
+        },
+        "BTHO0134.xml": {
+          "chunks": 3945,
+          "eojeols": 46427
+        },
+        "BTHO0135.xml": {
+          "chunks": 5243,
+          "eojeols": 46658
+        },
+        "BTHO0136.xml": {
+          "chunks": 3700,
+          "eojeols": 44598
+        },
+        "BTHO0138.xml": {
+          "chunks": 4622,
+          "eojeols": 75253
+        },
+        "BTHO0139.xml": {
+          "chunks": 2387,
+          "eojeols": 18595
+        },
+        "BTHO0140.xml": {
+          "chunks": 1235,
+          "eojeols": 18107
+        },
+        "BTHO0365.xml": {
+          "chunks": 589,
+          "eojeols": 5313
+        },
+        "BTHO0366.xml": {
+          "chunks": 473,
+          "eojeols": 5287
+        },
+        "BTHO0367.xml": {
+          "chunks": 3211,
+          "eojeols": 26723
+        },
+        "BTHO0368.xml": {
+          "chunks": 2537,
+          "eojeols": 31789
+        },
+        "BTHO0369.xml": {
+          "chunks": 4087,
+          "eojeols": 44617
+        },
+        "BTHO0370.xml": {
+          "chunks": 6699,
+          "eojeols": 58577
+        },
+        "BTHO0371.xml": {
+          "chunks": 6125,
+          "eojeols": 55985
+        },
+        "BTHO0375.xml": {
+          "chunks": 4454,
+          "eojeols": 51708
+        },
+        "BTHO0376.xml": {
+          "chunks": 4969,
+          "eojeols": 40866
+        },
+        "BTHO0377.xml": {
+          "chunks": 3833,
+          "eojeols": 57157
+        },
+        "BTHO0378.xml": {
+          "chunks": 2664,
+          "eojeols": 42867
+        },
+        "BTHO0379.xml": {
+          "chunks": 4180,
+          "eojeols": 58230
+        },
+        "BTHO0381.xml": {
+          "chunks": 2567,
+          "eojeols": 39591
+        },
+        "BTHO0382.xml": {
+          "chunks": 1997,
+          "eojeols": 25959
+        },
+        "BTHO0383.xml": {
+          "chunks": 1727,
+          "eojeols": 26996
+        },
+        "BTHO0384.xml": {
+          "chunks": 4825,
+          "eojeols": 45941
+        },
+        "BTHO0385.xml": {
+          "chunks": 2628,
+          "eojeols": 40173
+        },
+        "BTHO0386.xml": {
+          "chunks": 1876,
+          "eojeols": 21848
+        },
+        "BTHO0387.xml": {
+          "chunks": 5155,
+          "eojeols": 69222
+        },
+        "BTHO0388.xml": {
+          "chunks": 4592,
+          "eojeols": 51516
+        },
+        "BTHO0389.xml": {
+          "chunks": 2615,
+          "eojeols": 47546,
+          "targets_above_edit_slot_limit": 1
+        },
+        "BTHO0390.xml": {
+          "chunks": 3915,
+          "eojeols": 40970
+        },
+        "BTHO0391.xml": {
+          "chunks": 2677,
+          "eojeols": 34241
+        },
+        "BTHO0392.xml": {
+          "chunks": 5069,
+          "eojeols": 53395
+        },
+        "BTHO0393.xml": {
+          "chunks": 2946,
+          "eojeols": 34719
+        },
+        "BTHO0394.xml": {
+          "chunks": 1090,
+          "eojeols": 16251
+        },
+        "BTHO0395.xml": {
+          "chunks": 1928,
+          "eojeols": 25010
+        },
+        "BTHO0396.xml": {
+          "chunks": 5454,
+          "eojeols": 80080
+        },
+        "BTHO0397.xml": {
+          "chunks": 5277,
+          "eojeols": 75693
+        },
+        "BTHO0398.xml": {
+          "chunks": 2395,
+          "eojeols": 34380
+        },
+        "BTHO0399.xml": {
+          "chunks": 5259,
+          "eojeols": 42957
+        },
+        "BTHO0400.xml": {
+          "chunks": 2310,
+          "eojeols": 28075
+        },
+        "BTHO0401.xml": {
+          "chunks": 2352,
+          "eojeols": 28509
+        },
+        "BTHO0402.xml": {
+          "chunks": 5949,
+          "eojeols": 71231
+        },
+        "BTHO0404.xml": {
+          "chunks": 3415,
+          "eojeols": 40569
+        },
+        "BTHO0405.xml": {
+          "chunks": 3444,
+          "eojeols": 42293
+        },
+        "BTHO0413.xml": {
+          "chunks": 3357,
+          "eojeols": 29286
+        },
+        "BTHO0414.xml": {
+          "chunks": 4101,
+          "eojeols": 46965
+        },
+        "BTHO0415.xml": {
+          "chunks": 2054,
+          "eojeols": 35134
+        },
+        "BTHO0417.xml": {
+          "chunks": 2798,
+          "eojeols": 36321
+        },
+        "BTHO0419.xml": {
+          "chunks": 3686,
+          "eojeols": 46475
+        },
+        "BTHO0420.xml": {
+          "chunks": 4289,
+          "eojeols": 52455
+        },
+        "BTHO0421.xml": {
+          "chunks": 5142,
+          "eojeols": 77069
+        },
+        "BTHO0422.xml": {
+          "chunks": 2001,
+          "eojeols": 30324
+        },
+        "BTHO0423.xml": {
+          "chunks": 2660,
+          "eojeols": 42755
+        },
+        "BTHO0424.xml": {
+          "chunks": 3195,
+          "eojeols": 41265
+        },
+        "BTHO0425.xml": {
+          "chunks": 3302,
+          "eojeols": 48793
+        },
+        "BTHO0426.xml": {
+          "chunks": 2808,
+          "eojeols": 40739
+        },
+        "BTHO0427.xml": {
+          "chunks": 4089,
+          "eojeols": 40546
+        },
+        "BTHO0428.xml": {
+          "chunks": 4561,
+          "eojeols": 53665
+        },
+        "BTHO0429.xml": {
+          "chunks": 3098,
+          "eojeols": 34613
+        },
+        "BTHO0430.xml": {
+          "chunks": 2260,
+          "eojeols": 33912
+        },
+        "BTHO0433.xml": {
+          "chunks": 5601,
+          "eojeols": 79054
+        },
+        "BTHO0434.xml": {
+          "chunks": 4384,
+          "eojeols": 59321
+        },
+        "BTHO0435.xml": {
+          "chunks": 4652,
+          "eojeols": 55991
+        },
+        "BTHO0440.xml": {
+          "chunks": 844,
+          "eojeols": 8910
+        },
+        "BTHO0442.xml": {
+          "chunks": 355,
+          "eojeols": 5376
+        },
+        "BTIO0141.xml": {
+          "chunks": 2819,
+          "eojeols": 31781
+        },
+        "BTIO0142.xml": {
+          "chunks": 3568,
+          "eojeols": 33225
+        },
+        "BTIO0143.xml": {
+          "chunks": 2381,
+          "eojeols": 28195
+        },
+        "BTIO0144.xml": {
+          "chunks": 765,
+          "eojeols": 10795
+        },
+        "BTIO0145.xml": {
+          "chunks": 651,
+          "eojeols": 7390
+        },
+        "BTJO0443.xml": {
+          "chunks": 1979,
+          "eojeols": 25796
+        },
+        "BTJO0444.xml": {
+          "chunks": 395,
+          "eojeols": 5131
+        },
+        "BTJO0445.xml": {
+          "chunks": 653,
+          "eojeols": 9143
+        },
+        "BTJO0446.xml": {
+          "chunks": 740,
+          "eojeols": 11282
+        },
+        "BTJO0447.xml": {
+          "chunks": 825,
+          "eojeols": 12395
+        }
+      }
+    },
+    "selection": "completed three-epoch checkpoint; hybrid score weights tuned on development only"
+  },
+  "counts": {
+    "tokens": 433707,
+    "gold_morphemes": 992746,
+    "analysis_exact": 407748,
+    "segmentation_exact": 419983,
+    "xpos_sequence_exact": 409000,
+    "segmentation_matched_morphemes": 970418,
+    "segmentation_predicted_morphemes": 989259,
+    "realization_exact": 427231,
+    "realization_coverage": 433683
+  },
+  "metrics": {
+    "segmentation_f1": 0.9792286094131952,
+    "exact_full_analysis": 0.9401462277528377,
+    "restoration_exact": 0.9850682603693277,
+    "restoration_coverage": 0.9999446631020481
+  },
+  "model_sha256": {
+    "adapter.pt": "0e79e77b99b0c9bef4992a0a6e52f067cbf5786838bfec83635dc6b5dd5cce8b"
+  },
+  "calibration": {
+    "epoch": 3,
+    "weights": [
+      1,
+      2,
+      4
+    ],
+    "sampled_eojeols": 46508,
+    "ambiguous_eojeols": 46399,
+    "sentence_sample_stride": 11,
+    "objective": "mean of segmentation F1 and exact eojeol XPOS",
+    "grid": [
+      {
+        "weights": [
+          0,
+          0
+        ],
+        "metrics": {
+          "analysis_exact": 0.8961038961038961,
+          "segmentation_exact": 0.9321622086522748,
+          "xpos_sequence_exact": 0.9212178549926894,
+          "segmentation_f1": 0.9567736488125855
+        }
+      },
+      {
+        "weights": [
+          0,
+          0.25
+        ],
+        "metrics": {
+          "analysis_exact": 0.9078223101401909,
+          "segmentation_exact": 0.9378171497376795,
+          "xpos_sequence_exact": 0.9332802958630774,
+          "segmentation_f1": 0.9614368932038835
+        }
+      },
+      {
+        "weights": [
+          0.25,
+          0
+        ],
+        "metrics": {
+          "analysis_exact": 0.9176055732347123,
+          "segmentation_exact": 0.9548894813795477,
+          "xpos_sequence_exact": 0.922077922077922,
+          "segmentation_f1": 0.9683663810887557
+        }
+      },
+      {
+        "weights": [
+          0,
+          0.5
+        ],
+        "metrics": {
+          "analysis_exact": 0.9125526791089705,
+          "segmentation_exact": 0.9403758493162466,
+          "xpos_sequence_exact": 0.9381611765717726,
+          "segmentation_f1": 0.96337300488975
+        }
+      },
+      {
+        "weights": [
+          0.25,
+          0.25
+        ],
+        "metrics": {
+          "analysis_exact": 0.9289369570826524,
+          "segmentation_exact": 0.9597273587339813,
+          "xpos_sequence_exact": 0.9336458243743012,
+          "segmentation_f1": 0.9721427773704374
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0
+        ],
+        "metrics": {
+          "analysis_exact": 0.9194332157908317,
+          "segmentation_exact": 0.9570611507697601,
+          "xpos_sequence_exact": 0.9219489120151372,
+          "segmentation_f1": 0.9696075337977234
+        }
+      },
+      {
+        "weights": [
+          0.25,
+          0.5
+        ],
+        "metrics": {
+          "analysis_exact": 0.9334953126343855,
+          "segmentation_exact": 0.9620280381869786,
+          "xpos_sequence_exact": 0.9382901866345575,
+          "segmentation_f1": 0.9739012189791657
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.25
+        ],
+        "metrics": {
+          "analysis_exact": 0.9306570912531178,
+          "segmentation_exact": 0.9616625096757547,
+          "xpos_sequence_exact": 0.9336028210200396,
+          "segmentation_f1": 0.9731475186947655
+        }
+      },
+      {
+        "weights": [
+          0,
+          1
+        ],
+        "metrics": {
+          "analysis_exact": 0.9162509675754709,
+          "segmentation_exact": 0.9428055388320289,
+          "xpos_sequence_exact": 0.9420099767781887,
+          "segmentation_f1": 0.9652472520800649
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "metrics": {
+          "analysis_exact": 0.9352584501591125,
+          "segmentation_exact": 0.9640276941601444,
+          "xpos_sequence_exact": 0.9382686849574267,
+          "segmentation_f1": 0.9749243553815743
+        }
+      },
+      {
+        "weights": [
+          1,
+          0
+        ],
+        "metrics": {
+          "analysis_exact": 0.9197772426249248,
+          "segmentation_exact": 0.9575126859895072,
+          "xpos_sequence_exact": 0.9215618818267824,
+          "segmentation_f1": 0.9696763765041673
+        }
+      },
+      {
+        "weights": [
+          0.25,
+          1
+        ],
+        "metrics": {
+          "analysis_exact": 0.9373656145179324,
+          "segmentation_exact": 0.9647587511825922,
+          "xpos_sequence_exact": 0.9422034918723661,
+          "segmentation_f1": 0.9759535977304082
+        }
+      },
+      {
+        "weights": [
+          1,
+          0.25
+        ],
+        "metrics": {
+          "analysis_exact": 0.9310441214414724,
+          "segmentation_exact": 0.9621355465726327,
+          "xpos_sequence_exact": 0.9335168143115163,
+          "segmentation_f1": 0.973427089605874
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          1
+        ],
+        "metrics": {
+          "analysis_exact": 0.9390857486883977,
+          "segmentation_exact": 0.9666724004472349,
+          "xpos_sequence_exact": 0.9422249935494968,
+          "segmentation_f1": 0.9769093620804408
+        }
+      },
+      {
+        "weights": [
+          1,
+          0.5
+        ],
+        "metrics": {
+          "analysis_exact": 0.9355594736389439,
+          "segmentation_exact": 0.9644792293798916,
+          "xpos_sequence_exact": 0.9381396748946418,
+          "segmentation_f1": 0.9752344687237422
+        }
+      },
+      {
+        "weights": [
+          0,
+          2
+        ],
+        "metrics": {
+          "analysis_exact": 0.9193042057280468,
+          "segmentation_exact": 0.9444181646168401,
+          "xpos_sequence_exact": 0.9452137266706803,
+          "segmentation_f1": 0.9666470711124283
+        }
+      },
+      {
+        "weights": [
+          1,
+          1
+        ],
+        "metrics": {
+          "analysis_exact": 0.9393437688139675,
+          "segmentation_exact": 0.9671024339898512,
+          "xpos_sequence_exact": 0.9421819901952352,
+          "segmentation_f1": 0.9772483250822277
+        }
+      },
+      {
+        "weights": [
+          2,
+          0
+        ],
+        "metrics": {
+          "analysis_exact": 0.9199492560419713,
+          "segmentation_exact": 0.9576846994065538,
+          "xpos_sequence_exact": 0.9213468650554744,
+          "segmentation_f1": 0.9695713384144862
+        }
+      },
+      {
+        "weights": [
+          0.25,
+          2
+        ],
+        "metrics": {
+          "analysis_exact": 0.9403328459619851,
+          "segmentation_exact": 0.966070353487572,
+          "xpos_sequence_exact": 0.9452997333792036,
+          "segmentation_f1": 0.9770329953308036
+        }
+      },
+      {
+        "weights": [
+          2,
+          0.25
+        ],
+        "metrics": {
+          "analysis_exact": 0.9311301281499957,
+          "segmentation_exact": 0.9622430549582868,
+          "xpos_sequence_exact": 0.932613743872022,
+          "segmentation_f1": 0.9731656388093042
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          2
+        ],
+        "metrics": {
+          "analysis_exact": 0.9420529801324503,
+          "segmentation_exact": 0.9680055044293455,
+          "xpos_sequence_exact": 0.9452782317020728,
+          "segmentation_f1": 0.9779799039900492
+        }
+      },
+      {
+        "weights": [
+          2,
+          0.5
+        ],
+        "metrics": {
+          "analysis_exact": 0.9356454803474671,
+          "segmentation_exact": 0.9645652360884149,
+          "xpos_sequence_exact": 0.9373226111636708,
+          "segmentation_f1": 0.9750809831623014
+        }
+      },
+      {
+        "weights": [
+          1,
+          2
+        ],
+        "metrics": {
+          "analysis_exact": 0.9422894985808893,
+          "segmentation_exact": 0.968414036294831,
+          "xpos_sequence_exact": 0.9452782317020728,
+          "segmentation_f1": 0.9782356228285429
+        }
+      },
+      {
+        "weights": [
+          2,
+          1
+        ],
+        "metrics": {
+          "analysis_exact": 0.9394512771996215,
+          "segmentation_exact": 0.9672314440526361,
+          "xpos_sequence_exact": 0.9418164616840113,
+          "segmentation_f1": 0.9772828854039138
+        }
+      },
+      {
+        "weights": [
+          0,
+          4
+        ],
+        "metrics": {
+          "analysis_exact": 0.9200567644276254,
+          "segmentation_exact": 0.9445686763567558,
+          "xpos_sequence_exact": 0.9461167971101746,
+          "segmentation_f1": 0.9667858669879893
+        }
+      },
+      {
+        "weights": [
+          2,
+          2
+        ],
+        "metrics": {
+          "analysis_exact": 0.9422679969037585,
+          "segmentation_exact": 0.9684570396490926,
+          "xpos_sequence_exact": 0.9449772082222413,
+          "segmentation_f1": 0.9782920345811242
+        }
+      },
+      {
+        "weights": [
+          4,
+          0
+        ],
+        "metrics": {
+          "analysis_exact": 0.9199492560419713,
+          "segmentation_exact": 0.9576846994065538,
+          "xpos_sequence_exact": 0.9213683667326051,
+          "segmentation_f1": 0.9696222440123103
+        }
+      },
+      {
+        "weights": [
+          0.25,
+          4
+        ],
+        "metrics": {
+          "analysis_exact": 0.9412574180786102,
+          "segmentation_exact": 0.9663068719360111,
+          "xpos_sequence_exact": 0.9462888105272211,
+          "segmentation_f1": 0.9772510835131091
+        }
+      },
+      {
+        "weights": [
+          4,
+          0.25
+        ],
+        "metrics": {
+          "analysis_exact": 0.9310871247957341,
+          "segmentation_exact": 0.9622000516040251,
+          "xpos_sequence_exact": 0.9325492388406296,
+          "segmentation_f1": 0.9731322990263919
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          4
+        ],
+        "metrics": {
+          "analysis_exact": 0.9429775522490754,
+          "segmentation_exact": 0.9681990195235228,
+          "xpos_sequence_exact": 0.9463103122043519,
+          "segmentation_f1": 0.9781824896257495
+        }
+      },
+      {
+        "weights": [
+          4,
+          0.5
+        ],
+        "metrics": {
+          "analysis_exact": 0.9355594736389439,
+          "segmentation_exact": 0.9645007310570225,
+          "xpos_sequence_exact": 0.9370430893609701,
+          "segmentation_f1": 0.9748897480232355
+        }
+      },
+      {
+        "weights": [
+          1,
+          4
+        ],
+        "metrics": {
+          "analysis_exact": 0.9431280639889912,
+          "segmentation_exact": 0.9685215446804851,
+          "xpos_sequence_exact": 0.9462243054958287,
+          "segmentation_f1": 0.9783418938815972
+        }
+      },
+      {
+        "weights": [
+          4,
+          1
+        ],
+        "metrics": {
+          "analysis_exact": 0.9393222671368366,
+          "segmentation_exact": 0.9671454373441128,
+          "xpos_sequence_exact": 0.9409133912445171,
+          "segmentation_f1": 0.9769773757414704
+        }
+      },
+      {
+        "weights": [
+          2,
+          4
+        ],
+        "metrics": {
+          "analysis_exact": 0.9432140706975144,
+          "segmentation_exact": 0.9687795648060549,
+          "xpos_sequence_exact": 0.946181302141567,
+          "segmentation_f1": 0.9785300520954825
+        }
+      },
+      {
+        "weights": [
+          4,
+          2
+        ],
+        "metrics": {
+          "analysis_exact": 0.9422464952266276,
+          "segmentation_exact": 0.9684785413262235,
+          "xpos_sequence_exact": 0.9446331813881482,
+          "segmentation_f1": 0.978293089456574
+        }
+      },
+      {
+        "weights": [
+          0,
+          8
+        ],
+        "metrics": {
+          "analysis_exact": 0.9190891889567386,
+          "segmentation_exact": 0.9437946159800464,
+          "xpos_sequence_exact": 0.9452137266706803,
+          "segmentation_f1": 0.9662011797518051
+        }
+      },
+      {
+        "weights": [
+          4,
+          4
+        ],
+        "metrics": {
+          "analysis_exact": 0.9430635589575987,
+          "segmentation_exact": 0.9687150597746624,
+          "xpos_sequence_exact": 0.9459017803388664,
+          "segmentation_f1": 0.978528591285077
+        }
+      },
+      {
+        "weights": [
+          8,
+          0
+        ],
+        "metrics": {
+          "analysis_exact": 0.9198847510105789,
+          "segmentation_exact": 0.9576416960522921,
+          "xpos_sequence_exact": 0.9213253633783435,
+          "segmentation_f1": 0.9696078288601844
+        }
+      },
+      {
+        "weights": [
+          0.25,
+          8
+        ],
+        "metrics": {
+          "analysis_exact": 0.9401608325449385,
+          "segmentation_exact": 0.9654038014965167,
+          "xpos_sequence_exact": 0.9452137266706803,
+          "segmentation_f1": 0.9765880111957704
+        }
+      },
+      {
+        "weights": [
+          8,
+          0.25
+        ],
+        "metrics": {
+          "analysis_exact": 0.9310011180872108,
+          "segmentation_exact": 0.9621355465726327,
+          "xpos_sequence_exact": 0.9324847338092371,
+          "segmentation_f1": 0.973093451817321
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          8
+        ],
+        "metrics": {
+          "analysis_exact": 0.9418379633611421,
+          "segmentation_exact": 0.9672529457297669,
+          "xpos_sequence_exact": 0.9452137266706803,
+          "segmentation_f1": 0.9775244315503525
+        }
+      },
+      {
+        "weights": [
+          8,
+          0.5
+        ],
+        "metrics": {
+          "analysis_exact": 0.9354519652532898,
+          "segmentation_exact": 0.9643932226713684,
+          "xpos_sequence_exact": 0.9369140792981853,
+          "segmentation_f1": 0.9748120373788199
+        }
+      },
+      {
+        "weights": [
+          1,
+          8
+        ],
+        "metrics": {
+          "analysis_exact": 0.9421174851638427,
+          "segmentation_exact": 0.9676614775952525,
+          "xpos_sequence_exact": 0.9452997333792036,
+          "segmentation_f1": 0.9778011041132105
+        }
+      },
+      {
+        "weights": [
+          8,
+          1
+        ],
+        "metrics": {
+          "analysis_exact": 0.9391932570740518,
+          "segmentation_exact": 0.967016427281328,
+          "xpos_sequence_exact": 0.9406983744732089,
+          "segmentation_f1": 0.9767911887167379
+        }
+      },
+      {
+        "weights": [
+          2,
+          8
+        ],
+        "metrics": {
+          "analysis_exact": 0.9422034918723661,
+          "segmentation_exact": 0.9678979960436914,
+          "xpos_sequence_exact": 0.9452782317020728,
+          "segmentation_f1": 0.9779453932212945
+        }
+      },
+      {
+        "weights": [
+          8,
+          2
+        ],
+        "metrics": {
+          "analysis_exact": 0.9421604885181044,
+          "segmentation_exact": 0.9683925346177001,
+          "xpos_sequence_exact": 0.9437731143029157,
+          "segmentation_f1": 0.9779328509434787
+        }
+      },
+      {
+        "weights": [
+          4,
+          8
+        ],
+        "metrics": {
+          "analysis_exact": 0.9421389868409736,
+          "segmentation_exact": 0.9680485077836071,
+          "xpos_sequence_exact": 0.9451707233164187,
+          "segmentation_f1": 0.9780607533414338
+        }
+      },
+      {
+        "weights": [
+          8,
+          4
+        ],
+        "metrics": {
+          "analysis_exact": 0.9430420572804679,
+          "segmentation_exact": 0.9687365614517932,
+          "xpos_sequence_exact": 0.9451062182850263,
+          "segmentation_f1": 0.9784266364701136
+        }
+      },
+      {
+        "weights": [
+          0,
+          16
+        ],
+        "metrics": {
+          "analysis_exact": 0.9182936269028984,
+          "segmentation_exact": 0.9431710673432527,
+          "xpos_sequence_exact": 0.9444611679711018,
+          "segmentation_f1": 0.9657403808783521
+        }
+      },
+      {
+        "weights": [
+          8,
+          8
+        ],
+        "metrics": {
+          "analysis_exact": 0.9421174851638427,
+          "segmentation_exact": 0.968070009460738,
+          "xpos_sequence_exact": 0.9449127031908489,
+          "segmentation_f1": 0.9780981451957849
+        }
+      },
+      {
+        "weights": [
+          16,
+          0
+        ],
+        "metrics": {
+          "analysis_exact": 0.9199062526877096,
+          "segmentation_exact": 0.9576846994065538,
+          "xpos_sequence_exact": 0.9213038617012127,
+          "segmentation_f1": 0.9696181271873832
+        }
+      },
+      {
+        "weights": [
+          0.25,
+          16
+        ],
+        "metrics": {
+          "analysis_exact": 0.93940827384536,
+          "segmentation_exact": 0.9646942461511998,
+          "xpos_sequence_exact": 0.9445256730024942,
+          "segmentation_f1": 0.9760567486152949
+        }
+      },
+      {
+        "weights": [
+          16,
+          0.25
+        ],
+        "metrics": {
+          "analysis_exact": 0.9310656231186033,
+          "segmentation_exact": 0.9622000516040251,
+          "xpos_sequence_exact": 0.9325277371634988,
+          "segmentation_f1": 0.9731231092702208
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          16
+        ],
+        "metrics": {
+          "analysis_exact": 0.9411069063386944,
+          "segmentation_exact": 0.9666293970929732,
+          "xpos_sequence_exact": 0.9445041713253634,
+          "segmentation_f1": 0.9770793548982736
+        }
+      },
+      {
+        "weights": [
+          16,
+          0.5
+        ],
+        "metrics": {
+          "analysis_exact": 0.9355164702846822,
+          "segmentation_exact": 0.9644577277027608,
+          "xpos_sequence_exact": 0.9369570826524469,
+          "segmentation_f1": 0.9748464022924306
+        }
+      },
+      {
+        "weights": [
+          1,
+          16
+        ],
+        "metrics": {
+          "analysis_exact": 0.9413434247871334,
+          "segmentation_exact": 0.9669519222499355,
+          "xpos_sequence_exact": 0.9445041713253634,
+          "segmentation_f1": 0.9773110509614497
+        }
+      },
+      {
+        "weights": [
+          16,
+          1
+        ],
+        "metrics": {
+          "analysis_exact": 0.9392577621054442,
+          "segmentation_exact": 0.9670809323127204,
+          "xpos_sequence_exact": 0.9407413778274706,
+          "segmentation_f1": 0.9768205646434662
+        }
+      },
+      {
+        "weights": [
+          2,
+          16
+        ],
+        "metrics": {
+          "analysis_exact": 0.9415154382041799,
+          "segmentation_exact": 0.9672744474068977,
+          "xpos_sequence_exact": 0.9445901780338867,
+          "segmentation_f1": 0.9775535890445575
+        }
+      },
+      {
+        "weights": [
+          16,
+          2
+        ],
+        "metrics": {
+          "analysis_exact": 0.9421819901952352,
+          "segmentation_exact": 0.968414036294831,
+          "xpos_sequence_exact": 0.9436871075943923,
+          "segmentation_f1": 0.9778689241595148
+        }
+      },
+      {
+        "weights": [
+          4,
+          16
+        ],
+        "metrics": {
+          "analysis_exact": 0.9414939365270492,
+          "segmentation_exact": 0.9674249591468135,
+          "xpos_sequence_exact": 0.9446546830652791,
+          "segmentation_f1": 0.9776734511381971
+        }
+      },
+      {
+        "weights": [
+          16,
+          4
+        ],
+        "metrics": {
+          "analysis_exact": 0.9429990539262062,
+          "segmentation_exact": 0.9686935580975317,
+          "xpos_sequence_exact": 0.944547174679625,
+          "segmentation_f1": 0.9781538416675982
+        }
+      },
+      {
+        "weights": [
+          8,
+          16
+        ],
+        "metrics": {
+          "analysis_exact": 0.9414294314956566,
+          "segmentation_exact": 0.9675109658553367,
+          "xpos_sequence_exact": 0.9444826696482326,
+          "segmentation_f1": 0.9777250701103782
+        }
+      },
+      {
+        "weights": [
+          16,
+          8
+        ],
+        "metrics": {
+          "analysis_exact": 0.9420529801324503,
+          "segmentation_exact": 0.9680485077836071,
+          "xpos_sequence_exact": 0.9439451277199622,
+          "segmentation_f1": 0.9779285606660801
+        }
+      },
+      {
+        "weights": [
+          16,
+          16
+        ],
+        "metrics": {
+          "analysis_exact": 0.9414294314956566,
+          "segmentation_exact": 0.96759697256386,
+          "xpos_sequence_exact": 0.9441386428141395,
+          "segmentation_f1": 0.9778067250580836
+        }
+      }
+    ],
+    "symbolic_context_scale": 0.5
+  },
+  "source_report_sha256": "fede891aa010efa6ea4793bc70f5856123b6f7379e59edeecafd47fcb691018a"
+}

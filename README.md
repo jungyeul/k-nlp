@@ -186,9 +186,8 @@ shortlist remains unavailable to the reranker.
 The optional download obtains our trained adapters and calibration from
 Zenodo and the shared pretrained base from Hugging Face at the
 pinned training revision. Both are cached. The base weights are approximately
-4.17 GB; the Penn and KAIST adapters are approximately 20 MB each. The base
-is shared across corpora. The prepared neural archive contains Penn and
-KAIST adapters; it does not include the earlier Sejong checkpoint.
+4.17 GB. Our adapter archive is approximately 61.7 MB and contains the
+trained Sejong, KAIST, and Penn models. All three share the same base.
 
 Installing `k_nlp[kanana]` installs the optional Python dependencies. The
 separate `download(backend="kanana")` call installs the model resources.
@@ -294,8 +293,9 @@ backend is **Rules + context**; **Rules + Kanana** adds neural reranking.
 
 Segmentation F1 matches canonical morpheme forms in order using the longest
 common subsequence. Exact full analysis requires the entire ordered
-form--tag sequence to match. These are saved experimental results; the
-prepared optional adapter archive currently covers Penn and KAIST.
+form--tag sequence to match. These are saved experimental results. The
+optional adapter archive includes the trained models and development
+calibration for all three schemes.
 
 Generation uses the symbolic engine independently of Kanana. Evaluated from
 reference morphemes and tags, with supported spelling variants accepted:

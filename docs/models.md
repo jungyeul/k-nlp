@@ -49,9 +49,9 @@ The downloader installs the symbolic resources if needed, obtains the
 trained adapters and calibration from Zenodo, and uses Hugging
 Face to obtain `kakaocorp/kanana-nano-2.1b-base` at revision
 `3d1ace1214dbebf52b9d2cd6f18b78857194d72b`. The shared base is approximately
-4.17 GB. Corpus-specific adapters are approximately 20 MB each. The prepared
-adapter archive contains Penn and KAIST models; the earlier Sejong
-checkpoint is not part of this archive.
+4.17 GB. The combined adapter archive is approximately 61.7 MB and contains
+Sejong (26.6 MB), KAIST (20.5 MB), and Penn (19.7 MB) adapters before
+compression. All three use the same pinned base.
 
 The original Kanana base remains on Hugging Face under its upstream
 CC BY-NC 4.0 license. It is not duplicated in our adapter archive. The

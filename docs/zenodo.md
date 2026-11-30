@@ -11,14 +11,15 @@ The model archives are prepared under `output/releases/0.1.1/zenodo/`:
 | File | Contents | Size |
 |---|---|---:|
 | `k_nlp-symbolic-models-0.1.0.tar.gz` | Sejong, KAIST, and Penn symbolic models and argument evidence | 24.4 MB |
-| `k_nlp-kanana-adapters-0.1.1.tar.gz` | Penn and KAIST trained adapters, native model configuration, and calibration | 37.2 MB |
+| `k_nlp-kanana-adapters-0.1.1.tar.gz` | Sejong, KAIST, and Penn trained adapters, native model configuration, and calibration | 61.7 MB |
 | `SHA256SUMS` | Checksums of those two archives | Text file |
 
 The symbolic data version remains 0.1.0 because its learned parameters are
 unchanged. The package version 0.1.1 adds the download/cache interface.
 No corpus documents, Stanza models, or pretrained Kanana base weights are
 included in these archives. The neural archive contains the completed
-Penn and KAIST adapters; it does not include the earlier Sejong checkpoint.
+Sejong, KAIST, and Penn adapters and their development-selected calibration. The Sejong checkpoint
+comes from the earlier full-training experiment; no retraining is required.
 
 ## Publish the record
 

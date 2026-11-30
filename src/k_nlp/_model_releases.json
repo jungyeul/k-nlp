@@ -16,9 +16,10 @@
     "version": "0.1.1",
     "filename": "k_nlp-kanana-adapters-0.1.1.tar.gz",
     "url": null,
-    "sha256": "c07a39af7728cc9f56e0126075db5eae67c4329fc3af81953c778a26e43a65d2",
+    "sha256": "6a4553806d43fbbc85c7925e087671baceabd908e66bed06b041fb52a0d64122",
     "local_path": "output/releases/0.1.1/zenodo/k_nlp-kanana-adapters-0.1.1.tar.gz",
     "schemes": [
+      "sejong",
       "kaist",
       "penn"
     ]

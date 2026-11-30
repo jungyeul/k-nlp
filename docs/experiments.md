@@ -212,7 +212,7 @@ Two optional neural approaches share the K-Surf generator:
 
 * `backend="kanana"`: the native symbolic chart and context model propose
   analyses, and a trained Kanana adapter reranks the frozen shortlist.
-  New experiments cover Penn and KAIST.
+  Released adapters cover Sejong, KAIST, and Penn.
 * `backend="stanza"`: a trained sentence/word tokenizer, native POS tagger,
   and canonical morpheme decoder. Experiments cover Sejong, Penn, and KAIST.
 
@@ -239,11 +239,16 @@ form = stanza_model.generate("나서/pvg+었/ep+다/ef").surface
 The Kanana model is `kakaocorp/kanana-nano-2.1b-base`, revision
 `3d1ace1214dbebf52b9d2cd6f18b78857194d72b`. Training uses LoRA and
 bidirectional character edit/tag heads, as in the earlier Sejong experiment.
-Three full epochs use only each corpus's training split. The adapter epoch
-and the symbolic/edit/tag score weights are selected on development exact
-full-analysis accuracy, with segmentation F1 breaking ties. The shortlist
+For Penn and KAIST, three full epochs use only the respective training
+split. The adapter epoch and the symbolic/edit/tag score weights are
+selected on development exact full-analysis accuracy, with segmentation
+F1 breaking ties. The shortlist
 is held fixed, and its symbolic first choice reproduces the baseline.
-Neural UPOS runs are deferred.
+The released Sejong model is the earlier full-training three-epoch
+checkpoint (seed 31), with its original development-selected edit/tag
+weights of 2 and 4 and symbolic context scale 0.5. Its legacy symbolic
+shortlist and score convention are retained during reranking. The newer
+Penn and KAIST experiments use seed 1111. Neural UPOS runs are deferred.
 
 The Stanza version is pinned to 1.11.1. Its POS tagger combines learned
 word embeddings, static Korean CoNLL-2017 vectors, independently trained

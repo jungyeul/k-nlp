@@ -68,6 +68,24 @@ class NeuralTests(unittest.TestCase):
         self.assertEqual(options[0][1][1],3)
         self.assertEqual(options[1][1][1],5)
 
+    def test_sejong_neural_candidates_preserve_legacy_scores_and_lexical_choice(self):
+        @dataclass(frozen=True)
+        class Candidate:
+            analysis: tuple
+        a = Candidate((("묻", "VV"), ("어", "EC")))
+        b = Candidate((("물", "VV"), ("어", "EC")))
+        c = Candidate((("묻어", "NNG"),))
+        pools = ((a, b, c),)
+        chart = SimpleNamespace(
+            proposal_pools=lambda words: (tuple(words.split() if isinstance(words, str) else words), (), pools),
+            select_sentence=lambda *_: (SimpleNamespace(choice=c),))
+        ranker = SimpleNamespace(scored_fronts=lambda *_: (((b, 17.0), (a, 9.0)),))
+        model = SimpleNamespace(chart=chart, legacy=ranker)
+        for text in (["묻어"], "묻어"):
+            surfaces, options = symbolic_options(model, text)
+            self.assertEqual(surfaces, ("묻어",))
+            self.assertEqual(options, (((c.analysis, 17.0), (b.analysis, 17.0), (a.analysis, 9.0)),))
+
     def test_token_budget_batches_keep_every_sentence(self):
         class Data:
             data=[SimpleNamespace(text=['x']*n) for n in (3,20,1,40,8,2)]
