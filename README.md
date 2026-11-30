@@ -2,6 +2,8 @@
 
 **K-Morph = K-POS + K-Surf**
 
+Source repository: [https://github.com/jungyeul/k-nlp](https://github.com/jungyeul/k-nlp).
+
 K-Morph combines **K-POS** for Korean morphological analysis and POS tagging
 with **K-Surf** for surface generation. Both support the native **Sejong**,
 **KAIST**, and **Penn Korean** annotation schemes through a common Python
@@ -20,17 +22,20 @@ grammatical editing, and downstream language processing.
 
 ## Installation
 
-Python 3.10 or later:
+Install from PyPI with Python 3.10 or later:
 
 ```sh
 pip install k_nlp
 ```
 
-For a locally built release:
+For a locally built release, install its wheel from the repository root:
 
 ```sh
 pip install dist/k_nlp-0.1.0-py3-none-any.whl
 ```
+
+See the [release guide](https://github.com/jungyeul/k-nlp/blob/main/docs/releasing.md)
+for instructions on building the wheel from a checkout.
 
 The base package has no third-party Python dependencies. Trained corpus
 models are installed separately. For morphological analysis, pass their
