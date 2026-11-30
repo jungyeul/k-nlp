@@ -17,7 +17,7 @@ To rebuild the release archives, follow the build steps below.
 python3 -m pip install -e '.[dev]'
 python3 -m unittest discover -s tests -v
 python3 -m build
-python3 -m twine check --strict dist/*.whl dist/*.tar.gz
+python3 -m twine check --strict dist/k_nlp-0.1.1-py3-none-any.whl dist/k_nlp-0.1.1.tar.gz
 ```
 
 The wheel contains the rule engine and required lexical TSV files. The
@@ -31,14 +31,25 @@ Use a fresh environment and work outside the checkout:
 
 ```sh
 python3 -m venv /tmp/k-nlp-wheel-test
-/tmp/k-nlp-wheel-test/bin/python3 -m pip install /absolute/path/to/dist/k_nlp-0.1.0-py3-none-any.whl
+/tmp/k-nlp-wheel-test/bin/python3 -m pip install /absolute/path/to/dist/k_nlp-0.1.1-py3-none-any.whl
 /tmp/k-nlp-wheel-test/bin/python -I -c 'from k_nlp import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'
 /tmp/k-nlp-wheel-test/bin/k-nlp generate '나서/VV+었/EP+다/EF'
 ```
 
 On Windows, use the environment's `Scripts` directory instead of `bin`.
 Test the source distribution in another clean environment as well.
-Model-dependent examples need the separately supplied trained model root.
+For model-dependent checks, install the prepared archive with
+`k_nlp.download(source="/absolute/path/to/model.tar.gz")`, then run analysis
+and untagged generation without a `models=` argument.
+
+## Configure model hosting
+
+Publish the prepared symbolic and optional adapter archives on Zenodo.
+Set each public file URL in `src/k_nlp/_model_releases.json`, retaining its
+pinned SHA-256. Rebuild the package after editing this catalog. Test
+`k_nlp.download()` in a clean environment outside the checkout, where no
+local archive can supply a fallback. Do this before uploading the pip
+release. See `zenodo.md` for the prepared assets and publication steps.
 
 ## Publish after release approval
 
@@ -47,9 +58,9 @@ model availability have been reviewed, a maintainer can upload the exact
 validated files using their own PyPI authentication:
 
 ```sh
-python3 -m twine upload --repository testpypi dist/*.whl dist/*.tar.gz
+python3 -m twine upload --repository testpypi dist/k_nlp-0.1.1-py3-none-any.whl dist/k_nlp-0.1.1.tar.gz
 # After testing the TestPyPI installation:
-python3 -m twine upload dist/*.whl dist/*.tar.gz
+python3 -m twine upload dist/k_nlp-0.1.1-py3-none-any.whl dist/k_nlp-0.1.1.tar.gz
 ```
 
 Keep credentials in a credential manager or the publisher environment,

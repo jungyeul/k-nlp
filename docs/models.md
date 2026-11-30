@@ -1,115 +1,97 @@
 # Model files
 
-The pip distribution includes the Python code, rule engine, and lexical
-TSV resources. Trained files are kept separately so symbolic generation
-stays lightweight and optional backbones are loaded only when requested.
-No model files are downloaded automatically by K-NLP's public API.
+The pip package contains code, linguistic rules, and lexical resources.
+Install trained resources separately with the library's download function.
 
-## Operations that work without model files
+## Default analysis and generation
 
 ```python
-from k_nlp import ksurf
-ksurf.generate("나서/VV+었/EP+다/EF").surface
-ksurf.generate("좋/paa+ㄴ/etm", pos="kaist").surface
-ksurf.generate("그/NPN+은/PAU", pos="penn").surface
+import k_nlp
+from k_nlp import kmorph, ksurf
+
+k_nlp.download()
+analyses = kmorph.analyze("그는 학교에 갔다.")
+print(ksurf.generate(analyses).surface)
+print(ksurf.generate("그+는 나이+를 묻+었+다", pos=None).surface)
 ```
 
-Tagged sentence generation extracts lexical evidence from the supplied
-morphemes using the included resources. If `realization/` argument counts
-are present, they supplement this evidence. Their absence does not prevent
-tagged generation; unresolved lexical readings remain explicit.
+The default download installs all three symbolic models (Sejong, KAIST,
+and Penn) plus compact argument evidence, approximately 24 MB compressed.
+It does not fetch a neural model. Downloads are checked against the pinned
+archive SHA-256 and the per-file manifest, then installed in a user cache.
+Repeated calls reuse intact files. No manual `tar` command is required.
 
-## Symbolic analysis and untagged generation
+The default cache is `~/.cache/k_nlp/models`. `K_NLP_HOME` changes its parent;
+`K_NLP_MODELS` selects a model root directly. Explicit `models=` arguments
+take precedence over both. Cache lookup is independent of the working
+directory. Corpus-native canonical forms and tags remain unchanged.
 
-Point `models=` or `K_NLP_MODELS` to a root with this layout:
+Tagged generation can also use the included rules without downloading
+counts. The downloaded argument resources supplement lexical decisions.
+
+## Optional Kanana reranking
+
+Install the optional Python dependencies, then download the neural resources:
+
+```sh
+python3 -m pip install 'k_nlp[kanana]'
+```
+
+```python
+import k_nlp
+from k_nlp import kmorph
+
+k_nlp.download(backend="kanana")
+analyses = kmorph.analyze("그는 학교에 갔다.", pos="penn", backend="kanana")
+```
+
+The downloader installs the symbolic resources if needed, obtains the
+trained adapters and calibration from Zenodo, and uses Hugging
+Face to obtain `kakaocorp/kanana-nano-2.1b-base` at revision
+`3d1ace1214dbebf52b9d2cd6f18b78857194d72b`. The shared base is approximately
+4.17 GB. Corpus-specific adapters are approximately 20 MB each. The prepared
+adapter archive contains Penn and KAIST models; the earlier Sejong
+checkpoint is not part of this archive.
+
+The original Kanana base remains on Hugging Face under its upstream
+CC BY-NC 4.0 license. It is not duplicated in our adapter archive. The
+pip extra installs dependencies; the download function obtains model files.
+
+## Local archives and offline use
+
+An existing archive can be installed through the same interface:
+
+```python
+k_nlp.download(source="dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz")
+```
+
+This also works before the public hosting URL is configured. A Git checkout
+finds that local archive automatically when it is available. The public
+release URLs and pinned checksums are stored in
+`src/k_nlp/_model_releases.json`; the Zenodo URLs must be set after the
+records are published, before publishing the pip release. No placeholder
+record identifier is treated as a working public download URL.
+
+For a custom archive, supply its expected SHA-256 explicitly. `models=`
+selects another installation root; pass that same root to inference or
+set `K_NLP_MODELS`. Existing different resources are replaced only with
+`force=True`. `K_NLP_OFFLINE=1` prevents remote downloads. With Kanana,
+`backbone=False` installs an adapter archive without obtaining the base.
+
+## Reproduction
+
+The downloader returns a model root with the existing native format:
 
 ```text
 models/
-  sejong/
-    native.json.gz
-    counts.json.gz
-    upos.json.gz
-    legacy-reranker.json.gz
-  kaist/
-    native.json.gz
-    counts.json.gz
-    upos.json.gz
-    reranker.json.gz
-  penn/
-    native.json.gz
-    counts.json.gz
-    upos.json.gz
-    reranker.json.gz
-  realization/
-    sejong-arguments.json.gz
-    kaist-arguments.json.gz
-    penn-arguments.json.gz
+  sejong/    native.json.gz, counts.json.gz, upos.json.gz, legacy-reranker.json.gz
+  kaist/     native.json.gz, counts.json.gz, upos.json.gz, reranker.json.gz
+  penn/      native.json.gz, counts.json.gz, upos.json.gz, reranker.json.gz
+  realization/  <scheme>-arguments.json.gz
+  kanana/    <scheme>/config.json, calibration.json, adapter.pt  (optional)
 ```
 
-Only the requested scheme is loaded. A reranker is used when present;
-without one, the available base ranking is used. Untagged generation
-requires only the selected morpheme inventory (`sejong/native.json.gz`
-for the public `pos=None` interface). It does not construct an analysis
-chart or load a neural model. Model files must come from a trusted source.
-
-The repository includes the separate symbolic model bundle at
-`dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz`. From the repository
-root, extract it before the first analysis call:
-
-```sh
-tar -xzf dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz
-```
-
-This creates the `models/` layout above. If you installed from PyPI without
-a repository checkout, obtain the
-[model bundle](https://github.com/jungyeul/k-nlp/raw/refs/heads/main/dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz),
-then extract it in your working directory:
-
-```sh
-tar -xzf k_nlp-symbolic-models-0.1.0.tar.gz
-```
-
-Use `models="models"` from that directory, or pass the absolute path to the
-extracted root. Relative paths are interpreted from the process's current
-working directory. The first analysis call builds an inverse index; later
-calls reuse the cached model.
-
-The bundle contains the Sejong, KAIST, and Penn symbolic models and compact
-argument evidence. It includes no corpus documents or neural weights. Its
-`models/manifest.json` records file hashes and schemes. These assets retain
-the provenance and applicable conditions of their source corpora. The pip
-wheel and source distribution remain independent of this model companion.
-
-The reproduction repository prepares and trains the models:
-
-```sh
-python -m k_nlp.morph.train --scheme kaist --data .data --models models
-python -m k_nlp.morph.train --scheme penn --data .data --models models
-python scripts/train_sejong.py --dataset "$CLEANED_SEJONG" --models models
-python -m k_nlp.morph.train_lexical --schemes sejong kaist penn --data .data --models models
-```
-
-See `experiments.md` for data preparation and the frozen experiment settings.
-
-## Kanana and Stanza
-
-Kanana analysis needs the symbolic files plus these scheme-specific files:
-
-```text
-models/kanana/<scheme>/config.json
-models/kanana/<scheme>/calibration.json
-models/kanana/<scheme>/adapter.pt
-```
-
-The adapter declares the pretrained backbone and revision. Kanana obtains
-that backbone through Hugging Face; set `K_NLP_OFFLINE=1` to require cached
-files. Installing `k_nlp[kanana]` installs Python dependencies only.
-
-Stanza needs its scheme-specific `config.json`, `morphemes.json.gz`, trained
-tokenizer, POS model, canonical decoder, and files named in that configuration.
-The file paths are relative to `models/stanza/<scheme>/`. This pipeline does
-not download missing checkpoints automatically. Use the training commands
-in `experiments.md` to reproduce them from authorized source corpora.
-
-The pip release does not contain neural checkpoints. Generation remains
-independent of these optional neural analysis backends.
+Model archives contain no corpus documents. Corpus preparation, training,
+and fixed-set evaluation commands are retained in `experiments.md`.
+Source corpora, pretrained backbones, and derived resources retain their
+respective provenance and applicable conditions.

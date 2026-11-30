@@ -2,15 +2,15 @@
 
 from functools import lru_cache
 from importlib.util import find_spec
-import os
 from pathlib import Path
 
 from .morph.model import KMorph
 from .morph.schemes import SCHEMES
+from ._model_paths import models_root
 
 
 class ModelNotFoundError(FileNotFoundError):
-    """The requested operation needs separately installed trained models."""
+    """The requested operation needs downloaded or explicitly supplied models."""
 
 
 def validate_pos(pos):
@@ -18,9 +18,6 @@ def validate_pos(pos):
         raise ValueError(f"pos must be one of {SCHEMES!r}; got {pos!r}")
     return pos
 
-
-def models_root(models=None):
-    return Path(models if models is not None else os.getenv("K_NLP_MODELS", "models")).expanduser().resolve()
 
 
 @lru_cache(maxsize=3)
@@ -39,9 +36,9 @@ def require_files(root, paths, pos, operation):
     missing = [str(root / path) for path in paths if not (root / path).is_file()]
     if missing:
         raise ModelNotFoundError(
-            f"{operation} with pos={pos!r} needs separately installed trained models. "
+            f"{operation} with pos={pos!r} needs model resources. "
             f"Missing: {', '.join(missing)}. "
-            "Pass models='/path/to/models' or set K_NLP_MODELS. "
+            "Run k_nlp.download() once, or pass models='/path/to/models' or set K_NLP_MODELS. "
             "See docs/models.md for the model layout and training commands."
         )
 

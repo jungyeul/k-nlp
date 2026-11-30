@@ -64,7 +64,7 @@ def generate(morphemes, pos=_DEFAULT_POS, *, models=None):
     conflicting scheme raises ValueError rather than reinterpreting their tags.
 
     Set pos=None for an untagged string such as '그+는 나이+를 묻+었+다'.
-    Tags are inferred from the separately trained Sejong morpheme inventory,
+    Tags are inferred from the downloaded Sejong morpheme inventory,
     then the whole sentence supplies lexical-disambiguation context.
 
     Generation never loads Kanana, Stanza, or their pretrained backbones.

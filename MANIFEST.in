@@ -1,5 +1,6 @@
 include LICENSE NOTICE README.md pyproject.toml
 recursive-include src *.py *.tsv py.typed
+include src/k_nlp/_model_releases.json
 recursive-include tests *.py
 recursive-include docs *.md
 recursive-include scripts *.py

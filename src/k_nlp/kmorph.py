@@ -1,7 +1,7 @@
 """K-Morph morphological analysis with native Sejong, KAIST, or Penn tags.
 
     from k_nlp import kmorph
-    analyses = kmorph.analyze("그는 학교에 갔다.", models="models")
+    analyses = kmorph.analyze("그는 학교에 갔다.")
 
 The rules backend is the lightweight default. Kanana and Stanza are optional
 backends and need their own trained checkpoints and dependencies.
@@ -32,8 +32,8 @@ def analyze(text, pos="sejong", *, backend="rules", models=None, device=None):
 
     pos: 'sejong', 'kaist', or 'penn'.
     backend: 'rules' (default), 'kanana', or 'stanza'.
-    models: root containing the separately trained model directories. If
-        omitted, K_NLP_MODELS is used, followed by ./models.
+    models: root containing trained model directories. If omitted, K_NLP_MODELS
+        is used, followed by the user cache populated by k_nlp.download().
     device: optional device understood by the selected neural backend.
 
     Strings use whitespace eojeol boundaries with the rules/Kanana backends.

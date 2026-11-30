@@ -48,7 +48,7 @@ The repository also includes the prebuilt wheel and source archive in
 `dist/`. From the repository root, install the wheel with:
 
 ```sh
-python3 -m pip install dist/k_nlp-0.1.0-py3-none-any.whl
+python3 -m pip install dist/k_nlp-0.1.1-py3-none-any.whl
 ```
 
 To rebuild those release files from the source:
@@ -61,33 +61,33 @@ python3 -m build
 See the [release guide](https://github.com/jungyeul/k-nlp/blob/main/docs/releasing.md)
 for package checks and publishing instructions.
 
-The base package has no third-party Python dependencies. Trained corpus
-models are installed separately. For morphological analysis, pass their
-root directory through `models=` or set `K_NLP_MODELS`; see
-[Model files](https://github.com/jungyeul/k-nlp/blob/main/docs/models.md).
-The package includes the K-Surf rules and lexical resources, so generation
-from tagged morphemes works without a model download or neural backbone.
+The pip package contains the Python library, linguistic rules, and lexical
+resources. Trained models are obtained separately through the library's
+download function.
 
-### Install the K-POS models
+### Download models once
 
-Before running morphological analysis, extract the separate symbolic model
-bundle from the repository root:
+After installation, run:
 
-```sh
-tar -xzf dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz
+```python
+import k_nlp
+
+k_nlp.download()
 ```
 
-This creates `models/sejong/`, `models/kaist/`, `models/penn/`, and the compact
-argument resources in `models/realization/`. The examples below then work
-with `models="models"`. If you installed only the PyPI package, download the
-[same model bundle](https://github.com/jungyeul/k-nlp/raw/refs/heads/main/dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz)
-and extract it in your working directory. You can instead supply the
-absolute path to an existing model root.
+This installs the Sejong, KAIST, and Penn symbolic resources used by both
+K-POS analysis and K-Surf generation. Models are cached in your user
+directory and found automatically; no manual archive extraction or
+`models=` path is needed. Repeated calls reuse verified files.
 
-These approximately 24 MB of compressed symbolic resources are separate
-from the pip package. They contain no neural backbone or adapter. Tagged
-K-Surf generation works without them; K-POS analysis and untagged generation
-need the appropriate trained morpheme inventory.
+The same setup is available from the command line:
+
+```sh
+python3 -m k_nlp download
+```
+
+For custom model directories, offline archives, and cache settings, see
+[Model files](https://github.com/jungyeul/k-nlp/blob/main/docs/models.md).
 
 ## K-POS morphological analysis and POS tagging
 
@@ -99,7 +99,7 @@ unit separated by whitespace):
 from k_nlp import kmorph
 
 text = "그는 학교에 갔다."
-analyses = kmorph.analyze(text, models="models")
+analyses = kmorph.analyze(text)
 
 for word in analyses:
     tagged = "+".join(f"{form}/{tag}" for form, tag in word.morphemes)
@@ -125,8 +125,8 @@ in `word.morphemes`, and competing analyses in `word.candidates`.
 Sejong is the default (`pos="sejong"`). Select KAIST or Penn explicitly:
 
 ```python
-kaist = kmorph.analyze(text, pos="kaist", models="models")
-penn = kmorph.analyze(text, pos="penn", models="models")
+kaist = kmorph.analyze(text, pos="kaist")
+penn = kmorph.analyze(text, pos="penn")
 ```
 
 For the sentence above, the trained models return these analyses:
@@ -157,7 +157,7 @@ supplied eojeol boundaries:
 
 ```python
 analyses = kmorph.analyze(
-    ["그는", "학교에", "갔다."], pos="sejong", models="models"
+    ["그는", "학교에", "갔다."], pos="sejong"
 )
 ```
 
@@ -171,17 +171,27 @@ python3 -m pip install 'k_nlp[kanana]'
 ```
 
 ```python
+import k_nlp
+
+k_nlp.download(backend="kanana")
 analyses = kmorph.analyze(
-    "그는 학교에 갔다.", pos="penn",
-    backend="kanana", models="models"
+    "그는 학교에 갔다.", pos="penn", backend="kanana"
 )
 ```
 
 Kanana scores canonical character edits and native POS labels in sentence
 context. It ranks the supplied candidates; an analysis excluded from the
-shortlist remains unavailable to the reranker. The trained adapters and
-pretrained backbone are separate from the pip package. Installing the extra
-installs dependencies, not model files.
+shortlist remains unavailable to the reranker.
+
+The optional download obtains our trained adapters and calibration from
+Zenodo and the shared pretrained base from Hugging Face at the
+pinned training revision. Both are cached. The base weights are approximately
+4.17 GB; the Penn and KAIST adapters are approximately 20 MB each. The base
+is shared across corpora. The prepared neural archive contains Penn and
+KAIST adapters; it does not include the earlier Sejong checkpoint.
+
+Installing `k_nlp[kanana]` installs the optional Python dependencies. The
+separate `download(backend="kanana")` call installs the model resources.
 
 `kmorph.clear_cache()` releases references to cached analysis models.
 
@@ -207,7 +217,7 @@ Pass the analysis records directly to K-Surf:
 ```python
 from k_nlp import kmorph, ksurf
 
-analyses = kmorph.analyze("그는 학교에 갔다.", models="models")
+analyses = kmorph.analyze("그는 학교에 갔다.")
 sentence = ksurf.generate(analyses)
 print(sentence.surface)
 # 그는 학교에 갔다.
@@ -259,7 +269,7 @@ before realization:
 
 ```python
 sentence = ksurf.generate(
-    "그+는 나이+를 묻+었+다", pos=None, models="models"
+    "그+는 나이+를 묻+었+다", pos=None
 )
 print(sentence.surface)
 # 그는 나이를 물었다
@@ -270,32 +280,46 @@ without loading a neural backbone.
 
 ## Reported evaluation
 
-The following results use each corpus's own test set. Analysis scores are
-from the **Rules + Kanana** experiments, not the default `rules` backend.
-Generation is evaluated independently from reference morphemes and tags;
-these are not analysis round-trip scores.
+The following analysis results use each corpus's own test set. The default
+backend is **Rules + context**; **Rules + Kanana** adds neural reranking.
 
-| Corpus | Segmentation F1 | Exact full analysis | Gold-input generation, variants accepted |
-|---|---:|---:|---:|
-| Sejong | 97.92% | 94.01% | 99.75% |
-| KAIST | 94.92% | 84.67% | 99.74% |
-| Penn | 94.69% | 89.83% | 98.59% |
+| Corpus | Backend | Segmentation F1 | Exact full analysis |
+|---|---|---:|---:|
+| Sejong | Rules + context | 95.69% | 89.21% |
+| Sejong | Rules + Kanana | 97.92% | 94.01% |
+| KAIST | Rules + context | 93.09% | 79.25% |
+| KAIST | Rules + Kanana | 94.92% | 84.67% |
+| Penn | Rules + context | 93.26% | 87.25% |
+| Penn | Rules + Kanana | 94.69% | 89.83% |
 
 Segmentation F1 matches canonical morpheme forms in order using the longest
 common subsequence. Exact full analysis requires the entire ordered
-form--tag sequence to match. Generation accepts supported spelling variants
-of the selected lexical reading, including contraction alternatives.
+form--tag sequence to match. These are saved experimental results; the
+prepared optional adapter archive currently covers Penn and KAIST.
+
+Generation uses the symbolic engine independently of Kanana. Evaluated from
+reference morphemes and tags, with supported spelling variants accepted:
+
+| Corpus | Gold-input generation |
+|---|---:|
+| Sejong | 99.75% |
+| KAIST | 99.74% |
+| Penn | 98.59% |
+
+These are not analysis round-trip scores. Generation accepts spelling
+variants of the selected reading, including contraction alternatives.
 A surface recovered only under a different lexical reading remains an error.
 See the reproduction notes and saved reports for the evaluation conditions.
 
 ## Command line
 
 ```sh
-k-nlp analyze --pos sejong --models models '그는 학교에 갔다.'
-k-nlp analyze --pos penn --models models '그는 학교에 갔다.'
+k-nlp download
+k-nlp analyze --pos sejong '그는 학교에 갔다.'
+k-nlp analyze --pos penn '그는 학교에 갔다.'
 k-nlp generate '나서/VV+었/EP+다/EF'
 k-nlp generate --pos kaist '좋/paa+ㄴ/etm'
-k-nlp generate --untagged --models models '나서+었+다'
+k-nlp generate --untagged '나서+었+다'
 python -m k_nlp --version
 ```
 

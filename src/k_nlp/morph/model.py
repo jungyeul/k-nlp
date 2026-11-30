@@ -16,6 +16,7 @@ from ._legacy.ksurf_jamo_analyzer import JamoAnalyzer,UPOSGuesser,form_features,
 from ._legacy.ksurf_jamo_context import CandidateFeatures,base_score,load_reranker
 from ._legacy.ksurf_local_context import window_events
 from .schemes import SCHEMES,UPOS_SCHEMES,rule_analysis,rule_tag,realization_pairs
+from .._model_paths import models_root
 from ._legacy.ksurf_analyzer import Edge
 from ._legacy.ksurf_jamo_analyzer import jamo_key
 
@@ -254,7 +255,7 @@ class KMorph:
         self.backend=backend
         self.device=device
         self.scheme=scheme
-        self.models=Path(models or os.getenv("K_NLP_MODELS","models"))
+        self.models=models_root(models)
         self._model=None
         self._generation_bridge=None
         self._lexical_evidence=None

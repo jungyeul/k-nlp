@@ -26,7 +26,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Text Processing :: Linguistic",
 ]
-dependencies = []
+dependencies = ["certifi>=2024.8.30"]
 
 [project.urls]
 Homepage = "https://github.com/jungyeul/k-nlp"
@@ -55,5 +55,5 @@ include = ["k_nlp*", "ksurf*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"k_nlp" = ["py.typed"]
+"k_nlp" = ["py.typed", "_model_releases.json"]
 "ksurf.lexicon" = ["data/*.tsv"]

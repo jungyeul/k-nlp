@@ -11,5 +11,6 @@ from . import kmorph, ksurf
 from .morph import KMorph
 from .types import SentenceAnalysis, SentenceGeneration
 from ._runtime import ModelNotFoundError
+from .downloads import download, ModelDownloadError
 
-__all__ = ["kmorph", "ksurf", "KMorph", "SentenceAnalysis", "SentenceGeneration", "ModelNotFoundError", "__version__"]
+__all__ = ["download", "ModelDownloadError", "kmorph", "ksurf", "KMorph", "SentenceAnalysis", "SentenceGeneration", "ModelNotFoundError", "__version__"]

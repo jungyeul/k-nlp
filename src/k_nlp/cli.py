@@ -5,12 +5,13 @@ import json
 import sys
 
 from . import __version__, kmorph, ksurf
+from .downloads import download
 from ._runtime import ModelNotFoundError
 
 
 def _options(parser):
     parser.add_argument("--pos", "--scheme", choices=("sejong", "kaist", "penn"), default="sejong")
-    parser.add_argument("--models", default=None, help="trained model root; defaults to K_NLP_MODELS or ./models")
+    parser.add_argument("--models", default=None, help="trained model root; defaults to K_NLP_MODELS or the downloaded user cache")
 
 
 def main(argv=None):
@@ -26,8 +27,20 @@ def main(argv=None):
     _options(generation)
     generation.add_argument("--untagged", action="store_true", help="infer POS tags from the Sejong inventory")
     generation.add_argument("text")
+    fetch = commands.add_parser("download", help="download and cache analysis/generation models")
+    fetch.add_argument("--backend", choices=("rules", "kanana"), default="rules")
+    fetch.add_argument("--models", default=None)
+    fetch.add_argument("--source", default=None, help="optional release archive path or URL")
+    fetch.add_argument("--sha256", default=None)
+    fetch.add_argument("--force", action="store_true")
+    fetch.add_argument("--no-backbone", action="store_true")
     args = parser.parse_args(argv)
     try:
+        if args.command == "download":
+            root = download(backend=args.backend, models=args.models, source=args.source,
+                            sha256=args.sha256, force=args.force, backbone=not args.no_backbone)
+            print(json.dumps({"models": str(root), "backend": args.backend}, ensure_ascii=False))
+            return 0
         if args.command == "analyze":
             result = kmorph.analyze(args.text, pos=args.pos, backend=args.backend, models=args.models, device=args.device)
         else:
@@ -42,7 +55,7 @@ def main(argv=None):
 
 def morph_main():
     """Backward-compatible k-morph executable plus the public subcommands."""
-    if sys.argv[1:] and sys.argv[1] in {"analyze", "generate", "--version"}:
+    if sys.argv[1:] and sys.argv[1] in {"analyze", "generate", "download", "--version"}:
         return main()
     from .morph.cli import main as legacy_main
     return legacy_main()
