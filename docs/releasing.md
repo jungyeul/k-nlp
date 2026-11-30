@@ -44,12 +44,16 @@ and untagged generation without a `models=` argument.
 
 ## Configure model hosting
 
-Publish the prepared symbolic and optional adapter archives on Zenodo.
-Set each public file URL in `src/k_nlp/_model_releases.json`, retaining its
-pinned SHA-256. Rebuild the package after editing this catalog. Test
-`k_nlp.download()` in a clean environment outside the checkout, where no
-local archive can supply a fallback. Do this before uploading the pip
-release. See `zenodo.md` for the prepared assets and publication steps.
+The 0.1.1 model release is published at
+<https://doi.org/10.5281/zenodo.24697757>. The catalog contains direct file
+URLs for the symbolic resources and all three Kanana adapters.
+
+For a new model release, publish the archives on Zenodo and update each
+public file URL and pinned SHA-256 in `src/k_nlp/_model_releases.json`.
+Rebuild the package after editing the catalog. Test `k_nlp.download()` in
+a clean environment outside the checkout, where no local archive can supply
+a fallback, before uploading the pip release. See `zenodo.md` for the model
+release contents and usage.
 
 ## Publish after release approval
 

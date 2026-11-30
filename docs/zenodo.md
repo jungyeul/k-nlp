@@ -6,13 +6,15 @@ cache. The original pretrained Kanana base stays on Hugging Face.
 
 ## Prepared upload files
 
-The model archives are prepared under `output/releases/0.1.1/zenodo/`:
+The model archives and their README are published in
+[Zenodo record 24697757](https://doi.org/10.5281/zenodo.24697757):
 
 | File | Contents | Size |
 |---|---|---:|
 | `k_nlp-symbolic-models-0.1.0.tar.gz` | Sejong, KAIST, and Penn symbolic models and argument evidence | 24.4 MB |
 | `k_nlp-kanana-adapters-0.1.1.tar.gz` | Sejong, KAIST, and Penn trained adapters, native model configuration, and calibration | 61.7 MB |
 | `SHA256SUMS` | Checksums of those two archives | Text file |
+| `README.md` | Documentation for the model resources | Text file |
 
 The symbolic data version remains 0.1.0 because its learned parameters are
 unchanged. The package version 0.1.1 adds the download/cache interface.
@@ -21,22 +23,15 @@ included in these archives. The neural archive contains the completed
 Sejong, KAIST, and Penn adapters and their development-selected calibration. The Sejong checkpoint
 comes from the earlier full-training experiment; no retraining is required.
 
-## Publish the record
+## Public model downloads
 
-1. Sign in at https://zenodo.org and create a new upload.
-2. Upload the two archives and their checksum file.
-3. Describe the resource as K-Morph Korean morphological analysis and generation model resources. Add the actual authors and affiliations, version information, corpus provenance, and source repository URL.
-4. Specify the licenses appropriate to the model assets. The Apache-2.0 code license is separate from external resources. Kakao's original Kanana base is CC BY-NC 4.0; record its model URL and pinned revision in the description.
-5. Publish the record and obtain its DOI and actual file-download URLs.
+The package catalog at `src/k_nlp/_model_releases.json` uses the direct
+file URLs returned by the public Zenodo record API. Both archive SHA-256
+values remain pinned to the prepared release. The record landing page is
+<https://doi.org/10.5281/zenodo.24697757>.
 
-Zenodo upload instructions: https://help.zenodo.org/docs/deposit/create-new-upload/
-
-## Connect the library
-
-Set `rules.url` and `kanana.url` in `src/k_nlp/_model_releases.json` to the
-actual public archive URLs. Retain the existing SHA-256 values. Use the
-archive file links, which return bytes, rather than the DOI landing page.
-Rebuild and check the package before publishing version 0.1.1 to PyPI.
+For future model updates, publish a new record version, update the file URLs
+and checksums in the catalog, and rebuild and verify the Python package.
 
 Then the standard user workflow is:
 

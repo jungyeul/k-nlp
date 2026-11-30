@@ -78,7 +78,8 @@ k_nlp.download()
 This installs the Sejong, KAIST, and Penn symbolic resources used by both
 K-POS analysis and K-Surf generation. Models are cached in your user
 directory and found automatically; no manual archive extraction or
-`models=` path is needed. Repeated calls reuse verified files.
+`models=` path is needed. Repeated calls reuse verified files. The model
+resources are archived on [Zenodo](https://doi.org/10.5281/zenodo.24697757).
 
 The same setup is available from the command line:
 

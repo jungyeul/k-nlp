@@ -3,7 +3,7 @@
   "rules": {
     "version": "0.1.0",
     "filename": "k_nlp-symbolic-models-0.1.0.tar.gz",
-    "url": null,
+    "url": "https://zenodo.org/api/records/24697757/files/k_nlp-symbolic-models-0.1.0.tar.gz/content",
     "sha256": "f03a0a9223db6e9462d32fcf0a7b5de8804eab15548b7ceadf79d9e0acc4fe71",
     "local_path": "dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz",
     "schemes": [
@@ -15,7 +15,7 @@
   "kanana": {
     "version": "0.1.1",
     "filename": "k_nlp-kanana-adapters-0.1.1.tar.gz",
-    "url": null,
+    "url": "https://zenodo.org/api/records/24697757/files/k_nlp-kanana-adapters-0.1.1.tar.gz/content",
     "sha256": "6a4553806d43fbbc85c7925e087671baceabd908e66bed06b041fb52a0d64122",
     "local_path": "output/releases/0.1.1/zenodo/k_nlp-kanana-adapters-0.1.1.tar.gz",
     "schemes": [

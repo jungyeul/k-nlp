@@ -65,12 +65,11 @@ An existing archive can be installed through the same interface:
 k_nlp.download(source="dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz")
 ```
 
-This also works before the public hosting URL is configured. A Git checkout
-finds that local archive automatically when it is available. The public
-release URLs and pinned checksums are stored in
-`src/k_nlp/_model_releases.json`; the Zenodo URLs must be set after the
-records are published, before publishing the pip release. No placeholder
-record identifier is treated as a working public download URL.
+The public model archives are published in
+[Zenodo record 24697757](https://doi.org/10.5281/zenodo.24697757).
+Their direct file URLs and pinned checksums are stored in
+`src/k_nlp/_model_releases.json`. Supplying a local archive avoids the
+network download while retaining the same integrity checks.
 
 For a custom archive, supply its expected SHA-256 explicitly. `models=`
 selects another installation root; pass that same root to inference or
