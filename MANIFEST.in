@@ -12,3 +12,4 @@ prune build
 prune dist
 prune .git
 global-exclude __pycache__ *.py[cod] .DS_Store
+global-exclude *.pt *.pth *.safetensors

@@ -8,3 +8,8 @@ __pycache__/
 build/
 dist/
 .DS_Store
+
+# Trained neural checkpoints stay outside version control.
+*.pt
+*.pth
+*.safetensors
