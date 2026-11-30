@@ -81,6 +81,14 @@ directory and found automatically; no manual archive extraction or
 `models=` path is needed. Repeated calls reuse verified files. The model
 resources are archived on [Zenodo](https://doi.org/10.5281/zenodo.24697757).
 
+Archive downloads show a progress bar with transferred bytes, download speed,
+and estimated time remaining when the file size is available. To hide it:
+
+```python
+k_nlp.download(progress=False)
+```
+
+
 The same setup is available from the command line:
 
 ```sh

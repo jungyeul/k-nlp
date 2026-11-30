@@ -83,25 +83,32 @@ def _source(release, source):
     )
 
 
-def _obtain(source, target):
+def _obtain(source, target, *, progress=True, label=None):
     value = str(source)
     scheme = urlparse(value).scheme.lower()
     if scheme in {"http", "https"}:
         if os.getenv("K_NLP_OFFLINE", "0") == "1":
             raise ModelDownloadError("K_NLP_OFFLINE=1 prevents model downloads; use a local archive or cached models")
         import certifi
+        from tqdm.auto import tqdm
         context = ssl.create_default_context(cafile=certifi.where())
         request = Request(value, headers={"User-Agent": f"k_nlp/{__version__} (+https://github.com/jungyeul/k-nlp)"})
         with closing(urlopen(request, timeout=60, context=context)) as stream, target.open("wb") as out:
-            length = stream.headers.get("Content-Length")
-            if length and int(length) > _MAX_BYTES:
+            header = stream.headers.get("Content-Length")
+            length = int(header) if header else None
+            if length is not None and length > _MAX_BYTES:
                 raise ModelDownloadError("model archive exceeds the supported download size")
-            size = 0
-            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                size += len(chunk)
-                if size > _MAX_BYTES:
-                    raise ModelDownloadError("model archive exceeds the supported download size")
-                out.write(chunk)
+            name = label or Path(urlparse(value).path).name or "model archive"
+            with tqdm(total=length, desc=f"Downloading {name}", unit="B",
+                      unit_scale=True, unit_divisor=1024, dynamic_ncols=True,
+                      mininterval=0.2, miniters=1, disable=not progress) as bar:
+                size = 0
+                for chunk in iter(lambda: stream.read(64 * 1024), b""):
+                    size += len(chunk)
+                    if size > _MAX_BYTES:
+                        raise ModelDownloadError("model archive exceeds the supported download size")
+                    out.write(chunk)
+                    bar.update(len(chunk))
     elif scheme and not Path(value).is_file():
         raise ModelDownloadError("source must be a local archive or an HTTP(S) download URL")
     else:
@@ -204,7 +211,7 @@ def _backbone(root):
                           local_files_only=os.getenv("K_NLP_OFFLINE", "0") == "1")
 
 
-def download(*, backend="rules", models=None, source=None, sha256=None, force=False, backbone=True):
+def download(*, backend="rules", models=None, source=None, sha256=None, force=False, backbone=True, progress=True):
     """Install models once; inference finds the cache automatically.
 
     download() installs the Sejong, KAIST, and Penn symbolic resources for
@@ -217,7 +224,10 @@ def download(*, backend="rules", models=None, source=None, sha256=None, force=Fa
     Existing different model directories require force=True. models overrides
     the normal user cache location; pass the same root to inference.
 
-    Returns the installed model root. Repeated calls reuse verified files.
+    progress=False hides archive transfer bars. The optional Hugging Face
+    base download uses its own progress settings (HF_HUB_DISABLE_PROGRESS_BARS).
+    Returns the installed model root. Repeated calls reuse verified files
+    without displaying a transfer bar.
     """
     catalog = _catalog()
     if backend not in {"rules", "kanana"}:
@@ -230,7 +240,7 @@ def download(*, backend="rules", models=None, source=None, sha256=None, force=Fa
     if not force and _cached(root, backend, checksum):
         if backend == "kanana":
             if not all((root / path).is_file() for path in _required("rules")):
-                download(models=root)
+                download(models=root, progress=progress)
             if backbone:
                 _backbone(root)
         return root
@@ -240,7 +250,7 @@ def download(*, backend="rules", models=None, source=None, sha256=None, force=Fa
         with tempfile.TemporaryDirectory(prefix=".k-nlp-download-", dir=root.parent) as directory:
             work = Path(directory)
             archive = work / "release.tar.gz"
-            _obtain(selected, archive)
+            _obtain(selected, archive, progress=progress, label=release.get("filename"))
             if _digest(archive) != checksum:
                 raise ModelDownloadError("model archive SHA-256 mismatch; no models were installed")
             payload = work / "payload"
@@ -255,7 +265,7 @@ def download(*, backend="rules", models=None, source=None, sha256=None, force=Fa
     clear_cache()
     if backend == "kanana":
         if not all((root / path).is_file() for path in _required("rules")):
-            download(models=root)
+            download(models=root, progress=progress)
         if backbone:
             _backbone(root)
     return root

@@ -1,6 +1,6 @@
 """Model downloads, integrity checks, and working-directory-independent use."""
 
-from contextlib import contextmanager, redirect_stdout
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
@@ -54,13 +54,14 @@ def archive(path, *, changed=False, unsafe=None, omit=None, backend="rules"):
 
 
 @contextmanager
-def server(payload):
+def server(payload, *, content_length=True):
     calls = []
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             calls.append(self.path)
             self.send_response(200)
-            self.send_header("Content-Length", str(len(payload)))
+            if content_length:
+                self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
         def log_message(self, *args):
@@ -109,6 +110,44 @@ class DownloadTests(unittest.TestCase):
             self.assertEqual(first, self.root / "home/models")
             self.assertEqual(first, second)
             self.assertEqual(calls, ["/models.tar.gz"])
+
+    def test_remote_progress_reaches_total_on_stderr_and_cache_is_quiet(self):
+        output, progress = io.StringIO(), io.StringIO()
+        with server(self.bundle.read_bytes()) as (url, _):
+            with redirect_stdout(output), redirect_stderr(progress):
+                download(source=url, models=self.models)
+        self.assertEqual(output.getvalue(), "")
+        self.assertIn("Downloading models.tar.gz", progress.getvalue())
+        self.assertIn("100%", progress.getvalue())
+        cached = io.StringIO()
+        with redirect_stderr(cached):
+            download(models=self.models)
+        self.assertEqual(cached.getvalue(), "")
+
+    def test_remote_progress_can_be_disabled(self):
+        progress = io.StringIO()
+        with server(self.bundle.read_bytes()) as (url, _), redirect_stderr(progress):
+            download(source=url, models=self.models, progress=False)
+        self.assertEqual(progress.getvalue(), "")
+
+    def test_progress_without_content_length_still_counts_bytes(self):
+        progress = io.StringIO()
+        with server(self.bundle.read_bytes(), content_length=False) as (url, _), redirect_stderr(progress):
+            download(source=url, models=self.models)
+        self.assertIn("Downloading models.tar.gz", progress.getvalue())
+        self.assertNotIn("100%", progress.getvalue())
+        self.assertIn("B", progress.getvalue())
+        self.assertTrue((self.models / "sejong/native.json.gz").is_file())
+
+    def test_cli_no_progress_keeps_json_output_clean(self):
+        output, progress = io.StringIO(), io.StringIO()
+        with server(self.bundle.read_bytes()) as (url, _):
+            with redirect_stdout(output), redirect_stderr(progress):
+                code = main(["download", "--source", url, "--models", str(self.models),
+                             "--sha256", self.sha, "--no-progress"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(output.getvalue())["models"], str(self.models))
+        self.assertEqual(progress.getvalue(), "")
 
     def test_cache_location_is_shared_by_tag_inference_and_legacy_api(self):
         with patch.dict(os.environ, {"K_NLP_HOME": str(self.root / "home")}):
@@ -187,7 +226,10 @@ class DownloadTests(unittest.TestCase):
         shutil.rmtree(self.models / "sejong")
         with server(rules_payload) as (url, calls), patch("k_nlp.downloads._backbone") as backbone:
             self.catalog["rules"]["url"] = url
-            download(backend="kanana", models=self.models)
+            output = io.StringIO()
+            with redirect_stderr(output):
+                download(backend="kanana", models=self.models, progress=False)
+            self.assertEqual(output.getvalue(), "")
             self.assertTrue((self.models / "sejong/native.json.gz").is_file())
             self.assertEqual(calls, ["/models.tar.gz"])
             backbone.assert_called_once_with(self.models)

@@ -21,6 +21,14 @@ It does not fetch a neural model. Downloads are checked against the pinned
 archive SHA-256 and the per-file manifest, then installed in a user cache.
 Repeated calls reuse intact files. No manual `tar` command is required.
 
+Archive progress is displayed automatically in terminals and notebooks.
+Use `k_nlp.download(progress=False)` or `k-nlp download --no-progress` to
+hide archive transfer bars. Cached resources do not display a transfer bar.
+Terminal progress goes to stderr, leaving command-line JSON output intact.
+The optional Hugging Face base download retains its own progress settings;
+`HF_HUB_DISABLE_PROGRESS_BARS=1` hides those bars.
+
+
 The default cache is `~/.cache/k_nlp/models`. `K_NLP_HOME` changes its parent;
 `K_NLP_MODELS` selects a model root directly. Explicit `models=` arguments
 take precedence over both. Cache lookup is independent of the working

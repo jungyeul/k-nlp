@@ -34,11 +34,13 @@ def main(argv=None):
     fetch.add_argument("--sha256", default=None)
     fetch.add_argument("--force", action="store_true")
     fetch.add_argument("--no-backbone", action="store_true")
+    fetch.add_argument("--no-progress", action="store_true", help="hide archive download progress bars")
     args = parser.parse_args(argv)
     try:
         if args.command == "download":
             root = download(backend=args.backend, models=args.models, source=args.source,
-                            sha256=args.sha256, force=args.force, backbone=not args.no_backbone)
+                            sha256=args.sha256, force=args.force, backbone=not args.no_backbone,
+                            progress=not args.no_progress)
             print(json.dumps({"models": str(root), "backend": args.backend}, ensure_ascii=False))
             return 0
         if args.command == "analyze":
