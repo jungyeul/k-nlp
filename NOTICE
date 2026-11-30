@@ -1,0 +1,18 @@
+K-NLP
+Copyright 2026 K-NLP contributors
+
+K-Morph = K-POS + K-Surf
+Korean morphological analysis, POS tagging, and surface generation.
+
+This distribution contains K-NLP source code, its K-Surf rule engine, and
+lexical resources. Lexical resources record dictionary-supported,
+AI-proposed, human-validated, or corpus-attested provenance where applicable.
+
+Source corpora, corpus-trained model files, pretrained neural backbones,
+and external toolkits are not included in this distribution. Their own
+licenses and access conditions apply separately. The Apache-2.0 license
+for K-NLP does not replace the terms of those external resources.
+
+Optional Stanza integration uses the separately installed Stanza package,
+licensed under Apache-2.0 by Stanford University. This distribution does
+not include Stanza source code or pretrained weights.

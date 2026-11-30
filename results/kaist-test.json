@@ -1,0 +1,124 @@
+{
+  "scheme": "kaist",
+  "backend": "rules_context",
+  "unit": "eojeol",
+  "test": {
+    "counts": {
+      "sentences": 2287,
+      "tokens": 25257,
+      "morphemes": 56306
+    },
+    "documents": {
+      "ko_kaist-ud-test.conllu": "6c18d9c8c415f760e89bf2f90fe47b8dda3dc469de7fbda9438387e8320befab"
+    }
+  },
+  "settings": {
+    "scheme": "kaist",
+    "beam": 36,
+    "scale": 0.5,
+    "training": {
+      "sentences": 23010,
+      "eojeols": 263443,
+      "documents": {
+        "counts": {
+          "sentences": 23010,
+          "tokens": 263443,
+          "morphemes": 588539
+        },
+        "documents": {
+          "ko_kaist-ud-train.conllu": "0590ead1a73eadb5578cdbae904b213913c9eb3d2afbc8c0ddd6711dfea586c0"
+        }
+      }
+    },
+    "reranker_training": {
+      "sampled_eojeols": 32786,
+      "ambiguous_eojeols": 32525,
+      "training_choices": 31656,
+      "gold_outside_shortlist": 869
+    },
+    "sentence_sample_stride": 8,
+    "dev_tuning": {
+      "selected_scale": 0.5,
+      "scores": {
+        "0.5": {
+          "segmentation_f1": 0.9377124322644551,
+          "eojeol_segmentation_accuracy": 0.903725464013887,
+          "eojeol_xpos_accuracy": 0.8051809320336494,
+          "eojeol_joint_accuracy": 0.7950772243735256
+        },
+        "1": {
+          "segmentation_f1": 0.9343489229575005,
+          "eojeol_segmentation_accuracy": 0.8992744914763876,
+          "eojeol_xpos_accuracy": 0.7996172163617751,
+          "eojeol_joint_accuracy": 0.7898695865046512
+        },
+        "2": {
+          "segmentation_f1": 0.9304125210915226,
+          "eojeol_segmentation_accuracy": 0.8941558730582633,
+          "eojeol_xpos_accuracy": 0.7904482129345262,
+          "eojeol_joint_accuracy": 0.7811011706057773
+        },
+        "0.25": {
+          "segmentation_f1": 0.9355029873220965,
+          "eojeol_segmentation_accuracy": 0.9002537054346375,
+          "eojeol_xpos_accuracy": 0.8038456402723995,
+          "eojeol_joint_accuracy": 0.7935638937107758
+        },
+        "4": {
+          "segmentation_f1": 0.9261040749432689,
+          "eojeol_segmentation_accuracy": 0.887746472604264,
+          "eojeol_xpos_accuracy": 0.7794988204922776,
+          "eojeol_joint_accuracy": 0.7697066809097788
+        },
+        "0": {
+          "segmentation_f1": 0.907992229370247,
+          "eojeol_segmentation_accuracy": 0.8619308318867672,
+          "eojeol_xpos_accuracy": 0.7262651889437842,
+          "eojeol_joint_accuracy": 0.7170961855165353
+        }
+      },
+      "reference": {
+        "counts": {
+          "sentences": 2066,
+          "tokens": 22467,
+          "morphemes": 51208
+        },
+        "documents": {
+          "ko_kaist-ud-dev.conllu": "f510be6e7f12afc2a4614a04c1493a73111422c426fc47f9c8a57be46b33ffc5"
+        }
+      }
+    }
+  },
+  "model_sha256": {
+    "counts.json.gz": "1317bca35b78f5240f6bd8c93cb4fc36814ae1f2c64076ff74af787048874d17",
+    "native.json.gz": "88bb0ea70ffbf937c8fba380189b05544b9199964ee45fb8ea8939a36a0cd726",
+    "reranker.json.gz": "97ee6d23c40becc98b594307edc8287a91e26f5e338417cae92c0965e91b694d",
+    "upos.json.gz": "3d2ad2233a55c39091f5a2715b712d6a60189990534e017cecd22ba8dc8ef60b"
+  },
+  "counts": {
+    "sentences": 2287,
+    "matched_morphemes": 52603,
+    "predicted_morphemes": 56708,
+    "gold_morphemes": 56306,
+    "tokens": 25257,
+    "segmentation_exact": 22691,
+    "xpos_exact": 20288,
+    "joint_exact": 20017,
+    "gold_analysis_in_shortlist": 23911,
+    "predicted_restoration_exact": 24534,
+    "predicted_restoration_coverage": 25235,
+    "gold_restoration_exact": 24405,
+    "gold_restoration_coverage": 25181
+  },
+  "metrics": {
+    "segmentation_f1": 0.9309112145397915,
+    "eojeol_segmentation_accuracy": 0.8984044027398345,
+    "eojeol_xpos_accuracy": 0.8032624618917528,
+    "eojeol_joint_accuracy": 0.7925327631943619,
+    "gold_analysis_in_shortlist": 0.9467078433701548,
+    "predicted_restoration_exact": 0.9713742724789167,
+    "predicted_restoration_coverage": 0.9991289543492893,
+    "gold_restoration_exact": 0.9662667775270222,
+    "gold_restoration_coverage": 0.9969909332066358
+  }
+}

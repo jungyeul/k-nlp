@@ -1,0 +1,21 @@
+stem	pos	sense	lexeme	gloss	realization_class	provenance
+걷	VV	01	걷다01	霽 구름·안개가 걷히다	regular	dictionary-supported
+걷	VV	02	걷다02	步 걷다	digeut_irregular	dictionary-supported
+걷	VV	03	걷다03	收 늘어진 것을 걷다/거두다	regular	dictionary-supported
+걷	VV	04	걷다04	收 곡식·돈을 걷다	regular	dictionary-supported
+묻	VV	01	묻다01	染 때·기름이 묻다	regular	dictionary-supported
+묻	VV	02	묻다02	埋 땅에 묻다	regular	dictionary-supported
+묻	VV	03	묻다03	問 묻다	digeut_irregular	dictionary-supported
+닫	VV	01	닫다01	走 내닫다	digeut_irregular	dictionary-supported
+닫	VV	02	닫다02	閉 문을 닫다	regular	dictionary-supported
+굽	VV	01	굽다01	炙 굽다	bieup_irregular	dictionary-supported
+굽	VV	02	굽다02	曲 휘다	regular	dictionary-supported
+굽	VA	02	굽다02	曲 휘다	regular	dictionary-supported
+곱	VA	01	곱다01	손해를 보다	regular	dictionary-supported
+곱	VA	02	곱다02	麗 곱다	bieup_irregular	dictionary-supported
+곱	VA	03	곱다03	손가락이 곱다(얼다)	regular	dictionary-supported
+누르	VV	01	누르다01	押 누르다	reu_irregular	dictionary-supported
+누르	VA	02	누르다02	黃 누르다	reo_irregular	dictionary-supported
+이르	VV	01	이르다01	至 이르다	reo_irregular	dictionary-supported
+이르	VV	02	이르다02	謂 이르다	reu_irregular	dictionary-supported
+이르	VA	03	이르다03	早 이르다	reu_irregular	dictionary-supported

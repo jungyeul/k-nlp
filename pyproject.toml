@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "k_nlp"
+dynamic = ["version"]
+description = "K-Morph Korean morphological analysis, native POS tagging, and surface generation"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "K-NLP contributors"}]
+keywords = ["Korean", "NLP", "morphology", "POS tagging", "Sejong", "KAIST", "Penn", "surface generation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Korean",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/jungyeul/k-nlp"
+Source = "https://github.com/jungyeul/k-nlp"
+Issues = "https://github.com/jungyeul/k-nlp/issues"
+Documentation = "https://github.com/jungyeul/k-nlp#readme"
+
+[project.optional-dependencies]
+kanana = ["torch>=2.2", "transformers>=4.46,<4.48", "huggingface-hub>=0.26"]
+stanza = ["stanza==1.11.1", "transformers>=4.46,<4.48", "torch>=2.2"]
+dev = ["build>=1.2", "twine>=6"]
+
+[project.scripts]
+k-nlp = "k_nlp.cli:main"
+k-morph = "k_nlp.cli:morph_main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {attr = "k_nlp._version.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["k_nlp*", "ksurf*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"k_nlp" = ["py.typed"]
+"ksurf.lexicon" = ["data/*.tsv"]

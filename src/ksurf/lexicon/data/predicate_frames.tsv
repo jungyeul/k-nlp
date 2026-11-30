@@ -1,0 +1,34 @@
+lexeme	source	frame	signals
+걷다02	stdict-frame	…을	ACC
+걷다03	stdict-frame	…을	ACC
+걷다04	stdict-frame	…을	ACC
+걷다04	stdict-frame	…에서/에게서 …을	ACC+DAT+SRC
+걷다04	stdict-alternate	…에서/에게 …을	ACC+DAT+SRC
+걷다04	stdict-alternate	…에서/으로부터 …을	ACC+SRC
+묻다01	stdict-frame	…에	LOC
+묻다02	stdict-frame	…에 …을	ACC+LOC
+묻다02	stdict-frame	…을 …으로	ACC
+묻다02	stdict-frame	…을 …으로	ACC
+묻다03	stdict-frame	…에/에게 …을	ACC+DAT+LOC
+묻다03	stdict-frame	…에/에게 -ㄴ지를	ACC+DAT+LOC
+묻다03	stdict-frame	…에/에게 -고	DAT+LOC+QUOT
+묻다03	stdict-alternate	…에/에게 …에 대하여	ABOUT+DAT+LOC
+닫다02	stdict-frame	…을	ACC
+굽다01	stdict-frame	…을	ACC
+곱다03	stdict-frame	…이	NOM_ONLY
+누르다01	stdict-frame	…을	ACC
+누르다01	stdict-frame	…에	LOC
+이르다01	stdict-frame	…에	LOC
+이르다02	stdict-frame	…을 -고	ACC+QUOT
+이르다02	stdict-frame	…에게 …을	ACC+DAT
+이르다02	stdict-frame	…에게 -고	DAT+QUOT
+이르다02	stdict-frame	…을	ACC
+이르다02	stdict-frame	…에게 …을	ACC+DAT
+이르다02	stdict-frame	…에게 -고	DAT+QUOT
+이르다02	stdict-frame	…에게 -도록	DAT+QUOT
+이르다02	stdict-frame	…에게 …을	ACC+DAT
+이르다02	stdict-frame	…에게 -고	DAT+QUOT
+이르다02	stdict-frame	…에게 …을	ACC+DAT
+이르다02	stdict-frame	…에게 -고	DAT+QUOT
+이르다03	stdict-frame	…보다	CMP
+이르다03	stdict-frame	-기에	LOC

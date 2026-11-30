@@ -1,0 +1,10 @@
+.data/
+models/
+output/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.DS_Store

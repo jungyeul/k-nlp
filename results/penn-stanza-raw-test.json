@@ -1,0 +1,54 @@
+{
+  "scheme": "penn",
+  "backend": "stanza",
+  "boundary_condition": "raw text",
+  "documents": "original source-file groups; sentences joined by spaces without boundary hints",
+  "reference": {
+    "counts": {
+      "sentences": 687,
+      "tokens": 15197,
+      "morphemes": 31776
+    },
+    "documents": {
+      "302000.fid.utf8": "c9526a86ffc8adc7b1db275d46df050459c466175b780bc7e82e8a6c86f11101",
+      "303000.fid.utf8": "e7e645f669206ea647948356757ee1357d86158c0338e0ca4c1097129823bba2",
+      "303010.fid.utf8": "be1c128ceb581b997d0ea1258299942235d68cd904c815a7f491e8d4aa40519e",
+      "304000.fid.utf8": "ba915a8c76dfa44170a079f9010722afa69ea77d07c1f4812e4b99a3f0de4e99",
+      "306000.fid.utf8": "2a83f6dac97a1a844580fd711aaca59e1d50f854eeffee4702e4c7eb33889fab",
+      "306010.fid.utf8": "300f9d724ec970065cdfdb55aa36f59c2b01bfcf7b65d8b5c7619b0e93ba3c6f",
+      "307000.fid.utf8": "8a73e496b267dfddd5c60b24882a6a972f885c25509fc32a1da79542f949c2ae",
+      "307010.fid.utf8": "db5f3b1795030181da0206e8eda5d8deea3b405d66d47a26df772feb0e09cd0a",
+      "308000.fid.utf8": "6db1d617edb42163b4df36538568d46ea68ee32644ecb6af01182c992f70e6c0",
+      "308010.fid.utf8": "67ffdcd3f6994eaa07e7d234326713bb323b404b4386d675c0071275ea157667",
+      "309000.fid.utf8": "cd76abf918f416a212cc955566d2f91619dd8c1041bbe784233dc7806eb6b55c",
+      "310000.fid.utf8": "f71600006e5925e29e5713b21b4b6384140420a3448a22642e7f249675eaf266",
+      "310010.fid.utf8": "3b1c12cd1bb16193a7cfb1b9609ec99dfdec0b13975c18358d715b8eb6330ea5",
+      "316000.fid.utf8": "375b3945be7e790804284facde6a9772dfdf1b21da8d1b5b510515b6158db128",
+      "316010.fid.utf8": "4afc588af6245cdc7c6e8b50d0a48daefac7ea735569f2e9d0480bacca2980d4",
+      "317000.fid.utf8": "c84ee54012b014b0174c13c051ff323cec35a637dacd553d92b4f28b8fb28575",
+      "317010.fid.utf8": "2ff3171e8aba303d7e01ab54a607a8dda3b15aed528e8d50541604305b3095a7",
+      "320000.fid.utf8": "3e92ce5f02d4e8e69578df26642bed217c5d8bce365251441cfb2999b909c4eb"
+    }
+  },
+  "counts": {
+    "gold_tokens": 15197,
+    "predicted_tokens": 15197,
+    "matched_tokens": 15197,
+    "gold_sentences": 687,
+    "predicted_sentences": 692,
+    "matched_sentence_ends": 687,
+    "matched_morphemes": 27092,
+    "predicted_morphemes": 28536,
+    "gold_morphemes": 31776,
+    "tokens": 15197,
+    "segmentation_exact": 13442,
+    "xpos_exact": 12585,
+    "joint_exact": 12426
+  },
+  "metrics": {
+    "tokenization_f1": 1.0,
+    "sentence_boundary_f1": 0.9963741841914431,
+    "exact_full_analysis": 0.8176613805356321,
+    "segmentation_f1": 0.8983950126011407
+  }
+}

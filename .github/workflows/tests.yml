@@ -1,0 +1,24 @@
+name: Package checks
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m build
+      - run: python -m twine check --strict dist/*.whl dist/*.tar.gz
+      - run: |
+          python -m venv /tmp/k-nlp-wheel
+          /tmp/k-nlp-wheel/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/k-nlp-wheel/bin/python -I -c 'from k_nlp import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'

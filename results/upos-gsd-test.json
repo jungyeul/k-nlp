@@ -1,0 +1,48 @@
+{
+  "scheme": "upos-gsd",
+  "backend": "word_upos",
+  "unit": "UD token",
+  "test": {
+    "counts": {
+      "sentences": 989,
+      "tokens": 11677,
+      "morphemes": 21993
+    },
+    "documents": {
+      "ko_gsd-ud-test.conllu": "875b8cf2223767c44c641c63a87fe266725c3e5ff0d7080732f7d5ba98eb4a19"
+    }
+  },
+  "settings": {
+    "scheme": "upos-gsd",
+    "scale": 2,
+    "training": {
+      "counts": {
+        "sentences": 4400,
+        "tokens": 56687,
+        "morphemes": 107149
+      },
+      "documents": {
+        "ko_gsd-ud-train.conllu": "2ed449cf0a91283c526fab93e0cb89736eb4fecaa9d0ed7b45ecf4fb14e3faa0"
+      }
+    },
+    "dev_tuning": {
+      "0.5": 0.830573674527513,
+      "1": 0.8356748620170598,
+      "2": 0.8425321960194012,
+      "0.25": 0.8281485198193678,
+      "4": 0.8144338518146848,
+      "0": 0.8258906171600602
+    }
+  },
+  "model_sha256": {
+    "model.json.gz": "bad25b70325899ce28e92fabc79fb8a1d5c6db185f49ccf02d2b106123c3f043"
+  },
+  "counts": {
+    "sentences": 989,
+    "tokens": 11677,
+    "upos_exact": 9767
+  },
+  "metrics": {
+    "token_upos_accuracy": 0.8364305900488139
+  }
+}

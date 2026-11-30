@@ -1,0 +1,114 @@
+{
+  "scheme": "kaist",
+  "backend": "stanza",
+  "split": "dev",
+  "boundary_condition": "reference sentences and eojeols",
+  "reference": {
+    "counts": {
+      "sentences": 2066,
+      "tokens": 22467,
+      "morphemes": 51208
+    },
+    "documents": {
+      "ko_kaist-ud-dev.conllu": "f510be6e7f12afc2a4614a04c1493a73111422c426fc47f9c8a57be46b33ffc5"
+    }
+  },
+  "configuration": {
+    "scheme": "kaist",
+    "stanza_version": "1.11.1",
+    "epochs": 3,
+    "seed": 1111,
+    "bert_model": "klue/bert-base",
+    "bert_finetune": true,
+    "embedding_channels": [
+      "learned word",
+      "static conll17 word vectors",
+      "forward character LM",
+      "backward character LM",
+      "fine-tuned BERT"
+    ],
+    "character_lm_hidden_dim": 512,
+    "pos_max_sentences": 32,
+    "pos_max_tokens": 256,
+    "pos_learning_rate": 0.003,
+    "bert_learning_rate": 2e-05,
+    "bert_hidden_layers": 12,
+    "ordinary_character_encoder": "replaced by pretrained character LMs in stock Stanza",
+    "whole_eojeol_analysis_lookup": false,
+    "lemma_conditioning": "native XPOS sequence, predicted at evaluation",
+    "tokenizer": "tokenize.pt",
+    "pos": "pos.pt",
+    "lemma": "lemma.pt",
+    "forward_charlm": "forward_charlm.pt",
+    "backward_charlm": "backward_charlm.pt",
+    "pretrain": "../resources/ko/pretrain/conll17.pt",
+    "source": {
+      "train": {
+        "counts": {
+          "sentences": 23010,
+          "tokens": 263443,
+          "morphemes": 588539
+        },
+        "documents": {
+          "ko_kaist-ud-train.conllu": "0590ead1a73eadb5578cdbae904b213913c9eb3d2afbc8c0ddd6711dfea586c0"
+        }
+      },
+      "dev": {
+        "counts": {
+          "sentences": 2066,
+          "tokens": 22467,
+          "morphemes": 51208
+        },
+        "documents": {
+          "ko_kaist-ud-dev.conllu": "f510be6e7f12afc2a4614a04c1493a73111422c426fc47f9c8a57be46b33ffc5"
+        }
+      },
+      "test": {
+        "counts": {
+          "sentences": 2287,
+          "tokens": 25257,
+          "morphemes": 56306
+        },
+        "documents": {
+          "ko_kaist-ud-test.conllu": "6c18d9c8c415f760e89bf2f90fe47b8dda3dc469de7fbda9438387e8320befab"
+        }
+      }
+    },
+    "bert_revision": "77c8b3d707df785034b4e50f2da5d37be5f0f546",
+    "trainable_bert_parameters": 110617344,
+    "bert_optimizer_learning_rates": [
+      2e-05
+    ]
+  },
+  "counts": {
+    "matched_morphemes": 45847,
+    "predicted_morphemes": 48154,
+    "gold_morphemes": 51208,
+    "tokens": 22467,
+    "segmentation_exact": 20186,
+    "xpos_exact": 17185,
+    "joint_exact": 17003,
+    "empty_predictions": 671,
+    "predicted_restoration_exact": 21154,
+    "predicted_restoration_coverage": 21669,
+    "gold_restoration_exact": 21802,
+    "gold_restoration_coverage": 22386
+  },
+  "metrics": {
+    "segmentation_f1": 0.9228276403454037,
+    "exact_full_analysis": 0.7567988605510304,
+    "restoration_exact": 0.9415587305826323,
+    "restoration_coverage": 0.9644812391507545,
+    "gold_restoration_exact": 0.9704010326256287,
+    "gold_restoration_coverage": 0.9963947122446255
+  },
+  "model_sha256": {
+    "pos.pt": "f4da7acdbcaef88f01bcf81067271e04019ae69c0e47a12fa47702a0d588bac1",
+    "lemma.pt": "2548e462d93bd4765ec0388ed958ee96db7b78ab1532bc68d23234b5754ab7b6",
+    "tokenize.pt": "fb1148f77d92b3aec29735df16b6dba582a24bd7d97a5852217e6282e4f52d38",
+    "forward_charlm.pt": "19bb8d255713799d12d9d33bf3101b1a6953539f694b5e49cd9e2f96eb24eb87",
+    "backward_charlm.pt": "f9161eb028cc3f091351349271ba7d5dbed2dd6a690bd3d540717cfa76e639c6",
+    "morphemes.json.gz": "c7549e1f3a0b77df83eafe9cf4be6c4af7e25b7d0e43ee982b0c25bae71fa4a6"
+  },
+  "pretrain_sha256": "43a153e0f38cfb03afb89c3790c6a56f11fcccc99c99edb2266c006eea8742ad"
+}

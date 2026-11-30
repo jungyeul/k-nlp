@@ -1,0 +1,6 @@
+# human-validated: set by hand. A duration or a place+까지 in the sentence
+# marks 걷다 as walking and 이르다 as reaching.
+stem	cue	realization_class	example	provenance
+걷	time	digeut_irregular	[걸어서] 10분 걸려요	human-validated
+걷	place+까지	digeut_irregular	역까지 [걸어서] 갔다	human-validated
+이르	time	reo_irregular	회의가 세 시간에 [이르렀다]	human-validated

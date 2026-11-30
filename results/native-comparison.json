@@ -1,0 +1,135 @@
+{
+  "selection": "development exact full analysis; segmentation F1 breaks ties",
+  "comparisons": {
+    "sejong": {
+      "complete": false,
+      "pending": [
+        "stanza"
+      ],
+      "recommended_backend": null,
+      "development_metrics": {}
+    },
+    "penn": {
+      "complete": true,
+      "pending": [],
+      "recommended_backend": "kanana",
+      "development_metrics": {
+        "kanana": {
+          "segmentation_f1": 0.9466119583521097,
+          "exact_full_analysis": 0.8992358634742741,
+          "restoration_exact": 0.997045338767193,
+          "restoration_coverage": 0.9988792664289353
+        },
+        "stanza": {
+          "segmentation_f1": 0.8893523986630815,
+          "exact_full_analysis": 0.8053998981151299,
+          "restoration_exact": 0.8992358634742741,
+          "restoration_coverage": 0.9053489556800816
+        },
+        "rules": {
+          "segmentation_f1": 0.9346318289786223,
+          "exact_full_analysis": 0.875904228222109,
+          "restoration_exact": null,
+          "restoration_coverage": null
+        }
+      }
+    },
+    "kaist": {
+      "complete": true,
+      "pending": [],
+      "recommended_backend": "kanana",
+      "development_metrics": {
+        "kanana": {
+          "segmentation_f1": 0.953496302502996,
+          "exact_full_analysis": 0.8475541905906441,
+          "restoration_exact": 0.9770774914318778,
+          "restoration_coverage": 0.9982641207103752
+        },
+        "stanza": {
+          "segmentation_f1": 0.9228276403454037,
+          "exact_full_analysis": 0.7567988605510304,
+          "restoration_exact": 0.9415587305826323,
+          "restoration_coverage": 0.9644812391507545
+        },
+        "rules": {
+          "segmentation_f1": 0.9377124322644551,
+          "exact_full_analysis": 0.7950772243735256,
+          "restoration_exact": null,
+          "restoration_coverage": null
+        }
+      }
+    }
+  },
+  "test_results": [
+    {
+      "scheme": "sejong",
+      "backend": "rules",
+      "metrics": {
+        "segmentation_f1": 0.9569260518844255,
+        "exact_full_analysis": 0.8921161060347192,
+        "restoration_exact": 0.9845932853285744,
+        "restoration_coverage": 0.9999446631020481
+      }
+    },
+    {
+      "scheme": "penn",
+      "backend": "rules",
+      "metrics": {
+        "segmentation_f1": 0.9325672433388054,
+        "exact_full_analysis": 0.8725406330196749,
+        "restoration_exact": 0.996841481871422,
+        "restoration_coverage": 0.9986839507797591
+      }
+    },
+    {
+      "scheme": "penn",
+      "backend": "kanana",
+      "metrics": {
+        "segmentation_f1": 0.9469002822943116,
+        "exact_full_analysis": 0.8982693952753833,
+        "restoration_exact": 0.9971046917154701,
+        "restoration_coverage": 0.9986839507797591
+      }
+    },
+    {
+      "scheme": "penn",
+      "backend": "stanza",
+      "metrics": {
+        "segmentation_f1": 0.8983700067985474,
+        "exact_full_analysis": 0.817727182996644,
+        "restoration_exact": 0.9106402579456472,
+        "restoration_coverage": 0.9161018622096466
+      }
+    },
+    {
+      "scheme": "kaist",
+      "backend": "rules",
+      "metrics": {
+        "segmentation_f1": 0.9309112145397915,
+        "exact_full_analysis": 0.7925327631943619,
+        "restoration_exact": 0.9713742724789167,
+        "restoration_coverage": 0.9991289543492893
+      }
+    },
+    {
+      "scheme": "kaist",
+      "backend": "kanana",
+      "metrics": {
+        "segmentation_f1": 0.9491955819156871,
+        "exact_full_analysis": 0.846735558459041,
+        "restoration_exact": 0.9715722373995328,
+        "restoration_coverage": 0.9991289543492893
+      }
+    },
+    {
+      "scheme": "kaist",
+      "backend": "stanza",
+      "metrics": {
+        "segmentation_f1": 0.9129353918411903,
+        "exact_full_analysis": 0.7576117511976878,
+        "restoration_exact": 0.9333254147365087,
+        "restoration_coverage": 0.961396840479867
+      }
+    }
+  ]
+}

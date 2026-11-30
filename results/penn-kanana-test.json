@@ -1,0 +1,1187 @@
+{
+  "scheme": "penn",
+  "backend": "kanana",
+  "split": "test",
+  "boundary_condition": "reference sentences and eojeols",
+  "reference": {
+    "counts": {
+      "sentences": 687,
+      "tokens": 15197,
+      "morphemes": 31776
+    },
+    "documents": {
+      "302000.fid.utf8": "c9526a86ffc8adc7b1db275d46df050459c466175b780bc7e82e8a6c86f11101",
+      "303000.fid.utf8": "e7e645f669206ea647948356757ee1357d86158c0338e0ca4c1097129823bba2",
+      "303010.fid.utf8": "be1c128ceb581b997d0ea1258299942235d68cd904c815a7f491e8d4aa40519e",
+      "304000.fid.utf8": "ba915a8c76dfa44170a079f9010722afa69ea77d07c1f4812e4b99a3f0de4e99",
+      "306000.fid.utf8": "2a83f6dac97a1a844580fd711aaca59e1d50f854eeffee4702e4c7eb33889fab",
+      "306010.fid.utf8": "300f9d724ec970065cdfdb55aa36f59c2b01bfcf7b65d8b5c7619b0e93ba3c6f",
+      "307000.fid.utf8": "8a73e496b267dfddd5c60b24882a6a972f885c25509fc32a1da79542f949c2ae",
+      "307010.fid.utf8": "db5f3b1795030181da0206e8eda5d8deea3b405d66d47a26df772feb0e09cd0a",
+      "308000.fid.utf8": "6db1d617edb42163b4df36538568d46ea68ee32644ecb6af01182c992f70e6c0",
+      "308010.fid.utf8": "67ffdcd3f6994eaa07e7d234326713bb323b404b4386d675c0071275ea157667",
+      "309000.fid.utf8": "cd76abf918f416a212cc955566d2f91619dd8c1041bbe784233dc7806eb6b55c",
+      "310000.fid.utf8": "f71600006e5925e29e5713b21b4b6384140420a3448a22642e7f249675eaf266",
+      "310010.fid.utf8": "3b1c12cd1bb16193a7cfb1b9609ec99dfdec0b13975c18358d715b8eb6330ea5",
+      "316000.fid.utf8": "375b3945be7e790804284facde6a9772dfdf1b21da8d1b5b510515b6158db128",
+      "316010.fid.utf8": "4afc588af6245cdc7c6e8b50d0a48daefac7ea735569f2e9d0480bacca2980d4",
+      "317000.fid.utf8": "c84ee54012b014b0174c13c051ff323cec35a637dacd553d92b4f28b8fb28575",
+      "317010.fid.utf8": "2ff3171e8aba303d7e01ab54a607a8dda3b15aed528e8d50541604305b3095a7",
+      "320000.fid.utf8": "3e92ce5f02d4e8e69578df26642bed217c5d8bce365251441cfb2999b909c4eb"
+    }
+  },
+  "configuration": {
+    "scheme": "penn",
+    "model": "kakaocorp/kanana-nano-2.1b-base",
+    "revision": "3d1ace1214dbebf52b9d2cd6f18b78857194d72b",
+    "epochs": 3,
+    "seed": 1111,
+    "batch_size": 64,
+    "micro_batch_size": 4,
+    "learning_rate": 0.0004,
+    "max_slots": 6,
+    "training_source": {
+      "counts": {
+        "sentences": 8978,
+        "tokens": 135770,
+        "morphemes": 283334
+      },
+      "documents": {
+        "01.k.fid.utf8": "1cc172251d80a599f2ed4009b90425512f64c494101cf891f052d50188fe835b",
+        "02.k.fid.utf8": "6c741a3d0b6ca7ffc0365ba58a28c22d93e0b57851a866c7ea1bd505c7a6519d",
+        "03.k.fid.utf8": "2bd8ed1ee553e16b717e2d013456558eddbc478f68f0c411b132d4bf23e31e13",
+        "04.k.fid.utf8": "bdac68ef0b55b27e5c96240307cb4bc8afc6bf5e222e782f82bef113b202b07d",
+        "05.k.fid.utf8": "e955b8e9761bab8a5fd3591f381e2221be6dc1f7e1422c8f1b586d893db739fc",
+        "06.k.fid.utf8": "147205248088bf31b4380656a9db0bdccd1be76f6b82f3996926ff6bd61457a7",
+        "07.k.fid.utf8": "27bbae2193d049b39e9777b4c0fc1d185df80e2b604fb31d81501e2fcf7dbf49",
+        "08.k.fid.utf8": "69b3aed11c5dfebf34c5c896693ff78536e1eb56def6c2ccfd74102130ede254",
+        "09.k.fid.utf8": "2feb8ffb7448942944f7666eaddbaf0af42d214408b9c780d37e979def70c8a3",
+        "10.k.fid.utf8": "bc305899a3ba7b2cc88dca87a1648918831264a654a0235f334f18e7c5327c5e",
+        "11.k.fid.utf8": "feaf3bcddd78d413327d1c1668cde95a59300e582a27f66004c42d84e2f07a93",
+        "12.k.fid.utf8": "a9ec1ed0b41efc130433006d8cfbb49d165d7029baf4cea6ba03c7d5cf938754",
+        "13.k.fid.utf8": "7280052a8a7bde8f90231f2d99bb47b0e5d7053dcee313cf30d854b1ffbb710d",
+        "14.k.fid.utf8": "cd860eb7aa4d277b5238ed094019f8e04b8a924128263e55a75faf19605c083d",
+        "15.k.fid.utf8": "257c0e2ad00074f439c210df771aa1d49138b2b6706a8428305ecb0432e3649d",
+        "16.k.fid.utf8": "6035d7ed0bf9e5793e84ea3bf5e52115677fde20a958cec8ba6e6ed230e153cb",
+        "17.k.fid.utf8": "39f3719bf413ac820852f87b664c99582fb6fa6cc1d718623843f357c1a1342e",
+        "18.k.fid.utf8": "71b7b81aa94e710a222008e1126d9d9c83eded29a8599accce3306b2b2317532",
+        "19.k.fid.utf8": "200b0dcb0302ab32464701e3fd4f77539629700bd73245f3fe730597bf0f7c43",
+        "20.k.fid.utf8": "5a458387792fcbf1ef3ef0de579e084a550364f573e7f0050dd2919782bad965",
+        "21.k.fid.utf8": "5ab580f7499f4a085973be99dd1cbd4dd517d29044b75b49e20ec2900693ca02",
+        "22.k.fid.utf8": "bc6d04238793741441a2c0123e05e3a0b4b9e75d03dbd937fa36d6e8f4216fc2",
+        "23.k.fid.utf8": "9733aab6872979513eeb129462a67d56de8ca162d6f2e5b18cd7f061217a0a73",
+        "24.k.fid.utf8": "19522e3fdc0dfbb9c1f2531a336eebe9662fe0a39342d631a9bb55c87dedc455",
+        "25.k.fid.utf8": "5df3cb281541370bb435ad0698f3cfa03e53154b2599b232286aca590826f9e7",
+        "26.k.fid.utf8": "8215bdeb8fe023b97b5972a5c5a85bd333d6ce02df3f012653ec1ade7a81c4a7",
+        "27.k.fid.utf8": "084f8c7311f9d0ecc9e6ec098ae3515246f6a40e39dbaa20f3bc673e9c554c3b",
+        "28.k.fid.utf8": "d94c1d6ce94ae573ffcacd32594760beb70ebe1e0be677f131740290a9d2ac81",
+        "29.k.fid.utf8": "d0a87e442c60a25f1ea45c2fa6cb0474ec32c404b707a20fed7dd4fc1b7a70d9",
+        "30.k.fid.utf8": "9ca13e037fbec6f8d5474bc42358d409bba03d9fb0dd84121e318593a059ebb1",
+        "302001.fid.utf8": "95e1f69c3b90a353f2ac572c2fc5fa3ce37640a235df62e8c31e59fcf5df9ea1",
+        "302002.fid.utf8": "a083904d8d04920f09409baa8d62a8fc9f13b1c1da79c16eb4234d487d18a376",
+        "302003.fid.utf8": "68190f9c62df37a634c0572b2ab620629fb3232a7da8695b69cddd709c890d1f",
+        "302004.fid.utf8": "d3d560463a3068c501fccd642617b7817476ca014345d3da64252c64907ec5fb",
+        "302005.fid.utf8": "14fdd06d48a99bd9cd953eacea2bc4dd5beb865e273095388682fdcf95822380",
+        "303001.fid.utf8": "2b8f815f0e21aad273fce8b54e1bf9d2fcbdbeb723ffa343576c820f2186aacb",
+        "303002.fid.utf8": "f8cc804093246b8ecb1ab9c9ed2adb435e11ef282f524bc2cdf353e0a999339f",
+        "303003.fid.utf8": "a6806c674e4d37083abaaf05da24f6934f8f26821b31b29f895e083e3d11c0a6",
+        "303004.fid.utf8": "3ac38000ca14656c46b29f8dce33d4dbcb159a1def8f7724c737f1c39389e35b",
+        "303005.fid.utf8": "e456a09da781cc265bac3a5ef3090a5fe4868559e01ead569874b0caa7cf7261",
+        "303006.fid.utf8": "b2251c8aab0e8ae6e11e244c80acea228cc13ce70c22bab12dbd80f2b4e2d08f",
+        "303007.fid.utf8": "9fcc761ea48374c8f0de883a54090b9babd15321a5d09a3ff944ee3b17d7b15e",
+        "303008.fid.utf8": "8e093b293e3c07475b82a0dcd8b61d723be1eb62061328ba91f1b4e55e144150",
+        "303011.fid.utf8": "de970be6ca3e4e35be2729480fbb746cd19d5922ca081096c85d8f3daf8f349c",
+        "306001.fid.utf8": "626843e7e46395a4eb9ed10d6b3933948c4b7f3285f9f725bec038556f14d4c2",
+        "306002.fid.utf8": "4d65e5991f65056c1d8e447d9629a948065e055e60667122920c3b91fa35a014",
+        "306003.fid.utf8": "9c8b21576f04a03806898412e34db3ce5fe9026b6df9fc645c5f413ac5c7bc76",
+        "306004.fid.utf8": "51b091e337c2819f97690a7d4eeb01dbfa0d80ecc5e02c851a283e9e8236474a",
+        "306005.fid.utf8": "edbd6dd4771a5e63a688b3ec806766e57f54ef681db7fdb71151784c9d00d886",
+        "306006.fid.utf8": "21e1ec66862e98383118e545f907c9a92143664f33d8588a36770f98bb57443e",
+        "306007.fid.utf8": "94474861618beeb6293a892a915918f4c771d556496ffb4f1ff86cc6814db510",
+        "306008.fid.utf8": "042082c1505ff02a82e4e476b9009c55d20e2a2cbec78863f136c6bcce0d5daf",
+        "306011.fid.utf8": "90f145b75db5b43902df2f015a4ab308d0654c75fbc02e5cdc40ce873f452c31",
+        "307001.fid.utf8": "e479cdad05d2c49344f7ee0f185ec79cb9994c030ba8baa699c5de8d3d459d3a",
+        "307002.fid.utf8": "aae2a35d63f8a39e7390d654b10e1c2c08d0d2d2718c390cd399b5bebe015546",
+        "307003.fid.utf8": "15f8a60083840ad94c1e371dbca431cf33cef713897139959825d27a9ad3fc2f",
+        "307004.fid.utf8": "719bcee8a43f1b02f1e87cd3155ee57cc6c01146158c2e7074c0f29ae148195f",
+        "307005.fid.utf8": "a4116b2b5b5a05f676e997f97b21c21d8dc483930a2dd82a010b75612f644ba4",
+        "307006.fid.utf8": "2426c37338a73572999ccbbb6dd3e8255843fae57399116675b711d09aad8255",
+        "307007.fid.utf8": "44e9e0cb1b0e9c5e957d3a3b9eaaf7368713923f820fb74456a5a836aaeb7c98",
+        "307008.fid.utf8": "9a9e2d11b83a6775338183cfdaf9f68f86dd21cb7cd4b942238c014a0944e553",
+        "307011.fid.utf8": "c486639ddd7ebf34d35be9632b9e663e65190d1ffa8500d471cf96c13cceddcc",
+        "307012.fid.utf8": "cf1d1b70162821e83810173385ae5fcfb49180caceec5463b2e6e40fc5169e6f",
+        "308001.fid.utf8": "65355e831eba1df36caf10657936423849a09773f78319663b373f03e07752ce",
+        "308002.fid.utf8": "79f14d44b7023bb83fb49327cbc4c9c02d6690b754b5a89e3fb81e4229701333",
+        "308003.fid.utf8": "d9a522cd0fc29413d0d4399aee11d2d4f6d7074198c7929cbd6cf2bab262347f",
+        "308004.fid.utf8": "468923486b1c0f57d668052d4ad21a789ed79f1cd3019b10b4dd51702b1943da",
+        "308005.fid.utf8": "82a9cebd4177063e520e729df168932171bc2499af5c5fdcf7f297aa4691950d",
+        "308006.fid.utf8": "c2a2d9f74df25d91e1f238d4403964bf9b428c068399716772181badb9342a57",
+        "308007.fid.utf8": "eda127002de6a6020cbe39b725d929243b9d27ab5681d74efcfc4b522c608213",
+        "308008.fid.utf8": "0b03f38ec40b0ab9fe67944122f331bb3293f8da05d69a2d311336bd0bd1c12a",
+        "308011.fid.utf8": "510c14d20be9ddea4047051f965b504b042d9bbc7ae169942b1f946ef3fcbfcf",
+        "309001.fid.utf8": "f813968fed1426855ecfa781f57ac6339fe3cf9385415f7b5c54166c425a349b",
+        "309002.fid.utf8": "fe1154b3f3425990ae3b70fa0cd74371ee55c75db7c56a050e46684b086e0ead",
+        "309003.fid.utf8": "f8cf8338ddcf7914c51af8b5245fb1ec8e275aec1fce63c805d5d436bf4115a3",
+        "309004.fid.utf8": "8a9ebf8d96f38df5ccf8656c23a0333e2e349e29133901defaebf821ebb764d0",
+        "309005.fid.utf8": "6331def1c9437eb75a118a62ac1e0c4eac822d6cf5f63046d999e44ae909e461",
+        "309006.fid.utf8": "8c9d4e306c49c194844e482c1408227504b2ebb89d8dcfe467cd9aa48bfd01b3",
+        "309007.fid.utf8": "987278e92050b244bee030461e927ec8ffb9c42c204fe595f9e16272a90c4d15",
+        "309008.fid.utf8": "0f94cc80188ec87a93bb32f5204e085d32e1713002048cc878912a11447bd05f",
+        "31.k.fid.utf8": "d7297e27087701da8d698fd065abc56f6730c9c04d0663f6acfc3b3c550ef897",
+        "310001.fid.utf8": "ecf642d1fa9ae1ba2ce6ba9ffc4d40588a33381da7241b2a9e36916c6295e61b",
+        "310002.fid.utf8": "a03404b9ef39623ea0ce4a479ca2d5a4bf31580cdb52ec193e41d95233e872cf",
+        "310003.fid.utf8": "7a3dcdf96ab1228701a31f69ea8af72181b6a3982dfa7465db2890ab75a0973f",
+        "310004.fid.utf8": "e6bb4c1ffdc88022f258744eab47bd359b0be3b52575d30c18a9b7f2c4ccf4fd",
+        "310005.fid.utf8": "9f9594668bc3017d186b9cea8640a6df605795d88d9a3d5475aea8b067ab5e18",
+        "310006.fid.utf8": "faa54416e526927b68623188d9877cc5faec4c9a1b130955351559a514e54ced",
+        "310007.fid.utf8": "7fa72d44f13e57f98a866a5ad0f47b6b091fdeeb92153f366236be284486efe4",
+        "310008.fid.utf8": "ceeb708a877a76613c1abcb665b4867e3d980cf88497ba2c1ab56ce6dc7c0614",
+        "310011.fid.utf8": "afaf193e6eb421f06c8b280dd47ec45e214a0e6b23be26b06ad4746153b98585",
+        "316001.fid.utf8": "a415f23d289676d02320b05b665d2fb460587ab334ba26c0e83a57c310768793",
+        "316002.fid.utf8": "0d4c64b0ba7969b3d2ba34c346b7c2dbd41167965463e945919b4e633cf30066",
+        "316003.fid.utf8": "96b3754acaaaa11508a4cedd196dc11596bba690825d56d0cb60ff2ac0661a24",
+        "316004.fid.utf8": "208984e4740d450859f58f5ead300580d02c4b300c03fd8a183499a1c24d26bd",
+        "316005.fid.utf8": "187c00387ac840141c2a55877a08903a0a7e8736a6d79c8e2b12f83502f185a2",
+        "316006.fid.utf8": "c1b2673f56ae1348bd53c5c6c2831558784faeb29b6cc1aa231e00b0400a38fb",
+        "316007.fid.utf8": "63906a00069ff0e6645cb4ba502328741cf6fe2eda073b5414540e728eb26486",
+        "316008.fid.utf8": "f1d69c21b94bf0f972f8f87380a52639c153103243cb26bd5d3a69ac455f64ae",
+        "317001.fid.utf8": "c3001b33cdcec56ce6ff8989a5d8239652339c814754b0d0f8125b47e1ad43d3",
+        "317002.fid.utf8": "a26ab409373aa8cdab7ef7ef1b02c8f5f0dcc9994e135f15961dada0aa8ac199",
+        "317003.fid.utf8": "7891908acf02825188111ca73b436f24195c07d5c34b3fc70e75c6fed5907929",
+        "317004.fid.utf8": "2e2f0c0a76a4fb5ef4a655994167f084901ba0b867a7d803a5ed4a3e68b9bbf6",
+        "317005.fid.utf8": "474a0cf22438f5e466fbb7b6175a5f1beddc3fdf21a111a6745579243cefcd9b",
+        "317006.fid.utf8": "fb21a257447054964a9674f008733cf52d3ac8ba321618778349927e4fc611a9",
+        "317007.fid.utf8": "07461e860eff803f7dbfad48fa37781ad00f8c4b7d9cbd7c55c8e71960e76ce9",
+        "317008.fid.utf8": "1c4846528fecd90d7c8e06a73bf4136eaf24333b4373eabf2fb6b09c36a16344",
+        "317011.fid.utf8": "fe1d51fb592ce895992890832268d9628d356dbf9b18940b501624fa295b23d7",
+        "317013.fid.utf8": "713413ebebbfc5fa6421b331f5d8796013e9c2b887c8673acc924c7da6e7cd57",
+        "32.k.fid.utf8": "5fb7e5abe2da032340b9efcc0c476d9a5aeebec4afc7ba6118897e6cff1a704e",
+        "320001.fid.utf8": "ecf16172a94b5344040de15b119f9d8cfa0e1a6f08e962b29a00632b1bf01072",
+        "320002.fid.utf8": "2be2eee2d1b578d3f4985e2c1f3b49cddf0d018e811febc82f2d5670a3c01281",
+        "320003.fid.utf8": "b51e090516aad0f2785767774d0611053678668587032eb6bd05697bc81c6247",
+        "320004.fid.utf8": "a09f32d85fa636bba84abde1c45f773c0500726dd47a552df4606372d8b9d6f6",
+        "320005.fid.utf8": "4a8e7eb8e9743cce729cdc40e1ddc5157fda1e49ec55cbecb7d78b4503fd9f28",
+        "320006.fid.utf8": "3ede8813999ee6534ce50d1003ae873faacd6f63b55486920cdacf831f6e603b",
+        "320007.fid.utf8": "948111eab43af120d293237b7b2a90d3653c6fbb63840e04cd8c85422d1d367a",
+        "320008.fid.utf8": "eb144bf726f5ba0a9a0b6ecbd833c0c254e462231de18f3c4a9d5a024924a6ee",
+        "33.k.fid.utf8": "eac8997ebdeffeb6e003790ca79ab78bbc11632f163d07bdc9294dcfe6770f9b"
+      }
+    },
+    "linguistic_rules_in_neural_training": false
+  },
+  "counts": {
+    "matched_morphemes": 30021,
+    "predicted_morphemes": 31633,
+    "gold_morphemes": 31776,
+    "tokens": 15197,
+    "segmentation_exact": 14039,
+    "xpos_exact": 13799,
+    "joint_exact": 13651,
+    "empty_predictions": 20,
+    "gold_in_shortlist": 14407,
+    "predicted_restoration_exact": 15153,
+    "predicted_restoration_coverage": 15177,
+    "gold_restoration_exact": 14677,
+    "gold_restoration_coverage": 14770
+  },
+  "metrics": {
+    "segmentation_f1": 0.9469002822943116,
+    "exact_full_analysis": 0.8982693952753833,
+    "restoration_exact": 0.9971046917154701,
+    "restoration_coverage": 0.9986839507797591,
+    "gold_restoration_exact": 0.9657827202737382,
+    "gold_restoration_coverage": 0.9719023491478581,
+    "candidate_coverage": 0.948016055800487
+  },
+  "model_sha256": {
+    "adapter.pt": "9582ee13967141c7d4a13a1c010e6e571e505f2d316cfa910a7ef3a23a34471c"
+  },
+  "calibration": {
+    "epoch": 3,
+    "weights": [
+      1.0,
+      0.0,
+      2.0
+    ],
+    "objective": "exact full analysis, segmentation F1 breaks ties",
+    "metrics": {
+      "segmentation_f1": 0.9466119583521097,
+      "eojeol_segmentation_accuracy": 0.9238920020376974,
+      "eojeol_xpos_accuracy": 0.9098318899643403,
+      "eojeol_joint_accuracy": 0.8992358634742741
+    },
+    "counts": {
+      "matched_morphemes": 19956,
+      "predicted_morphemes": 21024,
+      "gold_morphemes": 21139,
+      "tokens": 9815,
+      "segmentation_exact": 9068,
+      "xpos_exact": 8930,
+      "joint_exact": 8826
+    },
+    "grid": [
+      {
+        "weights": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9346318289786223,
+          "eojeol_segmentation_accuracy": 0.9136016301579215,
+          "eojeol_xpos_accuracy": 0.8841569026999491,
+          "eojeol_joint_accuracy": 0.875904228222109
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9410311237823711,
+          "eojeol_segmentation_accuracy": 0.9206316861946001,
+          "eojeol_xpos_accuracy": 0.8980132450331125,
+          "eojeol_joint_accuracy": 0.8891492613346917
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9444246441894172,
+          "eojeol_segmentation_accuracy": 0.9232806928171167,
+          "eojeol_xpos_accuracy": 0.9040244523688232,
+          "eojeol_joint_accuracy": 0.8945491594498217
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9458535195212311,
+          "eojeol_segmentation_accuracy": 0.9240957717778909,
+          "eojeol_xpos_accuracy": 0.9084055017829852,
+          "eojeol_joint_accuracy": 0.8985226693835965
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9466119583521097,
+          "eojeol_segmentation_accuracy": 0.9238920020376974,
+          "eojeol_xpos_accuracy": 0.9098318899643403,
+          "eojeol_joint_accuracy": 0.8992358634742741
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.25,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9357453585946228,
+          "eojeol_segmentation_accuracy": 0.9152317880794701,
+          "eojeol_xpos_accuracy": 0.8854814060112073,
+          "eojeol_joint_accuracy": 0.8768211920529801
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.25,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9415008676222396,
+          "eojeol_segmentation_accuracy": 0.9213448802852776,
+          "eojeol_xpos_accuracy": 0.8984207845134997,
+          "eojeol_joint_accuracy": 0.8893530310748854
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.25,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9447111956263371,
+          "eojeol_segmentation_accuracy": 0.9237901171676006,
+          "eojeol_xpos_accuracy": 0.90412633723892,
+          "eojeol_joint_accuracy": 0.894447274579725
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.25,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9461931345765531,
+          "eojeol_segmentation_accuracy": 0.9242995415180846,
+          "eojeol_xpos_accuracy": 0.9084055017829852,
+          "eojeol_joint_accuracy": 0.898318899643403
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.25,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9468940490026327,
+          "eojeol_segmentation_accuracy": 0.9241976566479878,
+          "eojeol_xpos_accuracy": 0.9094243504839531,
+          "eojeol_joint_accuracy": 0.8991339786041773
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9355429277919114,
+          "eojeol_segmentation_accuracy": 0.9147223637289863,
+          "eojeol_xpos_accuracy": 0.8845644421803363,
+          "eojeol_joint_accuracy": 0.876413652572593
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.5,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9411540840112269,
+          "eojeol_segmentation_accuracy": 0.9204279164544065,
+          "eojeol_xpos_accuracy": 0.8975038206826287,
+          "eojeol_joint_accuracy": 0.8884360672440142
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.5,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.944551487904089,
+          "eojeol_segmentation_accuracy": 0.9236882322975039,
+          "eojeol_xpos_accuracy": 0.9039225674987265,
+          "eojeol_joint_accuracy": 0.8943453897096281
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.5,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9461501901140684,
+          "eojeol_segmentation_accuracy": 0.9241976566479878,
+          "eojeol_xpos_accuracy": 0.9080998471726949,
+          "eojeol_joint_accuracy": 0.8981151299032094
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          0.5,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9469488469203758,
+          "eojeol_segmentation_accuracy": 0.9239938869077942,
+          "eojeol_xpos_accuracy": 0.9092205807437596,
+          "eojeol_joint_accuracy": 0.8989302088639837
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9332603678412524,
+          "eojeol_segmentation_accuracy": 0.9122771268466633,
+          "eojeol_xpos_accuracy": 0.8814060112073357,
+          "eojeol_joint_accuracy": 0.87396841569027
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9397963068722635,
+          "eojeol_segmentation_accuracy": 0.9193071828833418,
+          "eojeol_xpos_accuracy": 0.8951604686704024,
+          "eojeol_joint_accuracy": 0.8873153336729496
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          1.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9432516067602952,
+          "eojeol_segmentation_accuracy": 0.9224656138563423,
+          "eojeol_xpos_accuracy": 0.9020886398369842,
+          "eojeol_joint_accuracy": 0.8931227712684666
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9459722849468756,
+          "eojeol_segmentation_accuracy": 0.9242995415180846,
+          "eojeol_xpos_accuracy": 0.9078960774325012,
+          "eojeol_joint_accuracy": 0.8980132450331125
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          1.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9466540104413859,
+          "eojeol_segmentation_accuracy": 0.9236882322975039,
+          "eojeol_xpos_accuracy": 0.9086092715231788,
+          "eojeol_joint_accuracy": 0.8985226693835965
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          2.0,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9293121945404696,
+          "eojeol_segmentation_accuracy": 0.9071828833418237,
+          "eojeol_xpos_accuracy": 0.8765155374426897,
+          "eojeol_joint_accuracy": 0.869077941925624
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          2.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9356630354461157,
+          "eojeol_segmentation_accuracy": 0.9144167091186959,
+          "eojeol_xpos_accuracy": 0.8901681100356597,
+          "eojeol_joint_accuracy": 0.8824248599083037
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          2.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9388816024800286,
+          "eojeol_segmentation_accuracy": 0.9181864493122771,
+          "eojeol_xpos_accuracy": 0.8969943963321447,
+          "eojeol_joint_accuracy": 0.8888436067244014
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          2.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9420448592790133,
+          "eojeol_segmentation_accuracy": 0.9208354559347937,
+          "eojeol_xpos_accuracy": 0.9030056036678553,
+          "eojeol_joint_accuracy": 0.8947529291900153
+        }
+      },
+      {
+        "weights": [
+          1.0,
+          2.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9451619029531858,
+          "eojeol_segmentation_accuracy": 0.9223637289862455,
+          "eojeol_xpos_accuracy": 0.9071828833418237,
+          "eojeol_joint_accuracy": 0.897300050942435
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9346318289786223,
+          "eojeol_segmentation_accuracy": 0.9136016301579215,
+          "eojeol_xpos_accuracy": 0.8841569026999491,
+          "eojeol_joint_accuracy": 0.875904228222109
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9444246441894172,
+          "eojeol_segmentation_accuracy": 0.9232806928171167,
+          "eojeol_xpos_accuracy": 0.9040244523688232,
+          "eojeol_joint_accuracy": 0.8945491594498217
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9458535195212311,
+          "eojeol_segmentation_accuracy": 0.9240957717778909,
+          "eojeol_xpos_accuracy": 0.9084055017829852,
+          "eojeol_joint_accuracy": 0.8985226693835965
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9466119583521097,
+          "eojeol_segmentation_accuracy": 0.9238920020376974,
+          "eojeol_xpos_accuracy": 0.9098318899643403,
+          "eojeol_joint_accuracy": 0.8992358634742741
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9423942394239424,
+          "eojeol_segmentation_accuracy": 0.9173713703515028,
+          "eojeol_xpos_accuracy": 0.9042282221090168,
+          "eojeol_joint_accuracy": 0.8931227712684666
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.25,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9355429277919114,
+          "eojeol_segmentation_accuracy": 0.9147223637289863,
+          "eojeol_xpos_accuracy": 0.8845644421803363,
+          "eojeol_joint_accuracy": 0.876413652572593
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.944551487904089,
+          "eojeol_segmentation_accuracy": 0.9236882322975039,
+          "eojeol_xpos_accuracy": 0.9039225674987265,
+          "eojeol_joint_accuracy": 0.8943453897096281
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.25,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9461501901140684,
+          "eojeol_segmentation_accuracy": 0.9241976566479878,
+          "eojeol_xpos_accuracy": 0.9080998471726949,
+          "eojeol_joint_accuracy": 0.8981151299032094
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.25,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9469488469203758,
+          "eojeol_segmentation_accuracy": 0.9239938869077942,
+          "eojeol_xpos_accuracy": 0.9092205807437596,
+          "eojeol_joint_accuracy": 0.8989302088639837
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.25,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9423833214877991,
+          "eojeol_segmentation_accuracy": 0.9173713703515028,
+          "eojeol_xpos_accuracy": 0.9033112582781457,
+          "eojeol_joint_accuracy": 0.8926133469179827
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9332603678412524,
+          "eojeol_segmentation_accuracy": 0.9122771268466633,
+          "eojeol_xpos_accuracy": 0.8814060112073357,
+          "eojeol_joint_accuracy": 0.87396841569027
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.5,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9432516067602952,
+          "eojeol_segmentation_accuracy": 0.9224656138563423,
+          "eojeol_xpos_accuracy": 0.9020886398369842,
+          "eojeol_joint_accuracy": 0.8931227712684666
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9459722849468756,
+          "eojeol_segmentation_accuracy": 0.9242995415180846,
+          "eojeol_xpos_accuracy": 0.9078960774325012,
+          "eojeol_joint_accuracy": 0.8980132450331125
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9466540104413859,
+          "eojeol_segmentation_accuracy": 0.9236882322975039,
+          "eojeol_xpos_accuracy": 0.9086092715231788,
+          "eojeol_joint_accuracy": 0.8985226693835965
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          0.5,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.942402918947094,
+          "eojeol_segmentation_accuracy": 0.917269485481406,
+          "eojeol_xpos_accuracy": 0.9028018339276618,
+          "eojeol_joint_accuracy": 0.8924095771777891
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          1.0,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9293121945404696,
+          "eojeol_segmentation_accuracy": 0.9071828833418237,
+          "eojeol_xpos_accuracy": 0.8765155374426897,
+          "eojeol_joint_accuracy": 0.869077941925624
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          1.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9388816024800286,
+          "eojeol_segmentation_accuracy": 0.9181864493122771,
+          "eojeol_xpos_accuracy": 0.8969943963321447,
+          "eojeol_joint_accuracy": 0.8888436067244014
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          1.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9420448592790133,
+          "eojeol_segmentation_accuracy": 0.9208354559347937,
+          "eojeol_xpos_accuracy": 0.9030056036678553,
+          "eojeol_joint_accuracy": 0.8947529291900153
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          1.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9451619029531858,
+          "eojeol_segmentation_accuracy": 0.9223637289862455,
+          "eojeol_xpos_accuracy": 0.9071828833418237,
+          "eojeol_joint_accuracy": 0.897300050942435
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9418623942360107,
+          "eojeol_segmentation_accuracy": 0.916760061130922,
+          "eojeol_xpos_accuracy": 0.9023942944472746,
+          "eojeol_joint_accuracy": 0.8919001528273052
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          2.0,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9240769506512128,
+          "eojeol_segmentation_accuracy": 0.9015792154865002,
+          "eojeol_xpos_accuracy": 0.8706062149770759,
+          "eojeol_joint_accuracy": 0.8634742740703005
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          2.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9336489491428162,
+          "eojeol_segmentation_accuracy": 0.9125827814569536,
+          "eojeol_xpos_accuracy": 0.8907794192562405,
+          "eojeol_joint_accuracy": 0.8833418237391747
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          2.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9369537182977504,
+          "eojeol_segmentation_accuracy": 0.9156393275598573,
+          "eojeol_xpos_accuracy": 0.8975038206826287,
+          "eojeol_joint_accuracy": 0.8895568008150789
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          2.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9406305770374777,
+          "eojeol_segmentation_accuracy": 0.9179826795720836,
+          "eojeol_xpos_accuracy": 0.9009679062659195,
+          "eojeol_joint_accuracy": 0.8928171166581763
+        }
+      },
+      {
+        "weights": [
+          0.5,
+          2.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9402054030976494,
+          "eojeol_segmentation_accuracy": 0.9147223637289863,
+          "eojeol_xpos_accuracy": 0.900254712175242,
+          "eojeol_joint_accuracy": 0.8900662251655629
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9240064193335221,
+          "eojeol_segmentation_accuracy": 0.8904737646459501,
+          "eojeol_xpos_accuracy": 0.8746816097809476,
+          "eojeol_joint_accuracy": 0.8620478858889455
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9240064193335221,
+          "eojeol_segmentation_accuracy": 0.8904737646459501,
+          "eojeol_xpos_accuracy": 0.8746816097809476,
+          "eojeol_joint_accuracy": 0.8620478858889455
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9240064193335221,
+          "eojeol_segmentation_accuracy": 0.8904737646459501,
+          "eojeol_xpos_accuracy": 0.8746816097809476,
+          "eojeol_joint_accuracy": 0.8620478858889455
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9240064193335221,
+          "eojeol_segmentation_accuracy": 0.8904737646459501,
+          "eojeol_xpos_accuracy": 0.8746816097809476,
+          "eojeol_joint_accuracy": 0.8620478858889455
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.25,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9022250902225091,
+          "eojeol_segmentation_accuracy": 0.8754966887417218,
+          "eojeol_xpos_accuracy": 0.8386143657666837,
+          "eojeol_joint_accuracy": 0.8316861946001018
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.25,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.920922531046718,
+          "eojeol_segmentation_accuracy": 0.8879266428935303,
+          "eojeol_xpos_accuracy": 0.870096790626592,
+          "eojeol_joint_accuracy": 0.8592969943963321
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9237562277159925,
+          "eojeol_segmentation_accuracy": 0.8910850738665308,
+          "eojeol_xpos_accuracy": 0.8733571064696892,
+          "eojeol_joint_accuracy": 0.8622516556291391
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.25,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9245697287343296,
+          "eojeol_segmentation_accuracy": 0.8915944982170148,
+          "eojeol_xpos_accuracy": 0.8738665308201732,
+          "eojeol_joint_accuracy": 0.8626591951095263
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.25,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9246859949003683,
+          "eojeol_segmentation_accuracy": 0.8913907284768212,
+          "eojeol_xpos_accuracy": 0.8742740703005604,
+          "eojeol_joint_accuracy": 0.8624554253693326
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.5,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9022250902225091,
+          "eojeol_segmentation_accuracy": 0.8754966887417218,
+          "eojeol_xpos_accuracy": 0.8386143657666837,
+          "eojeol_joint_accuracy": 0.8316861946001018
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.5,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9147058823529411,
+          "eojeol_segmentation_accuracy": 0.8823229750382068,
+          "eojeol_xpos_accuracy": 0.862761079979623,
+          "eojeol_joint_accuracy": 0.8538970962812023
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.920922531046718,
+          "eojeol_segmentation_accuracy": 0.8879266428935303,
+          "eojeol_xpos_accuracy": 0.870096790626592,
+          "eojeol_joint_accuracy": 0.8592969943963321
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9237562277159925,
+          "eojeol_segmentation_accuracy": 0.8910850738665308,
+          "eojeol_xpos_accuracy": 0.8733571064696892,
+          "eojeol_joint_accuracy": 0.8622516556291391
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          0.5,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9245697287343296,
+          "eojeol_segmentation_accuracy": 0.8915944982170148,
+          "eojeol_xpos_accuracy": 0.8738665308201732,
+          "eojeol_joint_accuracy": 0.8626591951095263
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9022250902225091,
+          "eojeol_segmentation_accuracy": 0.8754966887417218,
+          "eojeol_xpos_accuracy": 0.8386143657666837,
+          "eojeol_joint_accuracy": 0.8316861946001018
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          1.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.90967879983833,
+          "eojeol_segmentation_accuracy": 0.8768211920529801,
+          "eojeol_xpos_accuracy": 0.8567498726439123,
+          "eojeol_joint_accuracy": 0.8482934284258787
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          1.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9147058823529411,
+          "eojeol_segmentation_accuracy": 0.8823229750382068,
+          "eojeol_xpos_accuracy": 0.862761079979623,
+          "eojeol_joint_accuracy": 0.8538970962812023
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.920922531046718,
+          "eojeol_segmentation_accuracy": 0.8879266428935303,
+          "eojeol_xpos_accuracy": 0.870096790626592,
+          "eojeol_joint_accuracy": 0.8592969943963321
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9237562277159925,
+          "eojeol_segmentation_accuracy": 0.8910850738665308,
+          "eojeol_xpos_accuracy": 0.8733571064696892,
+          "eojeol_joint_accuracy": 0.8622516556291391
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9022250902225091,
+          "eojeol_segmentation_accuracy": 0.8754966887417218,
+          "eojeol_xpos_accuracy": 0.8386143657666837,
+          "eojeol_joint_accuracy": 0.8316861946001018
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          2.0,
+          0.25
+        ],
+        "metrics": {
+          "segmentation_f1": 0.905912890243612,
+          "eojeol_segmentation_accuracy": 0.872542027508915,
+          "eojeol_xpos_accuracy": 0.8525725929699439,
+          "eojeol_joint_accuracy": 0.8441161487519103
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          2.0,
+          0.5
+        ],
+        "metrics": {
+          "segmentation_f1": 0.90967879983833,
+          "eojeol_segmentation_accuracy": 0.8768211920529801,
+          "eojeol_xpos_accuracy": 0.8567498726439123,
+          "eojeol_joint_accuracy": 0.8482934284258787
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          2.0,
+          1.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.9147058823529411,
+          "eojeol_segmentation_accuracy": 0.8823229750382068,
+          "eojeol_xpos_accuracy": 0.862761079979623,
+          "eojeol_joint_accuracy": 0.8538970962812023
+        }
+      },
+      {
+        "weights": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "metrics": {
+          "segmentation_f1": 0.920922531046718,
+          "eojeol_segmentation_accuracy": 0.8879266428935303,
+          "eojeol_xpos_accuracy": 0.870096790626592,
+          "eojeol_joint_accuracy": 0.8592969943963321
+        }
+      }
+    ]
+  }
+}
