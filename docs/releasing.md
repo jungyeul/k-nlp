@@ -7,7 +7,9 @@ The release version is defined once in `src/k_nlp/_version.py`.
 ## Prepare artifacts
 
 The repository includes prebuilt wheel and source archives in `dist/`,
-with `dist/SHA256SUMS` for verification. Install the included wheel or run
+with `dist/SHA256SUMS` for verification. The separate symbolic model
+companion is under `dist/model-assets/`; keep it separate from the two PyPI
+upload files. Install the included wheel or run
 `python3 -m pip install .` from the repository root to build from source.
 To rebuild the release archives, follow the build steps below.
 

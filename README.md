@@ -68,6 +68,27 @@ root directory through `models=` or set `K_NLP_MODELS`; see
 The package includes the K-Surf rules and lexical resources, so generation
 from tagged morphemes works without a model download or neural backbone.
 
+### Install the K-POS models
+
+Before running morphological analysis, extract the separate symbolic model
+bundle from the repository root:
+
+```sh
+tar -xzf dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz
+```
+
+This creates `models/sejong/`, `models/kaist/`, `models/penn/`, and the compact
+argument resources in `models/realization/`. The examples below then work
+with `models="models"`. If you installed only the PyPI package, download the
+[same model bundle](https://github.com/jungyeul/k-nlp/raw/refs/heads/main/dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz)
+and extract it in your working directory. You can instead supply the
+absolute path to an existing model root.
+
+These approximately 24 MB of compressed symbolic resources are separate
+from the pip package. They contain no neural backbone or adapter. Tagged
+K-Surf generation works without them; K-POS analysis and untagged generation
+need the appropriate trained morpheme inventory.
+
 ## K-POS morphological analysis and POS tagging
 
 K-POS is exposed through `kmorph.analyze()`. Supply a Korean sentence to
@@ -287,8 +308,9 @@ available for existing code.
 The three schemes have their own models and test sets. Sejong data originate
 from the National Institute of Korean Language; the KAIST experiments use
 UD Korean-Kaist v2.9, derived from the KAIST corpus; Penn Korean data are
-distributed by the Linguistic Data Consortium. Source data and trained
-weights are kept outside Git and the Python distribution.
+distributed by the Linguistic Data Consortium. Raw corpus files and neural
+weights remain outside Git and the Python distribution. The symbolic model companion is included separately under
+`dist/model-assets/`, with its provenance and checksums.
 
 - [Model files and inference requirements](https://github.com/jungyeul/k-nlp/blob/main/docs/models.md)
 - [Corpus preparation and experimental commands](https://github.com/jungyeul/k-nlp/blob/main/docs/experiments.md)

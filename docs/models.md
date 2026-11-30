@@ -52,10 +52,33 @@ requires only the selected morpheme inventory (`sejong/native.json.gz`
 for the public `pos=None` interface). It does not construct an analysis
 chart or load a neural model. Model files must come from a trusted source.
 
-No public model-hosting URL is configured in this release preparation.
-For a local model bundle, extract it into a directory and pass its `models`
-subdirectory to the API. Its manifest records file hashes and schemes.
-Models retain the provenance and access conditions of their source corpora.
+The repository includes the separate symbolic model bundle at
+`dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz`. From the repository
+root, extract it before the first analysis call:
+
+```sh
+tar -xzf dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz
+```
+
+This creates the `models/` layout above. If you installed from PyPI without
+a repository checkout, obtain the
+[model bundle](https://github.com/jungyeul/k-nlp/raw/refs/heads/main/dist/model-assets/k_nlp-symbolic-models-0.1.0.tar.gz),
+then extract it in your working directory:
+
+```sh
+tar -xzf k_nlp-symbolic-models-0.1.0.tar.gz
+```
+
+Use `models="models"` from that directory, or pass the absolute path to the
+extracted root. Relative paths are interpreted from the process's current
+working directory. The first analysis call builds an inverse index; later
+calls reuse the cached model.
+
+The bundle contains the Sejong, KAIST, and Penn symbolic models and compact
+argument evidence. It includes no corpus documents or neural weights. Its
+`models/manifest.json` records file hashes and schemes. These assets retain
+the provenance and applicable conditions of their source corpora. The pip
+wheel and source distribution remain independent of this model companion.
 
 The reproduction repository prepares and trains the models:
 
