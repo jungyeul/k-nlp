@@ -6,11 +6,16 @@ The release version is defined once in `src/k_nlp/_version.py`.
 
 ## Prepare artifacts
 
+The repository includes prebuilt wheel and source archives in `dist/`,
+with `dist/SHA256SUMS` for verification. Install the included wheel or run
+`python3 -m pip install .` from the repository root to build from source.
+To rebuild the release archives, follow the build steps below.
+
 ```sh
-python -m pip install -e '.[dev]'
-python -m unittest discover -s tests -v
-python -m build
-python -m twine check --strict dist/*.whl dist/*.tar.gz
+python3 -m pip install -e '.[dev]'
+python3 -m unittest discover -s tests -v
+python3 -m build
+python3 -m twine check --strict dist/*.whl dist/*.tar.gz
 ```
 
 The wheel contains the rule engine and required lexical TSV files. The
@@ -23,8 +28,8 @@ and local machine information are excluded from both distributions.
 Use a fresh environment and work outside the checkout:
 
 ```sh
-python -m venv /tmp/k-nlp-wheel-test
-/tmp/k-nlp-wheel-test/bin/pip install /absolute/path/to/dist/k_nlp-0.1.0-py3-none-any.whl
+python3 -m venv /tmp/k-nlp-wheel-test
+/tmp/k-nlp-wheel-test/bin/python3 -m pip install /absolute/path/to/dist/k_nlp-0.1.0-py3-none-any.whl
 /tmp/k-nlp-wheel-test/bin/python -I -c 'from k_nlp import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'
 /tmp/k-nlp-wheel-test/bin/k-nlp generate '나서/VV+었/EP+다/EF'
 ```
@@ -40,9 +45,9 @@ model availability have been reviewed, a maintainer can upload the exact
 validated files using their own PyPI authentication:
 
 ```sh
-python -m twine upload --repository testpypi dist/*.whl dist/*.tar.gz
+python3 -m twine upload --repository testpypi dist/*.whl dist/*.tar.gz
 # After testing the TestPyPI installation:
-python -m twine upload dist/*.whl dist/*.tar.gz
+python3 -m twine upload dist/*.whl dist/*.tar.gz
 ```
 
 Keep credentials in a credential manager or the publisher environment,

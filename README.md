@@ -22,20 +22,44 @@ grammatical editing, and downstream language processing.
 
 ## Installation
 
-Install from PyPI with Python 3.10 or later:
+Use Python 3.10 or later. Install the published package from PyPI:
 
 ```sh
-pip install k_nlp
+python3 -m pip install k_nlp
 ```
 
-For a locally built release, install its wheel from the repository root:
+### Install from a GitHub download or local checkout
+
+From the directory containing `pyproject.toml`, create an environment and
+install the source directly:
 
 ```sh
-pip install dist/k_nlp-0.1.0-py3-none-any.whl
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install .
+```
+
+This builds the package automatically. The activation command above is for
+macOS/Linux; on Windows use `.venv\Scripts\activate`.
+
+### Install the included release wheel
+
+The repository also includes the prebuilt wheel and source archive in
+`dist/`. From the repository root, install the wheel with:
+
+```sh
+python3 -m pip install dist/k_nlp-0.1.0-py3-none-any.whl
+```
+
+To rebuild those release files from the source:
+
+```sh
+python3 -m pip install build
+python3 -m build
 ```
 
 See the [release guide](https://github.com/jungyeul/k-nlp/blob/main/docs/releasing.md)
-for instructions on building the wheel from a checkout.
+for package checks and publishing instructions.
 
 The base package has no third-party Python dependencies. Trained corpus
 models are installed separately. For morphological analysis, pass their
@@ -122,7 +146,7 @@ The hybrid combines the symbolic contextual score with neural scores for
 the verified candidate shortlist. Install the optional dependencies:
 
 ```sh
-pip install 'k_nlp[kanana]'
+python3 -m pip install 'k_nlp[kanana]'
 ```
 
 ```python
@@ -272,7 +296,7 @@ weights are kept outside Git and the Python distribution.
 - [Completed experimental reports](https://github.com/jungyeul/k-nlp/tree/main/results)
 
 ```sh
-pip install -e '.[dev]'
+python3 -m pip install -e '.[dev]'
 python -m unittest discover -s tests -v
 ```
 
