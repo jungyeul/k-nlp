@@ -1,14 +1,14 @@
-"""K-Morph morphological analysis with native Sejong, KAIST, or Penn tags.
+"""K-POS morphological analysis with native Sejong, KAIST, or Penn tags.
 
-    from k_nlp import kmorph
-    analyses = kmorph.analyze("그는 학교에 갔다.")
+    from k_nlp.kmorph import kpos
+    analyses = kpos.analyze("그는 학교에 갔다.")
 
 The rules backend is the lightweight default. Kanana and Stanza are optional
 backends and need their own trained checkpoints and dependencies.
 """
 
-from ._runtime import clear_cache, model_for, models_root, require_analysis_models
-from .types import SentenceAnalysis
+from .._runtime import clear_cache, model_for, models_root, require_analysis_models
+from ..types import SentenceAnalysis
 
 __all__ = ["analyze", "analyze_sentences", "clear_cache", "SentenceAnalysis"]
 

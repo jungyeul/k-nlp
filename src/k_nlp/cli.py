@@ -4,7 +4,8 @@ import argparse
 import json
 import sys
 
-from . import __version__, kmorph, ksurf
+from . import __version__
+from .kmorph import kpos, ksurf
 from .downloads import download
 from ._runtime import ModelNotFoundError
 
@@ -44,7 +45,7 @@ def main(argv=None):
             print(json.dumps({"models": str(root), "backend": args.backend}, ensure_ascii=False))
             return 0
         if args.command == "analyze":
-            result = kmorph.analyze(args.text, pos=args.pos, backend=args.backend, models=args.models, device=args.device)
+            result = kpos.analyze(args.text, pos=args.pos, backend=args.backend, models=args.models, device=args.device)
         else:
             if args.untagged and args.pos != "sejong":
                 parser.error("--untagged uses Sejong tag inference; omit --pos or use --pos sejong")

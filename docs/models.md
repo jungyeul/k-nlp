@@ -7,10 +7,10 @@ Install trained resources separately with the library's download function.
 
 ```python
 import k_nlp
-from k_nlp import kmorph, ksurf
+from k_nlp.kmorph import kpos, ksurf
 
 k_nlp.download()
-analyses = kmorph.analyze("그는 학교에 갔다.")
+analyses = kpos.analyze("그는 학교에 갔다.")
 print(ksurf.generate(analyses).surface)
 print(ksurf.generate("그+는 나이+를 묻+었+다", pos=None).surface)
 ```
@@ -47,10 +47,10 @@ python3 -m pip install 'k_nlp[kanana]'
 
 ```python
 import k_nlp
-from k_nlp import kmorph
+from k_nlp.kmorph import kpos
 
 k_nlp.download(backend="kanana")
-analyses = kmorph.analyze("그는 학교에 갔다.", pos="penn", backend="kanana")
+analyses = kpos.analyze("그는 학교에 갔다.", pos="penn", backend="kanana")
 ```
 
 The downloader installs the symbolic resources if needed, obtains the

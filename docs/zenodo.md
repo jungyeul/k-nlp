@@ -37,10 +37,10 @@ Then the standard user workflow is:
 
 ```python
 import k_nlp
-from k_nlp import kmorph, ksurf
+from k_nlp.kmorph import kpos, ksurf
 
 k_nlp.download()
-analyses = kmorph.analyze("그는 학교에 갔다.")
+analyses = kpos.analyze("그는 학교에 갔다.")
 print(ksurf.generate(analyses).surface)
 ```
 
@@ -52,7 +52,7 @@ python3 -m pip install 'k_nlp[kanana]'
 
 ```python
 k_nlp.download(backend="kanana")
-analyses = kmorph.analyze("그는 학교에 갔다.", pos="penn", backend="kanana")
+analyses = kpos.analyze("그는 학교에 갔다.", pos="penn", backend="kanana")
 ```
 
 The second call obtains the adapters from Zenodo and uses

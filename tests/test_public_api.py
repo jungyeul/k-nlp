@@ -10,14 +10,15 @@ import tempfile
 import unittest
 from unittest.mock import patch, PropertyMock
 
-from k_nlp import KMorph, ModelNotFoundError, SentenceAnalysis, kmorph, ksurf
+from k_nlp import KMorph, ModelNotFoundError, SentenceAnalysis
+from k_nlp.kmorph import kpos, ksurf
 from k_nlp.cli import main
 from k_nlp.morph.model import TokenAnalysis, save_json
 
 
 class PublicApiTests(unittest.TestCase):
     def tearDown(self):
-        kmorph.clear_cache()
+        kpos.clear_cache()
 
     def test_tagged_generation_works_without_models_for_all_schemes(self):
         cases = [
@@ -98,14 +99,14 @@ class PublicApiTests(unittest.TestCase):
     def test_empty_sentences_need_no_models(self):
         self.assertEqual(ksurf.generate("").surface, "")
         self.assertEqual(ksurf.generate([], pos=None).surface, "")
-        result = kmorph.analyze("", models="/no-model-directory")
+        result = kpos.analyze("", models="/no-model-directory")
         self.assertEqual(len(result), 0)
         self.assertEqual(result.pos, "sejong")
 
     def test_missing_models_identify_the_operation_and_remedy(self):
         with tempfile.TemporaryDirectory() as models:
             with self.assertRaisesRegex(ModelNotFoundError, "K_NLP_MODELS"):
-                kmorph.analyze("그는 갔다.", models=models)
+                kpos.analyze("그는 갔다.", models=models)
             with self.assertRaisesRegex(ModelNotFoundError, "Untagged generation"):
                 ksurf.generate("나서+었+다", pos=None, models=models)
 
@@ -133,8 +134,8 @@ class PublicApiTests(unittest.TestCase):
                 return rows
         stub = Stub()
         with tempfile.TemporaryDirectory() as models:
-            with patch("k_nlp.kmorph.model_for", return_value=stub), patch("k_nlp.kmorph.require_analysis_models"):
-                result = kmorph.analyze(["그는"], pos="penn", backend="kanana", models=models)
+            with patch("k_nlp.kmorph.kpos.model_for", return_value=stub), patch("k_nlp.kmorph.kpos.require_analysis_models"):
+                result = kpos.analyze(["그는"], pos="penn", backend="kanana", models=models)
             self.assertEqual(result.models, Path(models).resolve())
         self.assertEqual(result.pos, "penn")
         self.assertEqual(result.backend, "kanana")
@@ -149,11 +150,11 @@ class PublicApiTests(unittest.TestCase):
 
     def test_input_boundaries_are_validated(self):
         with self.assertRaisesRegex(ValueError, "without whitespace"):
-            kmorph.analyze(["그는 갔다"])
+            kpos.analyze(["그는 갔다"])
         with self.assertRaises(TypeError):
-            kmorph.analyze(b"hello")
+            kpos.analyze(b"hello")
         with self.assertRaisesRegex(ValueError, "requires backend"):
-            kmorph.analyze_sentences("그는 갔다.", backend="rules")
+            kpos.analyze_sentences("그는 갔다.", backend="rules")
 
     def test_cli_returns_sentence_json_and_reports_missing_models(self):
         stream = io.StringIO()

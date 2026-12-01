@@ -21,4 +21,4 @@ jobs:
           python -m venv /tmp/k-nlp-wheel
           /tmp/k-nlp-wheel/bin/pip install dist/k_nlp-0.1.1-py3-none-any.whl
           cd /tmp
-          /tmp/k-nlp-wheel/bin/python -I -c 'from k_nlp import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'
+          /tmp/k-nlp-wheel/bin/python -I -c 'from k_nlp.kmorph import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'

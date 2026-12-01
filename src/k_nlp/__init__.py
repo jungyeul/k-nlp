@@ -1,9 +1,10 @@
 """K-NLP Korean language processing.
 
-    from k_nlp import kmorph, ksurf
+    from k_nlp.kmorph import kpos, ksurf
 
 The KMorph class remains available for compatibility and explicit model
-instances. The public modules expose sentence analysis and generation.
+instances. K-Morph groups the kpos analysis and ksurf generation modules. Earlier
+top-level generation imports remain available for compatibility.
 """
 
 from ._version import __version__

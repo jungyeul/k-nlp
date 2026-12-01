@@ -32,7 +32,7 @@ Use a fresh environment and work outside the checkout:
 ```sh
 python3 -m venv /tmp/k-nlp-wheel-test
 /tmp/k-nlp-wheel-test/bin/python3 -m pip install /absolute/path/to/dist/k_nlp-0.1.1-py3-none-any.whl
-/tmp/k-nlp-wheel-test/bin/python -I -c 'from k_nlp import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'
+/tmp/k-nlp-wheel-test/bin/python -I -c 'from k_nlp.kmorph import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'
 /tmp/k-nlp-wheel-test/bin/k-nlp generate '나서/VV+었/EP+다/EF'
 ```
 

@@ -20,6 +20,19 @@ grammatical editing, and downstream language processing.
 - **K-POS:** sentence → canonical morphemes and POS labels.
 - **K-Surf:** canonical morphemes and POS labels → written sentence.
 
+The Python hierarchy follows this organization:
+
+```text
+k_nlp
+└── kmorph
+    ├── kpos   # Morphological analysis and POS tagging
+    └── ksurf  # Surface generation
+```
+
+```python
+from k_nlp.kmorph import kpos, ksurf
+```
+
 ## Installation
 
 Use Python 3.10 or later. Install the published package from PyPI:
@@ -100,15 +113,15 @@ For custom model directories, offline archives, and cache settings, see
 
 ## K-POS morphological analysis and POS tagging
 
-K-POS is exposed through `kmorph.analyze()`. Supply a Korean sentence to
+K-POS is exposed through `kpos.analyze()`. Supply a Korean sentence to
 recover the canonical morphemes and POS labels of each eojeol (a written
 unit separated by whitespace):
 
 ```python
-from k_nlp import kmorph
+from k_nlp.kmorph import kpos
 
 text = "그는 학교에 갔다."
-analyses = kmorph.analyze(text)
+analyses = kpos.analyze(text)
 
 for word in analyses:
     tagged = "+".join(f"{form}/{tag}" for form, tag in word.morphemes)
@@ -134,8 +147,8 @@ in `word.morphemes`, and competing analyses in `word.candidates`.
 Sejong is the default (`pos="sejong"`). Select KAIST or Penn explicitly:
 
 ```python
-kaist = kmorph.analyze(text, pos="kaist")
-penn = kmorph.analyze(text, pos="penn")
+kaist = kpos.analyze(text, pos="kaist")
+penn = kpos.analyze(text, pos="penn")
 ```
 
 For the sentence above, the trained models return these analyses:
@@ -165,7 +178,7 @@ Strings use whitespace eojeol boundaries. A list preserves explicitly
 supplied eojeol boundaries:
 
 ```python
-analyses = kmorph.analyze(
+analyses = kpos.analyze(
     ["그는", "학교에", "갔다."], pos="sejong"
 )
 ```
@@ -183,7 +196,7 @@ python3 -m pip install 'k_nlp[kanana]'
 import k_nlp
 
 k_nlp.download(backend="kanana")
-analyses = kmorph.analyze(
+analyses = kpos.analyze(
     "그는 학교에 갔다.", pos="penn", backend="kanana"
 )
 ```
@@ -201,7 +214,7 @@ trained Sejong, KAIST, and Penn models. All three share the same base.
 Installing `k_nlp[kanana]` installs the optional Python dependencies. The
 separate `download(backend="kanana")` call installs the model resources.
 
-`kmorph.clear_cache()` releases references to cached analysis models.
+`kpos.clear_cache()` releases references to cached analysis models.
 
 ## K-Surf surface generation
 
@@ -223,9 +236,9 @@ alternatives are kept separate from competing lexical readings.
 Pass the analysis records directly to K-Surf:
 
 ```python
-from k_nlp import kmorph, ksurf
+from k_nlp.kmorph import kpos, ksurf
 
-analyses = kmorph.analyze("그는 학교에 갔다.")
+analyses = kpos.analyze("그는 학교에 갔다.")
 sentence = ksurf.generate(analyses)
 print(sentence.surface)
 # 그는 학교에 갔다.
@@ -242,7 +255,7 @@ You can also supply a sentence of morphological analyses directly.
 Spaces separate eojeols and `+` separates morphemes within each eojeol:
 
 ```python
-from k_nlp import ksurf
+from k_nlp.kmorph import ksurf
 
 sentence = ksurf.generate(
     "그/NP+는/JX 나이/NNG+를/JKO 묻/VV+었/EP+다/EF"
@@ -335,6 +348,10 @@ python -m k_nlp --version
 Commands return JSON, including eojeol-level analyses or generation decisions.
 The older `k-morph --scheme penn ...` command and `KMorph` class remain
 available for existing code.
+The earlier `from k_nlp import kmorph, ksurf` imports also remain supported;
+`kmorph.analyze()` delegates to `kpos.analyze()`. New code should use
+`from k_nlp.kmorph import kpos, ksurf`.
+
 
 ## Reproduction and development
 

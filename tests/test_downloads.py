@@ -14,7 +14,8 @@ import unittest
 from unittest.mock import patch
 
 import k_nlp
-from k_nlp import ModelDownloadError, download, kmorph, ksurf
+from k_nlp import ModelDownloadError, download
+from k_nlp.kmorph import kpos, ksurf
 from k_nlp.cli import main
 from k_nlp._model_paths import models_root
 
@@ -90,7 +91,7 @@ class DownloadTests(unittest.TestCase):
         self.mock = patch("k_nlp.downloads._catalog", return_value=self.catalog)
         self.mock.start()
         self.addCleanup(self.mock.stop)
-        self.addCleanup(kmorph.clear_cache)
+        self.addCleanup(kpos.clear_cache)
 
     def test_local_archive_is_installed_once_and_reused(self):
         result = download(source=self.bundle, models=self.models)
