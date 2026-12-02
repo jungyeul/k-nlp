@@ -45,7 +45,9 @@ class StanzaModel:
                             pos_backward_charlm_path=resource("backward_charlm"))
         if device is not None:
             settings["device"] = device
-        self.pipeline = stanza.Pipeline(**settings)
+        from .stanza_bert import stanza_attention
+        with stanza_attention(self.config.get("bert_attention_implementation")):
+            self.pipeline = stanza.Pipeline(**settings)
         lemma_settings = dict(lang="ko", dir=str(resource_dir), package=None,
                               download_method=DownloadMethod.NONE, verbose=False,
                               processors="lemma", lemma_model_path=resource("lemma"),

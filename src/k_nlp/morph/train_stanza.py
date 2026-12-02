@@ -41,6 +41,7 @@ def settings(args):
               "pos_max_sentences": args.batch_size, "pos_max_tokens": args.max_tokens,
               "pos_learning_rate": 0.003, "bert_learning_rate": 0.00002,
               "bert_hidden_layers": 12,
+              "bert_attention_implementation": args.bert_attention,
               "ordinary_character_encoder": "replaced by pretrained character LMs in stock Stanza",
               "whole_eojeol_analysis_lookup": False, "lemma_conditioning": meta["lemma_conditioning"],
               "tokenizer": "tokenize.pt", "pos": "pos.pt", "lemma": "lemma.pt",
@@ -155,13 +156,17 @@ def pos(args, source, root, pretrain):
     data = datasets[0]
     schedule = [sentence_batches(data, args.seed + epoch, args.batch_size, args.max_tokens) for epoch in range(args.epochs)]
     config["max_steps"] = sum(map(len, schedule))
-    trainer = Trainer(args=config, vocab=vocab, pretrain=pretrained, device=args.device,
-                      foundation_cache=FoundationCache())
+    from .stanza_bert import stanza_attention
+    config["bert_attention_implementation"] = args.bert_attention
+    with stanza_attention(args.bert_attention):
+        trainer = Trainer(args=config, vocab=vocab, pretrain=pretrained, device=args.device,
+                          foundation_cache=FoundationCache())
     bert_parameters = list(trainer.model.bert_model.parameters())
     if not all(p.requires_grad for p in bert_parameters):
         raise ValueError("the Stanza comparison requires full BERT fine-tuning")
     metadata = json.loads((root / "config.json").read_text())
     metadata["bert_revision"] = getattr(trainer.model.bert_model.config, "_commit_hash", None)
+    metadata["bert_attention_class"] = type(trainer.model.bert_model.encoder.layer[0].attention.self).__name__
     metadata["trainable_bert_parameters"] = sum(p.numel() for p in bert_parameters)
     metadata["bert_optimizer_learning_rates"] = [g["lr"] for g in trainer.optimizers["bert_optimizer"].param_groups]
     (root / "config.json").write_text(json.dumps(metadata, indent=2) + "\n")
@@ -236,6 +241,8 @@ def main():
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--max-tokens", type=int, default=256)
     parser.add_argument("--bert-model", default=BERT)
+    parser.add_argument("--bert-attention", choices=("default", "eager", "sdpa"), default="default",
+                        help="use eager for stable gradients on fully padded long-sentence windows in older PyTorch")
     parser.add_argument("--memory-fraction", type=float, default=0.30)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()

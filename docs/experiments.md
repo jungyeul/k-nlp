@@ -282,7 +282,7 @@ python -m k_nlp.morph.train_kanana train --scheme kaist
 python -c 'import stanza; stanza.download("ko", processors={"pretrain":"conll17"}, model_dir="models/stanza/resources")'
 python -m k_nlp.morph.train_stanza --scheme penn
 python -m k_nlp.morph.train_stanza --scheme kaist
-python -m k_nlp.morph.train_stanza --scheme sejong
+python -m k_nlp.morph.train_stanza --scheme sejong --bert-attention eager
 
 # Substitute each trained scheme and backend as appropriate.
 python -m k_nlp.morph.evaluate_neural predict --scheme penn --backend stanza
@@ -292,6 +292,15 @@ python -m k_nlp.morph.evaluate_tokenization --scheme penn \
   --output results/penn-stanza-raw-test.json
 python -m k_nlp.morph.compare_results
 ```
+
+The Sejong rerun selects standard BERT attention with `--bert-attention eager`.
+With PyTorch 2.2.0 and Transformers 4.46.2, the optimized SDPA path produced
+non-finite gradients on a long mixed-length training batch. Replaying its
+inputs and saved BERT weights reproduced the failure; eager attention gave
+finite gradients. This changes the attention implementation, retaining the
+BERT architecture, all training examples, and the three-epoch settings.
+The implementation is recorded in model metadata and reused for inference.
+Older checkpoints without this field retain their original loading behavior.
 
 First-best comparisons retain the reference sentence/eojeol boundaries
 for every system. Raw-text tokenization, sentence boundaries, and complete
