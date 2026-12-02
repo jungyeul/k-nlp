@@ -1,7 +1,8 @@
 # Building and checking a release
 
-The distribution and import name are both `k_nlp`. Packaging tools normalize
-hyphens and underscores internally; wheel filenames use the underscore.
+The PyPI distribution name is `korean_nlp`; Python imports use `k_nlp`.
+The library is still called K-NLP, and its GitHub repository remains `k-nlp`.
+Packaging tools normalize hyphens and underscores in distribution names.
 The release version is defined once in `src/k_nlp/_version.py`.
 
 ## Prepare artifacts
@@ -17,7 +18,7 @@ To rebuild the release archives, follow the build steps below.
 python3 -m pip install -e '.[dev]'
 python3 -m unittest discover -s tests -v
 python3 -m build
-python3 -m twine check --strict dist/k_nlp-0.1.1-py3-none-any.whl dist/k_nlp-0.1.1.tar.gz
+python3 -m twine check --strict dist/korean_nlp-0.1.1-py3-none-any.whl dist/korean_nlp-0.1.1.tar.gz
 ```
 
 The wheel contains the rule engine and required lexical TSV files. The
@@ -31,7 +32,7 @@ Use a fresh environment and work outside the checkout:
 
 ```sh
 python3 -m venv /tmp/k-nlp-wheel-test
-/tmp/k-nlp-wheel-test/bin/python3 -m pip install /absolute/path/to/dist/k_nlp-0.1.1-py3-none-any.whl
+/tmp/k-nlp-wheel-test/bin/python3 -m pip install /absolute/path/to/dist/korean_nlp-0.1.1-py3-none-any.whl
 /tmp/k-nlp-wheel-test/bin/python -I -c 'from k_nlp.kmorph import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'
 /tmp/k-nlp-wheel-test/bin/k-nlp generate '나서/VV+었/EP+다/EF'
 ```
@@ -62,9 +63,9 @@ model availability have been reviewed, a maintainer can upload the exact
 validated files using their own PyPI authentication:
 
 ```sh
-python3 -m twine upload --repository testpypi dist/k_nlp-0.1.1-py3-none-any.whl dist/k_nlp-0.1.1.tar.gz
+python3 -m twine upload --repository testpypi dist/korean_nlp-0.1.1-py3-none-any.whl dist/korean_nlp-0.1.1.tar.gz
 # After testing the TestPyPI installation:
-python3 -m twine upload dist/k_nlp-0.1.1-py3-none-any.whl dist/k_nlp-0.1.1.tar.gz
+python3 -m twine upload dist/korean_nlp-0.1.1-py3-none-any.whl dist/korean_nlp-0.1.1.tar.gz
 ```
 
 Keep credentials in a credential manager or the publisher environment,
@@ -81,7 +82,7 @@ For the first release, configure a pending GitHub Trusted Publisher at
 
 | PyPI field | Value |
 |---|---|
-| Project name | `k_nlp` |
+| Project name | `korean_nlp` |
 | Owner | `jungyeul` |
 | Repository name | `k-nlp` |
 | Workflow name | `publish.yml` |

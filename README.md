@@ -35,10 +35,11 @@ from k_nlp.kmorph import kpos, ksurf
 
 ## Installation
 
-Use Python 3.10 or later. Install the published package from PyPI:
+Use Python 3.10 or later. The PyPI distribution is named `korean_nlp`;
+Python imports continue to use `k_nlp`. Install from PyPI:
 
 ```sh
-python3 -m pip install k_nlp
+python3 -m pip install korean_nlp
 ```
 
 ### Install from a GitHub download or local checkout
@@ -61,7 +62,7 @@ The repository also includes the prebuilt wheel and source archive in
 `dist/`. From the repository root, install the wheel with:
 
 ```sh
-python3 -m pip install dist/k_nlp-0.1.1-py3-none-any.whl
+python3 -m pip install dist/korean_nlp-0.1.1-py3-none-any.whl
 ```
 
 To rebuild those release files from the source:
@@ -189,7 +190,7 @@ The hybrid combines the symbolic contextual score with neural scores for
 the verified candidate shortlist. Install the optional dependencies:
 
 ```sh
-python3 -m pip install 'k_nlp[kanana]'
+python3 -m pip install 'korean_nlp[kanana]'
 ```
 
 ```python
@@ -211,7 +212,7 @@ pinned training revision. Both are cached. The base weights are approximately
 4.17 GB. Our adapter archive is approximately 61.7 MB and contains the
 trained Sejong, KAIST, and Penn models. All three share the same base.
 
-Installing `k_nlp[kanana]` installs the optional Python dependencies. The
+Installing `korean_nlp[kanana]` installs the optional Python dependencies. The
 separate `download(backend="kanana")` call installs the model resources.
 
 `kpos.clear_cache()` releases references to cached analysis models.

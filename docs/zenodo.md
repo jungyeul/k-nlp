@@ -47,7 +47,7 @@ print(ksurf.generate(analyses).surface)
 For the optional hybrid:
 
 ```sh
-python3 -m pip install 'k_nlp[kanana]'
+python3 -m pip install 'korean_nlp[kanana]'
 ```
 
 ```python

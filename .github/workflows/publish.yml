@@ -31,7 +31,7 @@ jobs:
           import zipfile
 
           version = runpy.run_path('src/k_nlp/_version.py')['__version__']
-          names = [f'k_nlp-{version}-py3-none-any.whl', f'k_nlp-{version}.tar.gz']
+          names = [f'korean_nlp-{version}-py3-none-any.whl', f'korean_nlp-{version}.tar.gz']
           checksums = dict(line.split()[::-1] for line in Path('dist/SHA256SUMS').read_text().splitlines())
           target = Path('release-dist')
           target.mkdir()
@@ -70,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/k-nlp/
+      url: https://pypi.org/project/korean-nlp/
     permissions:
       id-token: write
     steps:

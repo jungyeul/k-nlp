@@ -58,7 +58,7 @@ def require_analysis_models(model):
         if missing:
             raise ImportError(
                 f"The {backend!r} backend needs optional dependencies ({', '.join(missing)}). "
-                f"Install them with: pip install 'k_nlp[{backend}]'"
+                f"Install them with: pip install 'korean_nlp[{backend}]'"
             )
 
 

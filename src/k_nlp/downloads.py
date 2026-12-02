@@ -204,7 +204,7 @@ def _backbone(root):
     try:
         from huggingface_hub import snapshot_download
     except ImportError as error:
-        raise ImportError("Kanana needs optional dependencies: python3 -m pip install 'k_nlp[kanana]'") from error
+        raise ImportError("Kanana needs optional dependencies: python3 -m pip install 'korean_nlp[kanana]'") from error
     manifest = json.loads((root / ".downloads/kanana.json").read_text())["manifest"]
     for info in manifest["backbones"]:
         snapshot_download(info["model"], revision=info["revision"],
@@ -217,7 +217,7 @@ def download(*, backend="rules", models=None, source=None, sha256=None, force=Fa
     download() installs the Sejong, KAIST, and Penn symbolic resources for
     analysis and generation. backend='kanana' additionally installs the
     Sejong/KAIST/Penn adapters and obtains their pinned base from Hugging
-    Face (install k_nlp[kanana] first). backbone=False skips that base download.
+    Face (install korean_nlp[kanana] first). backbone=False skips that base download.
 
     source can override the release URL with a local archive or HTTP(S) URL.
     A pinned SHA-256 and per-file manifest are checked before installation.

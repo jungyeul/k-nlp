@@ -42,7 +42,7 @@ counts. The downloaded argument resources supplement lexical decisions.
 Install the optional Python dependencies, then download the neural resources:
 
 ```sh
-python3 -m pip install 'k_nlp[kanana]'
+python3 -m pip install 'korean_nlp[kanana]'
 ```
 
 ```python
