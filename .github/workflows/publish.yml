@@ -1,0 +1,85 @@
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pypi-publish
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'jungyeul/k-nlp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install validation tools
+        run: python -m pip install --upgrade 'twine>=6.1'
+      - name: Stage the checked release files
+        run: |
+          python - <<'PYTHON'
+          import hashlib
+          from pathlib import Path
+          import runpy
+          import shutil
+          import zipfile
+
+          version = runpy.run_path('src/k_nlp/_version.py')['__version__']
+          names = [f'k_nlp-{version}-py3-none-any.whl', f'k_nlp-{version}.tar.gz']
+          checksums = dict(line.split()[::-1] for line in Path('dist/SHA256SUMS').read_text().splitlines())
+          target = Path('release-dist')
+          target.mkdir()
+          for name in names:
+              source = Path('dist') / name
+              if hashlib.sha256(source.read_bytes()).hexdigest() != checksums[name]:
+                  raise ValueError(f'Release checksum mismatch: {name}')
+              shutil.copy2(source, target / name)
+          with zipfile.ZipFile(target / names[0]) as wheel:
+              for package in ('k_nlp', 'ksurf'):
+                  for source in (Path('src') / package).rglob('*'):
+                      if source.is_file() and (source.suffix in {'.py', '.tsv', '.json'} or source.name == 'py.typed'):
+                          name = source.relative_to('src').as_posix()
+                          if wheel.read(name) != source.read_bytes():
+                              raise ValueError(f'Rebuild dist/ before publishing: {name}')
+          PYTHON
+      - name: Check and install the release wheel
+        run: |
+          python -m twine check --strict release-dist/*
+          python -m pip install release-dist/*.whl
+          python -m pip check
+      - name: Test the installed package outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests" -v
+          python -I -c 'from k_nlp.kmorph import ksurf; assert ksurf.generate("나서/VV+었/EP+다/EF").surface == "나섰다"'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pypi-distributions
+          path: release-dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/k-nlp/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-distributions
+          path: release-dist/
+      - name: Publish to PyPI using OpenID Connect
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        with:
+          packages-dir: release-dist/
+          verbose: true

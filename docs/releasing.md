@@ -68,8 +68,43 @@ python3 -m twine upload dist/k_nlp-0.1.1-py3-none-any.whl dist/k_nlp-0.1.1.tar.g
 ```
 
 Keep credentials in a credential manager or the publisher environment,
-never in the repository. An upload command is supplied for the maintainer;
-no publishing workflow is enabled automatically by this preparation.
+never in the repository. The manual commands above use API-token authentication.
+
+## Publish through GitHub Actions
+
+The repository also provides `.github/workflows/publish.yml`, named
+**Publish to PyPI** in the Actions tab. It runs only when a maintainer starts
+it manually on `main`. Pushing commits does not publish a release.
+
+For the first release, configure a pending GitHub Trusted Publisher at
+<https://pypi.org/manage/account/publishing/> with these values:
+
+| PyPI field | Value |
+|---|---|
+| Project name | `k_nlp` |
+| Owner | `jungyeul` |
+| Repository name | `k-nlp` |
+| Workflow name | `publish.yml` |
+| Environment name | `pypi` |
+
+The workflow uses the dedicated GitHub environment `pypi`. Its settings
+can be managed at <https://github.com/jungyeul/k-nlp/settings/environments>;
+GitHub creates a referenced environment if it does not already exist.
+Required reviewers can be configured there when release approval is needed.
+
+Once the publisher is registered, open the repository's Actions tab,
+choose **Publish to PyPI**, and use **Run workflow** on `main`.
+The validation job verifies the current version's two committed release
+files against `dist/SHA256SUMS` and compares the wheel's source and lexical
+resources with `src/`. It checks metadata, installs the wheel, and runs the
+tests outside the checkout. Refresh and commit the release artifacts and
+checksums whenever package source changes.
+
+Only those checked wheel and source archive files pass to the publishing
+job. The symbolic companion, Kanana adapters, Stanza models, and corpus
+files are not uploaded to PyPI. The publishing job obtains a short-lived
+OpenID Connect credential; no saved PyPI API token is required. Registering
+the publisher and starting the publishing workflow are separate actions.
 
 Code is Apache-2.0 licensed. Separate model assets need their own provenance
 and terms; a source license does not replace upstream corpus/backbone terms.
